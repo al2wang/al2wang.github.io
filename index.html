@@ -15,9 +15,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://al2wang.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=red" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=intro">
+  <link rel="stylesheet" href="styles.css?v=projects">
   <script src="theme.js"></script>
-  <script src="scripts.js?v=intro" defer></script>
+  <script src="scripts.js?v=projects" defer></script>
   <title>(Alex) Guangyuan Wang</title>
 </head>
 <body id="top">
@@ -29,6 +29,7 @@
         <li><a href="#about" aria-current="location">About</a></li>
         <li><a href="#news">News</a></li>
         <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
       </ul>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme" hidden>
         <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14a8.5 8.5 0 0 1-10.6-10.6A8.5 8.5 0 1 0 20.5 14Z"/></svg>
@@ -52,20 +53,24 @@
         <p class="profile-links"><a href="https://openreview.net/profile?id=~Guangyuan_Wang1">OpenReview</a> / <a href="https://scholar.google.ca/citations?user=Vxr5u9cAAAAJ&amp;hl=en">Google Scholar</a> / <a href="https://orcid.org/0009-0008-2814-5793">ORCID</a> / <a href="https://github.com/al2wang">GitHub</a> / <a href="https://x.com/lightever131/reposts">X</a> / <a href="https://mila.quebec/en/directory/guangyuan-wang">Mila Profile</a></p>
         <section class="research-interests" id="research-interests" aria-labelledby="research-interests-title">
           <h2 id="research-interests-title">Research Interests</h2>
-          <ul class="interest-list">
-            <li>Agentic Reinforcement Learning</li>
-            <li>Efficient Recursive Self-Improvement</li>
-            <li>Model Architectures and Continual Learning</li>
-            <li>AI for Science and Automated R&amp;D</li>
-          </ul>
           <div class="intro">
             <div class="intro-short" id="intro-short">
-              <p>I study <strong>reinforcement learning</strong> for language agents that write code and tackle engineering problems. I’m especially interested in how these agents improve with experience. When a coding agent repairs a bug, what can it learn from that repair that will help on the next task? And when a change to an agent’s harness helps during training, does the gain hold once the agent runs in a different harness?</p>
-              <p>My recent work explores how models and their harnesses can be revised together, and how successful repairs can become reusable skills. I also study how agents use computation over long interactions, including when an agent should refresh which parts of its earlier context it attends to. This work is my way into a longer-term interest in <strong>recursive self-improvement</strong>.</p>
-              <p>I am particularly interested in applying these agents to <strong>automated R&amp;D</strong>, from <strong>scientific discovery</strong> to <strong>engineering design</strong>. AI accelerator design, for example, gives me a concrete setting for studying how to check an agent’s work when passing public tests is not enough.</p>
-              <p>To understand how the models behind these agents train, I study <strong>optimization theory</strong>, especially the high-dimensional dynamics of LLM optimizers such as Muon and SignSGD, and the <strong>statistical foundations</strong> of reinforcement learning and generative models.</p>
+              <p>My long-term research goal is to <strong>build AI co-scientists: agents that take on long-horizon research and engineering problems, check their own work, and improve with every attempt</strong>. To that end, I focus on four directions:</p>
+              <ul class="interest-list directions">
+                <li><button type="button" class="direction" data-stop="3" aria-pressed="false">AI Co-Scientists and Automated R&amp;D</button>: What can agents design in science and engineering, such as AI accelerators? How do we know a design is right when its outputs pass the tests but its internal state has already gone wrong, and what feedback helps the agent fix it?</li>
+                <li><button type="button" class="direction" data-stop="2" aria-pressed="false">Efficient Recursive Self-Improvement</button>: What can a coding agent learn from one repair, or one failure, that helps on its next attempt? When a harness change helps during training, does the gain hold in a different harness?</li>
+                <li><button type="button" class="direction" data-stop="1" aria-pressed="false">Agentic Reinforcement Learning</button>: Where should reinforcement learning constrain an LLM’s updates? When should an agent refresh which parts of its earlier context it attends to?</li>
+                <li><button type="button" class="direction" data-stop="0" aria-pressed="false">Theoretical Foundations</button>: When does an LLM optimizer like Muon beat SignSGD, and how should batch size scale as models grow? How much can we trust a reward model learned from human preferences?</li>
+              </ul>
+              <p class="directions-hint" hidden>Click a direction to highlight its papers in the map below.</p>
             </div>
             <div class="intro-long" id="intro-long" hidden>
+              <ul class="interest-list">
+                <li>Agentic Reinforcement Learning</li>
+                <li>Efficient Recursive Self-Improvement</li>
+                <li>Model Architectures and Continual Learning</li>
+                <li>AI for Science and Automated R&amp;D</li>
+              </ul>
               <p>I work on AI agents that reliably solve long-horizon technical tasks, especially in research and engineering, and that improve themselves over time.</p>
               <p>My core interest is <strong>agentic reinforcement learning</strong> for <strong>recursive self-improvement</strong>. Concretely, I study where RL should constrain an LLM’s token-level updates, when an agent should refresh its attention to reason over long horizons cheaply, and how models and their harnesses can co-evolve into safe, fast, and reliable coding agents. I have pursued these questions through meta-learned trust allocation for RL reasoning, adaptive reuse of sparse-attention indices, transfer-aware model–harness co-evolution, edit interfaces fitted to the model, and coding agents that distill verified experience into shared skills.</p>
               <p>I am particularly interested in applying these agents to <strong>automated R&amp;D</strong>, from <strong>scientific discovery</strong> to <strong>engineering design</strong> such as AI accelerator design. To ground the systems work, I study the <strong>optimization theory</strong> of how models train, from the high-dimensional dynamics of optimizers such as Muon and SignSGD to preconditioners for physics-informed learning, and the <strong>statistical foundations</strong> of reinforcement learning and generative models.</p>
@@ -73,7 +78,7 @@
             </div>
             <button type="button" class="intro-toggle" aria-expanded="false" aria-controls="intro-long" hidden>Read the longer version</button>
           </div>
-          <figure class="ascent" aria-label="How my research fits together" data-via="theory grounds practice|agents close the loop|toward automated research">
+          <figure class="ascent" aria-label="How my research fits together" data-via="theory grounds practice|agents close the loop|toward AI co-scientists">
             <ol class="ascent-stops">
               <li class="ascent-stop" style="--i: 0">
                 <span class="ascent-step">01</span>
@@ -95,8 +100,8 @@
               </li>
               <li class="ascent-stop goal" style="--i: 3">
                 <span class="ascent-step">04</span>
-                <h3>Automated R&amp;D</h3>
-                <p>From scientific discovery to engineering design</p>
+                <h3>AI co-scientists</h3>
+                <p>AI for scientific discovery and engineering design</p>
                 <p class="ascent-papers"><a href="#aichipbench-benchmarking-llm-agents-for-automated-ai-accelerator-design">AIChipBench</a> · <a href="#ss-esoap-self-scaled-adaptive-preconditioning-for-physics-informed-learning">SS-ESOAP</a> · <a href="#solving-reflected-diffusion-models-a-physics-informed-approach">Reflected diffusion</a></p>
               </li>
             </ol>
@@ -282,6 +287,40 @@
       </details>
       <!-- PUBLICATIONS:END -->
       <p class="publication-note"><sup>*</sup>Equal contribution. <sup>†</sup>Equal advising.</p>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p>Beyond papers, I’ve worked on several open-source projects. Here are a few of them:</p>
+      <div class="project-cards">
+        <article class="project-card project-card--wide">
+          <div class="project-top">
+            <h3><a href="https://github.com/frontiereval/AIChipBench">AIChipBench</a></h3>
+            <span class="project-role">Lead</span>
+          </div>
+          <span class="project-meta">Benchmark · leaderboard</span>
+          <p>LLM coding agents implement quantized Qwen3.5, Gemma, and Llama 3.2 decoders in synthesizable RTL, and a frozen evaluator grades each design on held-out sequences. Feedback that locates the first state mismatch raises acceptance by 25 to 47 points over output-only feedback.</p>
+          <ul class="publication-links" aria-label="AIChipBench links"><li><a href="https://github.com/frontiereval/AIChipBench">GitHub</a></li><li><a href="https://frontiereval.github.io/AIChipBench/">Webpage</a></li><li><a href="https://arxiv.org/abs/2611.33093v1">Paper</a></li></ul>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <h3><a href="https://github.com/sai-foundation/s-code">S-Code</a></h3>
+            <span class="project-role">Contributor</span>
+          </div>
+          <span class="project-meta">Rust · coding agent</span>
+          <p>A safe, speedy, and self-evolving open-source coding agent. I built its self-evolution features: an online verified Skill Shop, collaborative Skill evolution, and the self-evolution demo.</p>
+          <ul class="publication-links" aria-label="S-Code links"><li><a href="https://github.com/sai-foundation/s-code">GitHub</a></li><li><a href="https://code.sai.foundation/">Webpage</a></li><li><a href="https://sai-foundation.github.io/s-code-docs/">Docs</a></li><li><a href="s-code/">Project Page</a></li></ul>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <h3><a href="https://github.com/hmishfaq/LSAC">LSAC</a></h3>
+            <span class="project-role">Co-lead</span>
+          </div>
+          <span class="project-meta">PyTorch · ICLR 2025</span>
+          <p>The official implementation of Langevin Soft Actor-Critic, which brings Langevin Monte Carlo Thompson sampling to continuous-control reinforcement learning.</p>
+          <ul class="publication-links" aria-label="LSAC links"><li><a href="https://github.com/hmishfaq/LSAC">GitHub</a></li><li><a href="https://openreview.net/pdf?id=FvQsk3la17">Paper</a></li></ul>
+        </article>
+      </div>
     </section>
 
     <section class="service" id="service" aria-labelledby="service-title">

@@ -217,7 +217,34 @@
         s.onmouseenter = function () { pinNodes[k].classList.add('is-active'); if (leaders[k]) leaders[k].classList.add('is-active'); };
         s.onmouseleave = function () { pinNodes[k].classList.remove('is-active'); if (leaders[k]) leaders[k].classList.remove('is-active'); };
       });
+      ascent._pins = pinNodes;
+      ascent._leaders = leaders;
+      applyFocus();
     };
+
+    // Direction headlines in the research intro highlight their stop (by data-stop index) in the map.
+    let focus = -1;
+    const directions = Array.from(document.querySelectorAll('.direction'));
+    const applyFocus = function () {
+      ascent.classList.toggle('has-focus', focus >= 0);
+      stops.forEach(function (s, k) { s.classList.toggle('is-focus', k === focus); });
+      (ascent._pins || []).forEach(function (p, k) { p.classList.toggle('is-focus', k === focus); });
+      (ascent._leaders || []).forEach(function (l, k) { l.classList.toggle('is-focus', k === focus); });
+      directions.forEach(function (d) { d.setAttribute('aria-pressed', String(Number(d.dataset.stop) === focus)); });
+    };
+    directions.forEach(function (d) {
+      d.addEventListener('click', function () {
+        const k = Number(d.dataset.stop);
+        focus = focus === k ? -1 : k;
+        applyFocus();
+        if (focus >= 0) {
+          const box = ascent.getBoundingClientRect();
+          if (box.top < 0 || box.bottom > window.innerHeight) ascent.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        }
+      });
+    });
+    const hint = document.querySelector('.directions-hint');
+    if (hint && directions.length) hint.hidden = false;
 
     const reveal = function () {
       ascent.classList.add('is-in');

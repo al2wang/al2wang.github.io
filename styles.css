@@ -146,12 +146,29 @@ main > section + section { margin-top: var(--section-gap); }
 .research-interests { margin-top: var(--section-gap); }
 .interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
 .interest-list li::marker { color: var(--accent); }
+.directions li + li { margin-top: .3rem; }
+/* Direction headlines are buttons that highlight their stop in the research map (scripts.js). */
+.direction { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline dotted color-mix(in srgb, var(--accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.direction:hover, .direction[aria-pressed="true"] { color: var(--accent); }
+.directions-hint { margin: -.45rem 0 .6rem; font-size: .82rem; color: var(--muted); }
 /* Research intro: a short version up front; the button swaps in the longer one (scripts.js). */
 .intro-toggle { display: inline-flex; align-items: center; gap: .3rem; margin: -.2rem 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; color: var(--accent); cursor: pointer; }
 .intro-toggle::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); transition: transform .2s ease; }
 .intro-toggle[aria-expanded="true"]::after { transform: translateY(.1em) rotate(-135deg); }
 .intro-toggle[hidden] { display: none; }
 .intro-toggle:hover, .intro-toggle:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* Projects: open-source work as cards; the first spans both columns. Links reuse the publication pills. */
+.project-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: .2rem; }
+.project-card { display: flex; flex-direction: column; padding: 15px 18px 16px; border: 1px solid var(--divider); border-radius: 12px; transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.project-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--divider)); transform: translateY(-2px); box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--accent) 45%, transparent); }
+.project-card--wide { grid-column: 1 / -1; }
+.project-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.project-card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.project-role { flex: none; padding: .05rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.project-meta { margin-top: .1rem; font-size: .78rem; color: var(--muted); }
+.project-card p { flex: 1; margin: .45rem 0 .2rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 600px) { .project-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .project-card { transition: none; } .project-card:hover { transform: none; } }
 /* Research map: a looping ascent. Each loop is one round of improvement; loop tops mark the four stops (drawn by scripts.js).
    Shades of the accent deepen from the first stop to the goal. */
 .ascent { position: relative; margin: 1.5rem 0 1.4rem; }
@@ -175,13 +192,16 @@ main > section + section { margin-top: var(--section-gap); }
 .ascent-loop { fill: var(--accent); }
 .ascent-echo { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 5; }
 .ascent-leader { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 4; transition: stroke-opacity .25s ease; }
-.ascent-leader.is-active { stroke-opacity: 1; }
+.ascent-leader.is-active, .ascent-leader.is-focus { stroke-opacity: 1; }
+.ascent.is-settled .ascent-stop { transition-delay: 0s; }
+.ascent.is-in.has-focus .ascent-stop:not(.is-focus) { opacity: .3; }
+.ascent.has-focus .ascent-pin:not(.is-focus) { opacity: .45; }
 .ascent-via { fill: var(--accent); font-size: 12px; font-style: italic; letter-spacing: .01em; opacity: 0; transition: opacity .7s ease; transition-delay: calc(1.3s + var(--i) * .45s); }
 .ascent.is-in .ascent-via { opacity: var(--shade); }
 .ascent-pin { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .ascent.is-in .ascent-pin { transform: scale(1); transition-delay: calc(var(--i) * .6s + .3s); }
 .ascent.is-settled .ascent-pin { transition-delay: 0s; }
-.ascent.is-in .ascent-pin.is-active { transform: scale(1.45); }
+.ascent.is-in .ascent-pin.is-active, .ascent.is-in .ascent-pin.is-focus { transform: scale(1.45); }
 .ascent-halo { fill: var(--background); }
 .ascent-core { fill: var(--accent); }
 .ascent-core--ring { fill: var(--background); stroke: var(--accent); stroke-width: 2; stroke-opacity: .75; }
