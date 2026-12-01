@@ -1,19 +1,33 @@
 /* Academic layout adapted from al-folio; see assets/licenses/al-folio.txt. */
-/* Roboto, as on al-folio sites (SIL Open Font License, see assets/fonts/ROBOTO-OFL.txt).
-   The upright file is a variable font covering weights 300-700. */
+/* Fonts as on juliachae.github.io: Avenir where the system has it (macOS/iOS), otherwise Lato.
+   Lato is served locally (SIL Open Font License, see assets/fonts/LATO-OFL.txt). */
 @font-face {
-  font-family: "Roboto";
+  font-family: "Lato";
   font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("assets/fonts/roboto-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Roboto";
-  font-style: italic;
   font-weight: 300;
   font-display: swap;
-  src: url("assets/fonts/roboto-italic-latin.woff2") format("woff2");
+  src: url("assets/fonts/lato-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/lato-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/lato-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/lato-400-italic.woff2") format("woff2");
 }
 
 :root {
@@ -67,9 +81,9 @@ body {
   flex-direction: column;
   background: var(--background);
   color: var(--text);
-  font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Avenir", "Avenir Next", "Lato", "Helvetica Neue", Helvetica, sans-serif;
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.45;
   overflow-wrap: break-word;
 }
@@ -89,12 +103,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: 2px;
 }
 button { font: inherit; cursor: pointer; }
-strong { font-weight: 500; }
+strong { font-weight: 700; }
 p { margin: 0 0 1rem; }
 h1, h2, h3 { line-height: 1.25; }
-h1 { margin: 0 0 .55rem; font-size: 1.75rem; font-weight: 300; }
-h2 { margin: 0 0 .6rem; font-size: 1.4rem; font-weight: 300; }
-h3 { margin: 0; font-size: 1rem; font-weight: 400; }
+h1 { margin: 0 0 .55rem; font-size: 1.75rem; font-weight: 700; font-family: "Lato", "Avenir", "Avenir Next", "Helvetica Neue", Helvetica, sans-serif; }
+h2 { margin: 0 0 .6rem; font-size: 1.4rem; font-weight: 700; }
+h3 { margin: 0; font-size: 1rem; font-weight: 700; }
 svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .container { width: min(100% - 3rem, 820px); margin-inline: auto; }
 .skip-link { position: fixed; top: -6rem; left: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--background); }
@@ -126,18 +140,18 @@ svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width:
 main.container { flex: 1; padding-top: 2.9rem; padding-bottom: 3.5rem; }
 main > section + section { margin-top: var(--section-gap); }
 .intro-header { margin-bottom: 1.3rem; }
-.intro-description { margin-bottom: 0; font-weight: 500; }
+.intro-description { margin-bottom: 0; font-weight: 700; }
 .profile { float: right; width: 30%; margin: .2rem 0 1.2rem 1.6rem; }
 .profile img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 2px 5px #0003; }
 .research-interests { margin-top: var(--section-gap); }
 .interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
 .interest-list li::marker { color: var(--accent); }
 .contact-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; padding: 0; margin: .25rem 0 0; list-style: none; }
-.contact-label { font-weight: 500; }
+.contact-label { font-weight: 700; }
 
 .dated-list { margin: 0; }
 .dated-list > div { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); column-gap: .9rem; }
-.dated-list dt { font-weight: 500; }
+.dated-list dt { font-weight: 400; }
 .dated-list dd { margin: 0; }
 .news-list > div { padding-block: .14rem; }
 .older-news { margin-top: .3rem; }
