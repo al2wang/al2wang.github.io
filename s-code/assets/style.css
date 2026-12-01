@@ -33,8 +33,8 @@
   --code-ink: #dedad2;
   --code-dim: #77736b;
   --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 20px 44px -26px rgba(52,36,14,.38), 0 2px 6px -2px rgba(52,36,14,.12);
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
   --measure: 680px;
   --wide: 1080px;
 }
@@ -305,3 +305,16 @@ footer a { color: var(--ink-2); }
   .fig { padding: 16px 14px 14px; border-radius: 14px; }
   .fig.bleed, .duo.bleed, .bleed { width: calc(100vw - 24px); margin-left: calc((100% - (100vw - 24px)) / 2); }
 }
+
+/* ---------- language toggle (EN / 中文) ---------- */
+html:not([data-lang="zh"]) .zh, html[data-lang="zh"] .en { display: none !important; }
+.langbtn { width: auto; padding: 0 11px; margin-right: 8px; font: 600 12px var(--mono); letter-spacing: .02em; }
+html[data-lang="zh"] body { line-height: 1.8; }
+html[data-lang="zh"] .title, html[data-lang="zh"] .chapter h2, html[data-lang="zh"] .chapter h3,
+html[data-lang="zh"] .pull blockquote, html[data-lang="zh"] .card2 h4 { letter-spacing: .01em; }
+html[data-lang="zh"] .title { line-height: 1.12; }
+html[data-lang="zh"] .chapter h2 { line-height: 1.3; }
+html[data-lang="zh"] .title .soft, html[data-lang="zh"] .pull blockquote, html[data-lang="zh"] em { font-style: normal; }
+html[data-lang="zh"] .kicker, html[data-lang="zh"] .chapter > .num, html[data-lang="zh"] .result .k { letter-spacing: .08em; }
+html[data-lang="zh"] .lede { line-height: 1.75; }
+.chapter h2, .chapter h3, .pull blockquote { text-wrap: balance; }

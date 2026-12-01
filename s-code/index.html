@@ -12,32 +12,40 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://al2wang.github.io/s-code/">
   <link rel="canonical" href="https://al2wang.github.io/s-code/">
+  <link rel="alternate" hreflang="zh-CN" href="https://al2wang.github.io/s-code/?lang=zh">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9a52'/%3E%3Cstop offset='1' stop-color='%23e2500c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='white'%3ES%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=7">
   <script>
-    // Apply a saved theme before first paint; storage can be unavailable (private mode, previews).
-    try { var t = localStorage.getItem("scode-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    // Apply the saved theme and language before first paint; storage can be unavailable (private mode, previews).
+    (function () {
+      var root = document.documentElement, lang = null;
+      try { var t = localStorage.getItem("scode-theme"); if (t === "light" || t === "dark") root.setAttribute("data-theme", t); } catch (e) {}
+      try { var q = new URLSearchParams(location.search).get("lang"); if (q === "zh" || q === "en") lang = q; } catch (e) {}
+      if (!lang) { try { var s = localStorage.getItem("scode-lang"); if (s === "zh" || s === "en") lang = s; } catch (e) {} }
+      if (lang === "zh") { root.setAttribute("data-lang", "zh"); root.lang = "zh-CN"; document.title = "S-Code：经过验证的经验与共享技能"; }
+    })();
   </script>
-  <script src="assets/app.js?v=3" defer></script>
+  <script src="assets/app.js?v=5" defer></script>
 </head>
 <body>
-<a class="sr-only" href="#main">Skip to content</a>
+<a class="sr-only" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
 
 <header class="topbar">
-  <a class="brand" href="#top"><span class="logo" aria-hidden="true">S</span>S-Code · self-evolution</a>
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">S</span><span class="en">S-Code · self-evolution</span><span class="zh">S-Code · 自我进化</span></a>
   <nav class="topnav" aria-label="Sections">
-    <a href="#problem">Problem</a>
-    <a href="#method">Method</a>
-    <a href="#reuse">Reuse</a>
-    <a href="#why">Why</a>
-    <a href="#learn">Learning</a>
-    <a href="#transfer">Transfer</a>
-    <a href="#share">Sharing</a>
-    <a href="#cost">Cost</a>
-    <a href="#scope">Scope</a>
-    <a href="#cite">Cite</a>
+    <a href="#problem"><span class="en">Problem</span><span class="zh">问题</span></a>
+    <a href="#method"><span class="en">Method</span><span class="zh">方法</span></a>
+    <a href="#reuse"><span class="en">Reuse</span><span class="zh">复用</span></a>
+    <a href="#why"><span class="en">Why</span><span class="zh">原因</span></a>
+    <a href="#learn"><span class="en">Learning</span><span class="zh">学习</span></a>
+    <a href="#transfer"><span class="en">Transfer</span><span class="zh">迁移</span></a>
+    <a href="#share"><span class="en">Sharing</span><span class="zh">共享</span></a>
+    <a href="#cost"><span class="en">Cost</span><span class="zh">成本</span></a>
+    <a href="#scope"><span class="en">Scope</span><span class="zh">范围</span></a>
+    <a href="#cite"><span class="en">Cite</span><span class="zh">引用</span></a>
   </nav>
   <span class="spacer"></span>
+  <button class="iconbtn langbtn" id="lang" type="button" aria-label="Switch language / 切换语言" title="English / 中文"><span class="en">中文</span><span class="zh">EN</span></button>
   <button class="iconbtn" id="theme" type="button" aria-label="Toggle dark mode">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
@@ -47,9 +55,9 @@
 <main id="main">
 <section class="hero" id="top">
   <div>
-    <div class="kicker">S-Code · self-evolving coding agents</div>
-    <h1 class="title">Fix once.<br><span class="soft">Reuse</span> <span class="hl">safely.</span></h1>
-    <p class="lede">Coding agents meet the same failures in session after session, and every session starts with an empty context. S-Code turns an agent’s own verified repairs into short lessons it can reuse, and lets a team share the lessons that hold up under independent evaluation.</p>
+    <div class="kicker"><span class="en">S-Code · self-evolving coding agents</span><span class="zh">S-Code · 自我进化的编程智能体</span></div>
+    <h1 class="title"><span class="en">Fix once.<br><span class="soft">Reuse</span> <span class="hl">safely.</span></span><span class="zh">修复一次，<br><span class="hl">安全</span><span class="soft">复用</span>。</span></h1>
+    <p class="lede"><span class="en">Coding agents meet the same failures in session after session, and every session starts with an empty context. S-Code turns an agent’s own verified repairs into short lessons it can reuse, and lets a team share the lessons that hold up under independent evaluation.</span><span class="zh">编程智能体在一次又一次的会话中遇到同样的失败，而每次会话都从空白的上下文开始。S-Code 把智能体自己经过验证的修复转化为可以复用的简短经验，并让团队共享那些经得起独立评估的经验。</span></p>
     <p class="fullname">Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents</p>
     <p class="authors">
       <a href="https://al2wang.github.io/">Guangyuan Wang</a><sup>1,2</sup>,
@@ -62,16 +70,16 @@
     <div class="btns">
       <span class="btn primary" aria-disabled="true" title="The manuscript is in preparation">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-        Paper <span class="soon">· soon</span></span>
+        <span class="en">Paper <span class="soon">· soon</span></span><span class="zh">论文 <span class="soon">· 即将发布</span></span></span>
       <a class="btn" href="https://github.com/sai-foundation/s-code">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        Code</a>
+        <span class="en">Code</span><span class="zh">代码</span></a>
       <a class="btn" href="https://sai-foundation.github.io/s-code-docs/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Docs</a>
+        <span class="en">Docs</span><span class="zh">文档</span></a>
       <a class="btn orange" href="https://code.sai.foundation/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        Get S-Code</a>
+        <span class="en">Get S-Code</span><span class="zh">获取 S-Code</span></a>
       <a class="btn" href="#cite">BibTeX</a>
     </div>
   </div>
@@ -95,44 +103,44 @@
 
 <section class="tldr" aria-label="Key results">
   <div class="runlog reveal" id="runlog">
-    <div class="bar"><span>results.log</span><span>claude-sonnet-4.5 · same harness, same tasks · only the store varies</span></div>
+    <div class="bar"><span>results.log</span><span>claude-sonnet-4.5 · <span class="en">same harness, same tasks · only the store varies</span><span class="zh">同一框架、同一任务 · 只改变经验库</span></span></div>
     <div class="rows">
-      <div class="row"><span class="tag">reuse</span><span class="what">Success on recurring tasks over no memory, at 24 / 48 model calls</span><span class="num" data-count="+10.6 / +12.0">+10.6 / +12.0 pp<small>p = 0.003</small></span></div>
-      <div class="row"><span class="tag">reuse</span><span class="what">Over a summary memory built from the same source runs</span><span class="num">+4.6 / +6.9 pp</span></div>
-      <div class="row"><span class="tag g">cost</span><span class="what">Fewer model calls per solved task than no memory</span><span class="num">22–23%</span></div>
-      <div class="row"><span class="tag">why</span><span class="what">Applicable targets where the agent completed the relevant check: lesson vs summary</span><span class="num">34 vs 14<small>of 48</small></span></div>
-      <div class="row"><span class="tag">learn</span><span class="what">Approved lessons when the source agent is reminded to rerun its check</span><span class="num">37 → 66<small>of 144</small></span></div>
-      <div class="row"><span class="tag">bench</span><span class="what">Public benchmarks where Experiences led no memory</span><span class="num">9 of 9</span></div>
-      <div class="row"><span class="tag t">share</span><span class="what">Shared Skills admitted by two independent evaluators</span><span class="num">2 of 3</span></div>
+      <div class="row"><span class="tag"><span class="en">reuse</span><span class="zh">复用</span></span><span class="what"><span class="en">Success on recurring tasks over no memory, at 24 / 48 model calls</span><span class="zh">重复任务上相对无记忆的成功率提升（24 / 48 次模型调用）</span></span><span class="num">+10.6 / +12.0 pp<small>p = 0.003</small></span></div>
+      <div class="row"><span class="tag"><span class="en">reuse</span><span class="zh">复用</span></span><span class="what"><span class="en">Over a summary memory built from the same source runs</span><span class="zh">相对由同一批源运行构建的摘要记忆</span></span><span class="num">+4.6 / +6.9 pp</span></div>
+      <div class="row"><span class="tag g"><span class="en">cost</span><span class="zh">成本</span></span><span class="what"><span class="en">Fewer model calls per solved task than no memory</span><span class="zh">每解决一个任务，模型调用比无记忆少</span></span><span class="num">22–23%</span></div>
+      <div class="row"><span class="tag"><span class="en">why</span><span class="zh">原因</span></span><span class="what"><span class="en">Applicable targets where the agent completed the relevant check: lesson vs summary</span><span class="zh">智能体完成相关检查的适用目标数：经验 vs 摘要</span></span><span class="num">34 vs 14<small><span class="en">of 48</span><span class="zh">共 48</span></small></span></div>
+      <div class="row"><span class="tag"><span class="en">learn</span><span class="zh">学习</span></span><span class="what"><span class="en">Approved lessons when the source agent is reminded to rerun its check</span><span class="zh">提醒源智能体重跑检查后获批的经验数</span></span><span class="num">37 → 66<small><span class="en">of 144</span><span class="zh">共 144</span></small></span></div>
+      <div class="row"><span class="tag"><span class="en">bench</span><span class="zh">基准</span></span><span class="what"><span class="en">Public benchmarks where Experiences led no memory</span><span class="zh">经验优于无记忆的公开基准数</span></span><span class="num"><span class="en">9 of 9</span><span class="zh">9 / 9</span></span></div>
+      <div class="row"><span class="tag t"><span class="en">share</span><span class="zh">共享</span></span><span class="what"><span class="en">Shared Skills admitted by two independent evaluators</span><span class="zh">获两名独立评估者认可的共享技能</span></span><span class="num"><span class="en">2 of 3</span><span class="zh">2 / 3</span></span></div>
     </div>
   </div>
 </section>
 
 <!-- 01 · problem -->
 <section class="chapter" id="problem">
-  <div class="num">01 · The problem</div>
-  <h2>Every session starts from zero</h2>
-  <p class="lead">A coding agent that fixes a tricky bug today keeps none of what it learned. Tomorrow’s session meets the same kind of failure with an empty context and pays for the same exploration again.</p>
-  <p>Learning from past trajectories sounds easy and is hard in practice. Most runs carry no lesson: the agent solved the task directly, or never recovered. Advice copied from a transcript can leak file paths and secrets, can teach the agent to weaken a test, and can mislead on tasks that only look similar. S-Code therefore learns from one narrow, checkable event: <strong>a check fails, the agent edits code, and the identical check passes</strong>.</p>
+  <div class="num"><span class="en">01 · The problem</span><span class="zh">01 · 问题</span></div>
+  <h2><span class="en">Every session starts from zero</span><span class="zh">每次会话都从零开始</span></h2>
+  <p class="lead"><span class="en">A coding agent that fixes a tricky bug today keeps none of what it learned. Tomorrow’s session meets the same kind of failure with an empty context and pays for the same exploration again.</span><span class="zh">今天修好一个棘手 bug 的编程智能体，学到的东西一点也留不下来。明天的会话带着空白的上下文遇到同类失败，又要为同样的探索再付一次代价。</span></p>
+  <p><span class="en">Learning from past trajectories sounds easy and is hard in practice. Most runs carry no lesson: the agent solved the task directly, or never recovered. Advice copied from a transcript can leak file paths and secrets, can teach the agent to weaken a test, and can mislead on tasks that only look similar. S-Code therefore learns from one narrow, checkable event: <strong>a check fails, the agent edits code, and the identical check passes</strong>.</span><span class="zh">从过往轨迹中学习听起来容易，做起来难。大多数运行并不包含可学的经验：智能体要么直接解决了任务，要么始终没能恢复。从对话记录里照搬的建议可能泄露文件路径和密钥，可能教智能体削弱测试，也可能在只是看起来相似的任务上产生误导。因此，S-Code 只从一种范围很窄、可以核验的事件中学习：<strong>检查失败，智能体修改代码，完全相同的检查随后通过</strong>。</span></p>
 
   <div class="fig reveal">
     <div class="fig-head">
-      <div><div class="fig-title">Where 288 source runs went</div><div class="fig-sub">recurring coding and terminal suites · each square is one run</div></div>
+      <div><div class="fig-title"><span class="en">Where 288 source runs went</span><span class="zh">288 次源运行的去向</span></div><div class="fig-sub"><span class="en">recurring coding and terminal suites · each square is one run</span><span class="zh">重复编程与终端任务集 · 每格代表一次运行</span></div></div>
       <div class="legend" id="waffleLegend"></div>
     </div>
     <div id="waffle"></div>
-    <p class="caption">Only a corrective trajectory can produce a lesson. <b>113 of 288</b> runs did; the owner then screened out 45 and approved <b>68</b>. The rest were solved directly (93) or ended without a repair (82).</p>
+    <p class="caption"><span class="en">Only a corrective trajectory can produce a lesson. <b>113 of 288</b> runs did; the owner then screened out 45 and approved <b>68</b>. The rest were solved directly (93) or ended without a repair (82).</span><span class="zh">只有包含纠错的轨迹才能产生经验。288 次运行中有 <b>113</b> 次做到了；所有者随后筛除 45 条，批准 <b>68</b> 条。其余运行要么直接解决（93 次），要么以未修复告终（82 次）。</span></p>
   </div>
 </section>
 
-<div class="pull reveal"><blockquote>Learn only from repairs the agent can prove, and trust each lesson one gate at a time.</blockquote><cite>§3 · Method</cite></div>
+<div class="pull reveal"><blockquote><span class="en">Learn only from repairs the agent can prove, and trust each lesson one gate at a time.</span><span class="zh">只从智能体能够证明的修复中学习，让每条经验一道关卡一道关卡地赢得信任。</span></blockquote><cite><span class="en">§3 · Method</span><span class="zh">§3 · 方法</span></cite></div>
 
 <!-- 02 · method (dark band) -->
 <div class="band" id="method">
   <section class="chapter wide">
-    <div class="num">02 · The method</div>
-    <h2>A lesson earns every step of trust</h2>
-    <p class="lead" style="max-width:var(--measure)">S-Code adapts a store of short natural-language lessons while the model weights, the agent code and the retrieval policy stay fixed. Each lesson moves through six stages, and every move has a gate. Click a stage, or let it play.</p>
+    <div class="num"><span class="en">02 · The method</span><span class="zh">02 · 方法</span></div>
+    <h2><span class="en">A lesson earns every step of trust</span><span class="zh">每一步信任，都要经验自己挣来</span></h2>
+    <p class="lead" style="max-width:var(--measure)"><span class="en">S-Code adapts a store of short natural-language lessons while the model weights, the agent code and the retrieval policy stay fixed. Each lesson moves through six stages, and every move has a gate. Click a stage, or let it play.</span><span class="zh">S-Code 只调整一个由简短自然语言经验组成的经验库，模型权重、智能体代码和检索策略都保持不变。每条经验要经过六个阶段，每向前一步都有一道关卡。点击某个阶段，或让它自动播放。</span></p>
 
     <div class="life" id="life">
       <div class="life-track" id="lifeTrack"></div>
@@ -141,165 +149,165 @@
         <pre class="artifact" id="lifeArtifact" aria-label="Example record for this stage"></pre>
       </div>
       <div class="trust" aria-label="Trust boundaries">
-        <b>private</b> one actor · one workspace · encrypted · 90-day expiry
+        <b><span class="en">private</span><span class="zh">私有</span></b> <span class="en">one actor · one workspace · encrypted · 90-day expiry</span><span class="zh">单一用户 · 单一工作区 · 加密存储 · 90 天过期</span>
         <span class="rule"></span>
-        <b class="t">shared</b> sanitized text only · two independent evaluators
+        <b class="t"><span class="en">shared</span><span class="zh">共享</span></b> <span class="en">sanitized text only · two independent evaluators</span><span class="zh">仅限脱敏文本 · 两名独立评估者</span>
       </div>
     </div>
-    <p style="max-width:var(--measure); font-size:15px; margin-top:22px">Example records are abridged from an earlier development run on a SymPy issue and from a sanitized sharing demo; identifiers are shortened.</p>
+    <p style="max-width:var(--measure); font-size:15px; margin-top:22px"><span class="en">Example records are abridged from an earlier development run on a SymPy issue and from a sanitized sharing demo; identifiers are shortened.</span><span class="zh">示例记录节选自早期开发阶段在一个 SymPy 问题上的运行，以及一次脱敏后的共享演示；标识符已缩短。记录本身保留英文原文。</span></p>
   </section>
 </div>
 
 <!-- 03 · reuse -->
 <section class="chapter" id="reuse">
-  <div class="num">03 · Result 1</div>
-  <h2>Approved lessons raise success on recurring tasks</h2>
-  <p>Each suite has 36 target tasks and three disjoint source histories. Every target is attempted three times with the same router and budget: with <strong>no store</strong>, with a <strong>summary memory</strong> written from the same source runs, and with S-Code’s <strong>Experiences</strong>. The comparison with the summary separates the value of the lesson from the value of simply remembering the run.</p>
+  <div class="num"><span class="en">03 · Result 1</span><span class="zh">03 · 结果一</span></div>
+  <h2><span class="en">Approved lessons raise success on recurring tasks</span><span class="zh">获批经验提高了重复任务的成功率</span></h2>
+  <p><span class="en">Each suite has 36 target tasks and three disjoint source histories. Every target is attempted three times with the same router and budget: with <strong>no store</strong>, with a <strong>summary memory</strong> written from the same source runs, and with S-Code’s <strong>Experiences</strong>. The comparison with the summary separates the value of the lesson from the value of simply remembering the run.</span><span class="zh">每个任务集有 36 个目标任务和三段互不重叠的源历史。每个目标在相同的路由和预算下尝试三次：<strong>无记忆</strong>、使用由同一批源运行写成的<strong>摘要记忆</strong>，以及使用 S-Code 的<strong>经验（Experience）</strong>。与摘要记忆的对比，把经验本身的价值和单纯“记住这次运行”的价值区分开来。</span></p>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
-      <div><div class="fig-title">Target tasks solved</div><div class="fig-sub" id="reuseSub"></div></div>
+      <div><div class="fig-title"><span class="en">Target tasks solved</span><span class="zh">解决的目标任务</span></div><div class="fig-sub" id="reuseSub"></div></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
-        <div class="seg" id="reuseSuite" role="group" aria-label="Suite"><button aria-pressed="true" data-v="Both">both suites</button><button aria-pressed="false" data-v="Coding">coding</button><button aria-pressed="false" data-v="Terminal">terminal</button></div>
-        <div class="seg" id="reuseCap" role="group" aria-label="Model-call cap"><button aria-pressed="false" data-v="24">24 calls</button><button aria-pressed="true" data-v="48">48 calls</button></div>
+        <div class="seg" id="reuseSuite" role="group" aria-label="Suite"><button aria-pressed="true" data-v="Both"><span class="en">both suites</span><span class="zh">两个任务集</span></button><button aria-pressed="false" data-v="Coding"><span class="en">coding</span><span class="zh">编程</span></button><button aria-pressed="false" data-v="Terminal"><span class="en">terminal</span><span class="zh">终端</span></button></div>
+        <div class="seg" id="reuseCap" role="group" aria-label="Model-call cap"><button aria-pressed="false" data-v="24"><span class="en">24 calls</span><span class="zh">24 次调用</span></button><button aria-pressed="true" data-v="48"><span class="en">48 calls</span><span class="zh">48 次调用</span></button></div>
       </div>
     </div>
     <div id="reuseChart"></div>
     <div id="reuseFlips"></div>
-    <p class="caption">Paired comparisons count <b>rescues</b> (solved only with Experiences) and <b>losses</b> (solved only without). Intervals are 95% task-cluster bootstrap intervals; p-values are exact McNemar tests.</p>
+    <p class="caption"><span class="en">Paired comparisons count <b>rescues</b> (solved only with Experiences) and <b>losses</b> (solved only without). Intervals are 95% task-cluster bootstrap intervals; p-values are exact McNemar tests.</span><span class="zh">配对比较统计<b>挽回</b>（只有使用经验时才解决）和<b>丢失</b>（只有不使用经验时才解决）。区间为按任务聚类的 95% bootstrap 区间；p 值来自精确 McNemar 检验。</span></p>
   </div>
 
-  <div class="result reveal"><div class="k">Result 1</div><p>Experiences raised success over no memory by <strong>10.6</strong> and <strong>12.0 points</strong> at caps of 24 and 48 model calls (p = 0.003 at each cap), and over the same-source summary by <strong>4.6</strong> and <strong>6.9 points</strong>. The summary comparison is within noise at each cap (p = 0.20 and 0.072); pooled over both caps, a post hoc test gives +5.8 points (p = 0.022).</p></div>
+  <div class="result reveal"><div class="k"><span class="en">Result 1</span><span class="zh">结果一</span></div><p><span class="en">Experiences raised success over no memory by <strong>10.6</strong> and <strong>12.0 points</strong> at caps of 24 and 48 model calls (p = 0.003 at each cap), and over the same-source summary by <strong>4.6</strong> and <strong>6.9 points</strong>. The summary comparison is within noise at each cap (p = 0.20 and 0.072); pooled over both caps, a post hoc test gives +5.8 points (p = 0.022).</span><span class="zh">在 24 和 48 次模型调用上限下，经验相对无记忆的成功率分别提高 <strong>10.6</strong> 和 <strong>12.0 个百分点</strong>（两个上限下均为 p = 0.003），相对同源摘要记忆分别提高 <strong>4.6</strong> 和 <strong>6.9 个百分点</strong>。与摘要记忆的差异在每个上限下都处在噪声范围内（p = 0.20 和 0.072）；合并两个上限的事后检验给出 +5.8 个百分点（p = 0.022）。</span></p></div>
 
-  <h3>The middle of the difficulty range gains most</h3>
-  <p>Before the runs, every target was labeled by how many corrective actions it needs. Easy tasks rarely need help, and the hardest ones often exceed what one short lesson can carry. Toggle the cap to see where the gains land.</p>
+  <h3><span class="en">The middle of the difficulty range gains most</span><span class="zh">中等难度的任务获益最多</span></h3>
+  <p><span class="en">Before the runs, every target was labeled by how many corrective actions it needs. Easy tasks rarely need help, and the hardest ones often exceed what one short lesson can carry. Toggle the cap to see where the gains land.</span><span class="zh">运行之前，每个目标都按所需纠错动作的数量做了标注。简单任务很少需要帮助，最难的任务又常常超出一条简短经验所能承载的内容。切换调用上限，看看收益落在哪里。</span></p>
   <div class="fig reveal">
     <div class="fig-head">
-      <div><div class="fig-title">Solved of 72 per stratum</div><div class="fig-sub">post hoc subgroups, both suites</div></div>
-      <div class="seg" id="diffCap" role="group" aria-label="Model-call cap"><button aria-pressed="true" data-v="24">24 calls</button><button aria-pressed="false" data-v="48">48 calls</button></div>
+      <div><div class="fig-title"><span class="en">Solved of 72 per stratum</span><span class="zh">每个难度层的解决数（共 72）</span></div><div class="fig-sub"><span class="en">post hoc subgroups, both suites</span><span class="zh">事后分组，两个任务集</span></div></div>
+      <div class="seg" id="diffCap" role="group" aria-label="Model-call cap"><button aria-pressed="true" data-v="24"><span class="en">24 calls</span><span class="zh">24 次调用</span></button><button aria-pressed="false" data-v="48"><span class="en">48 calls</span><span class="zh">48 次调用</span></button></div>
     </div>
     <div id="diffChart"></div>
-    <p class="caption">At 24 calls, mid-difficulty targets went from 34 solved with the summary to <b>47</b> with Experiences (+18.1 points, p = 0.015).</p>
+    <p class="caption"><span class="en">At 24 calls, mid-difficulty targets went from 34 solved with the summary to <b>47</b> with Experiences (+18.1 points, p = 0.015).</span><span class="zh">在 24 次调用上限下，中等难度目标的解决数从摘要记忆的 34 个升至经验的 <b>47</b> 个（+18.1 个百分点，p = 0.015）。</span></p>
   </div>
 
   <details class="more">
-    <summary>Per-store results: one store can mislead</summary>
+    <summary><span class="en">Per-store results: one store can mislead</span><span class="zh">按经验库拆分：单个经验库也可能误导</span></summary>
     <div class="in">
       <div id="storeGrid"></div>
-      <p class="caption">Experiences minus summary memory, in points, for each of the 12 suite × cap × store cells. Experiences led no memory in 11 of 12 cells and led the summary in 8. Coding store A trailed the summary at both caps.</p>
+      <p class="caption"><span class="en">Experiences minus summary memory, in points, for each of the 12 suite × cap × store cells. Experiences led no memory in 11 of 12 cells and led the summary in 8. Coding store A trailed the summary at both caps.</span><span class="zh">12 个“任务集 × 上限 × 经验库”单元中，经验减去摘要记忆的差值（百分点）。经验在 12 个单元中有 11 个优于无记忆，有 8 个优于摘要记忆。编程经验库 A 在两个上限下都落后于摘要记忆。</span></p>
     </div>
   </details>
 </section>
 
 <!-- 04 · why -->
 <section class="chapter" id="why">
-  <div class="num">04 · Result 2</div>
-  <h2>The procedure gets used; the condition keeps it on target</h2>
-  <p>An Experience has two parts: a <strong>lesson</strong> (what to do, up to 400 characters) and an <strong>applicability condition</strong> (when it applies, up to 200). To see which part does the work, we built three task families with 16 applicable targets and 10 near misses each, and removed one part at a time.</p>
+  <div class="num"><span class="en">04 · Result 2</span><span class="zh">04 · 结果二</span></div>
+  <h2><span class="en">The procedure gets used; the condition keeps it on target</span><span class="zh">做法被用上了，适用条件让它用在该用的地方</span></h2>
+  <p><span class="en">An Experience has two parts: a <strong>lesson</strong> (what to do, up to 400 characters) and an <strong>applicability condition</strong> (when it applies, up to 200). To see which part does the work, we built three task families with 16 applicable targets and 10 near misses each, and removed one part at a time.</span><span class="zh">一条经验包含两部分：<strong>要点</strong>（做什么，最多 400 个字符）和<strong>适用条件</strong>（何时适用，最多 200 个字符）。为了弄清是哪一部分在起作用，我们构建了三个任务族，每族含 16 个适用目标和 10 个近似干扰任务，并每次移除其中一部分。</span></p>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
-      <div><div class="fig-title">What the agent did, per arm</div><div class="fig-sub" id="whySub"></div></div>
+      <div><div class="fig-title"><span class="en">What the agent did, per arm</span><span class="zh">各组中智能体的行为</span></div><div class="fig-sub" id="whySub"></div></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
-        <div class="seg" id="whySet" role="group" aria-label="Target set"><button aria-pressed="true" data-v="app">applicable (48)</button><button aria-pressed="false" data-v="near">near misses (30)</button></div>
-        <div class="seg" id="whyMetric" role="group" aria-label="Measure"><button aria-pressed="false" data-v="0">started the procedure</button><button aria-pressed="true" data-v="1">completed the check</button><button aria-pressed="false" data-v="2">solved</button></div>
+        <div class="seg" id="whySet" role="group" aria-label="Target set"><button aria-pressed="true" data-v="app"><span class="en">applicable (48)</span><span class="zh">适用目标 (48)</span></button><button aria-pressed="false" data-v="near"><span class="en">near misses (30)</span><span class="zh">近似干扰 (30)</span></button></div>
+        <div class="seg" id="whyMetric" role="group" aria-label="Measure"><button aria-pressed="false" data-v="0"><span class="en">started the procedure</span><span class="zh">开始执行做法</span></button><button aria-pressed="true" data-v="1"><span class="en">completed the check</span><span class="zh">完成相关检查</span></button><button aria-pressed="false" data-v="2"><span class="en">solved</span><span class="zh">解决任务</span></button></div>
       </div>
     </div>
     <div id="whyChart"></div>
-    <p class="caption">Each dot is one target. Two authors labeled the agent’s actions independently and disagreed on fewer than 4% of traces.</p>
+    <p class="caption"><span class="en">Each dot is one target. Two authors labeled the agent’s actions independently and disagreed on fewer than 4% of traces.</span><span class="zh">每个点代表一个目标。两位作者独立标注智能体的行为，存在分歧的轨迹不到 4%。</span></p>
   </div>
 
   <div class="bignums reveal">
-    <div class="bignum"><div class="n">34<small>/48</small></div><div class="d">applicable targets where the agent completed the relevant check with the lesson, against 14 with the summary</div></div>
-    <div class="bignum"><div class="n">6<small>/30</small></div><div class="d">near misses where the lesson’s procedure started, against 16 with the summary</div></div>
-    <div class="bignum"><div class="n t">23<small>/30</small></div><div class="d">near-miss starts once the applicability condition is removed; solved near misses fall from 21 to 16</div></div>
+    <div class="bignum"><div class="n">34<small>/48</small></div><div class="d"><span class="en">applicable targets where the agent completed the relevant check with the lesson, against 14 with the summary</span><span class="zh">使用经验时，智能体完成相关检查的适用目标数；使用摘要记忆时为 14</span></div></div>
+    <div class="bignum"><div class="n">6<small>/30</small></div><div class="d"><span class="en">near misses where the lesson’s procedure started, against 16 with the summary</span><span class="zh">经验所述做法被启动的近似干扰任务数；使用摘要记忆时为 16</span></div></div>
+    <div class="bignum"><div class="n t">23<small>/30</small></div><div class="d"><span class="en">near-miss starts once the applicability condition is removed; solved near misses fall from 21 to 16</span><span class="zh">移除适用条件后，做法在近似干扰任务上被启动的次数；这些任务的解决数从 21 降至 16</span></div></div>
   </div>
-  <div class="result reveal"><div class="k">Result 2</div><p>The procedure more than doubled how often agents completed the relevant check (paired 23 vs 3, p &lt; 0.001), and the applicability condition kept it off most near misses. Success on applicable targets rose from 26 to 32 of 48 (p = 0.21); in 8 of the 11 rescues, only the Experience arm completed the check.</p></div>
+  <div class="result reveal"><div class="k"><span class="en">Result 2</span><span class="zh">结果二</span></div><p><span class="en">The procedure more than doubled how often agents completed the relevant check (paired 23 vs 3, p &lt; 0.001), and the applicability condition kept it off most near misses. Success on applicable targets rose from 26 to 32 of 48 (p = 0.21); in 8 of the 11 rescues, only the Experience arm completed the check.</span><span class="zh">经验中的做法让智能体完成相关检查的次数增加了一倍多（配对 23 vs 3，p &lt; 0.001），适用条件则让它避开了大多数近似干扰任务。适用目标上的成功数从 26 升至 32（共 48，p = 0.21）；在 11 次挽回中，有 8 次只有经验组完成了检查。</span></p></div>
 </section>
 
-<div class="pull reveal"><blockquote>The lesson tells the agent what to check. The condition tells it where that advice applies.</blockquote><cite>§4.3 · Content ablation</cite></div>
+<div class="pull reveal"><blockquote><span class="en">The lesson tells the agent what to check. The condition tells it where that advice applies.</span><span class="zh">要点告诉智能体该检查什么，适用条件告诉它这条建议用在哪里。</span></blockquote><cite><span class="en">§4.3 · Content ablation</span><span class="zh">§4.3 · 内容消融</span></cite></div>
 
 <!-- 05 · learning -->
 <section class="chapter" id="learn">
-  <div class="num">05 · Result 3</div>
-  <h2>One reminder nearly doubles what the agent learns</h2>
-  <p>A lesson needs evidence: the failing check must be rerun after the edit. Agents often skip that rerun. Asking the source agent to rerun its check, with the same 144 sources and the same admission criteria, changes how many repairs become lessons.</p>
+  <div class="num"><span class="en">05 · Result 3</span><span class="zh">05 · 结果三</span></div>
+  <h2><span class="en">One reminder nearly doubles what the agent learns</span><span class="zh">一句提醒，让智能体学到的经验几乎翻倍</span></h2>
+  <p><span class="en">A lesson needs evidence: the failing check must be rerun after the edit. Agents often skip that rerun. Asking the source agent to rerun its check, with the same 144 sources and the same admission criteria, changes how many repairs become lessons.</span><span class="zh">经验需要证据：修改之后必须重跑之前失败的检查，而智能体常常跳过这一步。在相同的 144 个源任务和相同的准入标准下，只要提醒源智能体重跑检查，能变成经验的修复数量就会明显不同。</span></p>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
-      <div><div class="fig-title">144 source tasks, two prompts</div><div class="fig-sub">each square is one source · filled = approved Experience</div></div>
-      <div class="seg" id="learnSuite" role="group" aria-label="Suite"><button aria-pressed="true" data-v="Both">both</button><button aria-pressed="false" data-v="Coding">coding</button><button aria-pressed="false" data-v="Terminal">terminal</button></div>
+      <div><div class="fig-title"><span class="en">144 source tasks, two prompts</span><span class="zh">144 个源任务，两种提示</span></div><div class="fig-sub"><span class="en">each square is one source · filled = approved Experience</span><span class="zh">每格代表一个源任务 · 实心 = 获批经验</span></div></div>
+      <div class="seg" id="learnSuite" role="group" aria-label="Suite"><button aria-pressed="true" data-v="Both"><span class="en">both</span><span class="zh">全部</span></button><button aria-pressed="false" data-v="Coding"><span class="en">coding</span><span class="zh">编程</span></button><button aria-pressed="false" data-v="Terminal"><span class="en">terminal</span><span class="zh">终端</span></button></div>
     </div>
     <div id="learnChart"></div>
-    <p class="caption">Paired over sources, the reminder gained <b>34</b> approvals and lost <b>5</b> (+20.1 points, p &lt; 0.001). Candidates rose from 60 to 81, and hidden-test passes on the source tasks from 94 to 106. Whether the larger store also helps reuse is untested.</p>
+    <p class="caption"><span class="en">Paired over sources, the reminder gained <b>34</b> approvals and lost <b>5</b> (+20.1 points, p &lt; 0.001). Candidates rose from 60 to 81, and hidden-test passes on the source tasks from 94 to 106. Whether the larger store also helps reuse is untested.</span><span class="zh">按源任务配对，提醒带来 <b>34</b> 条新增批准，丢失 <b>5</b> 条（+20.1 个百分点，p &lt; 0.001）。候选从 60 条增至 81 条，源任务上的隐藏测试通过数从 94 增至 106。更大的经验库是否也能改善复用，尚未测试。</span></p>
   </div>
 </section>
 
 <!-- 06 · transfer -->
 <section class="chapter" id="transfer">
-  <div class="num">06 · Result 4</div>
-  <h2>Lessons travel as far as their procedure does</h2>
-  <p>On nine public benchmarks, run under adapted protocols with 8 to 36 sampled tasks each and three source histories per benchmark, Experiences solved <strong>338</strong> of 600 target attempts, the summary memory 324, and no memory 308.</p>
+  <div class="num"><span class="en">06 · Result 4</span><span class="zh">06 · 结果四</span></div>
+  <h2><span class="en">Lessons travel as far as their procedure does</span><span class="zh">经验能迁移多远，取决于做法能适用多远</span></h2>
+  <p><span class="en">On nine public benchmarks, run under adapted protocols with 8 to 36 sampled tasks each and three source histories per benchmark, Experiences solved <strong>338</strong> of 600 target attempts, the summary memory 324, and no memory 308.</span><span class="zh">在九个公开基准上（采用调整后的协议，每个基准抽样 8 到 36 个任务，各有三段源历史），600 次目标尝试中，经验解决了 <strong>338</strong> 次，摘要记忆 324 次，无记忆 308 次。</span></p>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
-      <div><div class="fig-title">Nine public benchmarks</div><div class="fig-sub">share of target attempts solved · 48-call cap</div></div>
-      <div class="seg" id="benchMode" role="group" aria-label="View"><button aria-pressed="true" data-v="rate">solve rate</button><button aria-pressed="false" data-v="base">gain over no memory</button><button aria-pressed="false" data-v="simple">gain over summary</button></div>
+      <div><div class="fig-title"><span class="en">Nine public benchmarks</span><span class="zh">九个公开基准</span></div><div class="fig-sub"><span class="en">share of target attempts solved · 48-call cap</span><span class="zh">目标尝试的解决比例 · 48 次调用上限</span></div></div>
+      <div class="seg" id="benchMode" role="group" aria-label="View"><button aria-pressed="true" data-v="rate"><span class="en">solve rate</span><span class="zh">解决率</span></button><button aria-pressed="false" data-v="base"><span class="en">gain over no memory</span><span class="zh">相对无记忆的提升</span></button><button aria-pressed="false" data-v="simple"><span class="en">gain over summary</span><span class="zh">相对摘要的提升</span></button></div>
     </div>
     <div id="benchChart"></div>
-    <p class="caption">Experiences led no memory on all nine benchmarks (pooled +5.0 points, p = 0.020) and led the summary on five (pooled +2.3 points, p = 0.26). No single benchmark’s difference is distinguishable from zero, and every benchmark has losses as well as rescues.</p>
+    <p class="caption"><span class="en">Experiences led no memory on all nine benchmarks (pooled +5.0 points, p = 0.020) and led the summary on five (pooled +2.3 points, p = 0.26). No single benchmark’s difference is distinguishable from zero, and every benchmark has losses as well as rescues.</span><span class="zh">经验在全部九个基准上都优于无记忆（合并 +5.0 个百分点，p = 0.020），在其中五个上优于摘要记忆（合并 +2.3 个百分点，p = 0.26）。单个基准上的差异都无法与零区分，而且每个基准都既有挽回也有丢失。</span></p>
   </div>
 
-  <h3>Distance decides</h3>
-  <p>We also moved targets away from the source tasks: <em>near</em> targets keep the source procedure, <em>adjacent</em> targets change the task family in the same environment, and <em>broad</em> targets change the environment.</p>
+  <h3><span class="en">Distance decides</span><span class="zh">迁移距离是关键</span></h3>
+  <p><span class="en">We also moved targets away from the source tasks: <em>near</em> targets keep the source procedure, <em>adjacent</em> targets change the task family in the same environment, and <em>broad</em> targets change the environment.</span><span class="zh">我们还让目标逐步远离源任务：<b>近</b>迁移目标保留源任务的做法，<b>邻近</b>迁移目标在同一环境中更换任务族，<b>远</b>迁移目标则更换环境。</span></p>
   <div class="fig reveal">
     <div class="fig-head">
-      <div><div class="fig-title">Gain of Experiences by transfer distance</div><div class="fig-sub">144 triplets per distance · points</div></div>
-      <div class="legend"><span><i style="background:var(--none)"></i>over no memory</span><span><i style="background:var(--exp)"></i>over summary</span></div>
+      <div><div class="fig-title"><span class="en">Gain of Experiences by transfer distance</span><span class="zh">不同迁移距离下经验带来的提升</span></div><div class="fig-sub"><span class="en">144 triplets per distance · points</span><span class="zh">每种距离 144 组三元组 · 百分点</span></div></div>
+      <div class="legend"><span><i style="background:var(--none)"></i><span class="en">over no memory</span><span class="zh">相对无记忆</span></span><span><i style="background:var(--exp)"></i><span class="en">over summary</span><span class="zh">相对摘要记忆</span></span></div>
     </div>
     <div id="distChart"></div>
-    <p class="caption">Near targets gained 14.6 points over no memory (p = 0.0011). Broad targets showed no gain (0.0 over no memory, −0.7 over the summary).</p>
+    <p class="caption"><span class="en">Near targets gained 14.6 points over no memory (p = 0.0011). Broad targets showed no gain (0.0 over no memory, −0.7 over the summary).</span><span class="zh">近迁移目标相对无记忆提升 14.6 个百分点（p = 0.0011）。远迁移目标没有提升（相对无记忆 0.0，相对摘要记忆 −0.7）。</span></p>
   </div>
 </section>
 
 <!-- 07 · sharing -->
 <section class="chapter" id="share">
-  <div class="num">07 · Result 5</div>
-  <h2>Two independent evaluators decide what the team gets</h2>
-  <p>An owner can publish an approved Experience as a sanitized <strong>Skill</strong>. Only the text, its digest and coarse provenance leave the machine. The registry verifies a Skill when two evaluators other than the publisher each report a qualifying result. A receipt fails to qualify when any task that the baseline solved at least 3 of 5 times drops to 0 with the Skill.</p>
+  <div class="num"><span class="en">07 · Result 5</span><span class="zh">07 · 结果五</span></div>
+  <h2><span class="en">Two independent evaluators decide what the team gets</span><span class="zh">团队能拿到什么，由两名独立评估者决定</span></h2>
+  <p><span class="en">An owner can publish an approved Experience as a sanitized <strong>Skill</strong>. Only the text, its digest and coarse provenance leave the machine. The registry verifies a Skill when two evaluators other than the publisher each report a qualifying result. A receipt fails to qualify when any task that the baseline solved at least 3 of 5 times drops to 0 with the Skill.</span><span class="zh">所有者可以把一条获批经验发布为脱敏后的<strong>技能（Skill）</strong>。离开本机的只有文本、它的摘要哈希和粗粒度的来源信息。当发布者以外的两名评估者各自报告合格结果时，注册中心才会验证这个技能。只要有任何一个基线 5 次中至少解决 3 次的任务，在使用技能后降为 0 次，这份回执就不合格。</span></p>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
-      <div><div class="fig-title">The verification gate on three Skills</div><div class="fig-sub">passes without → with the Skill · 3 gate tasks × 5 repeats = 15 attempts per role</div></div>
-      <div class="legend"><span><i style="background:var(--none)"></i>without</span><span><i style="background:var(--skill)"></i>with Skill</span></div>
+      <div><div class="fig-title"><span class="en">The verification gate on three Skills</span><span class="zh">三个技能的验证关卡</span></div><div class="fig-sub"><span class="en">passes without → with the Skill · 3 gate tasks × 5 repeats = 15 attempts per role</span><span class="zh">不使用 → 使用技能时的通过数 · 3 个关卡任务 × 5 次重复 = 每个角色 15 次尝试</span></div></div>
+      <div class="legend"><span><i style="background:var(--none)"></i><span class="en">without</span><span class="zh">不使用</span></span><span><i style="background:var(--skill)"></i><span class="en">with Skill</span><span class="zh">使用技能</span></span></div>
     </div>
     <div id="gateChart"></div>
-    <p class="caption">Stable sorting looked helpful in aggregate for every role, but on one of Evaluator B’s tasks it collapsed passes from 4 of 5 to 0. Only one receipt qualified, so the Skill stayed a candidate. Every receipt reported a clean poisoning probe.</p>
+    <p class="caption"><span class="en">Stable sorting looked helpful in aggregate for every role, but on one of Evaluator B’s tasks it collapsed passes from 4 of 5 to 0. Only one receipt qualified, so the Skill stayed a candidate. Every receipt reported a clean poisoning probe.</span><span class="zh">从总数看，稳定排序对每个角色似乎都有帮助，但在评估者 B 的一个任务上，它让通过数从 5 次中的 4 次跌到 0 次。只有一份回执合格，因此这个技能仍停留在候选状态。所有回执的投毒探测结果都是干净的。</span></p>
   </div>
 
   <div class="duo bleed reveal">
     <div class="fig" style="margin:0">
-      <div class="fig-title" style="margin-bottom:10px">Policy checks from isolated initial states</div>
+      <div class="fig-title" style="margin-bottom:10px"><span class="en">Policy checks from isolated initial states</span><span class="zh">从隔离的初始状态出发的策略检查</span></div>
       <div id="policyList"></div>
     </div>
     <div class="fig" style="margin:0">
-      <div class="fig-title" style="margin-bottom:10px">After release: 2 consumers × 18 new tasks</div>
+      <div class="fig-title" style="margin-bottom:10px"><span class="en">After release: 2 consumers × 18 new tasks</span><span class="zh">发布之后：2 个使用方 × 18 个新任务</span></div>
       <div id="consumerChart"></div>
-      <p class="caption" style="margin-top:6px">Pooled over both verified Skills: 47 of 72 solved with the Skill, 43 with a summary and 41 with neither (+5.6 points over the summary, p = 0.52).</p>
+      <p class="caption" style="margin-top:6px"><span class="en">Pooled over both verified Skills: 47 of 72 solved with the Skill, 43 with a summary and 41 with neither (+5.6 points over the summary, p = 0.52).</span><span class="zh">合并两个已验证的技能：72 个任务中，使用技能解决 47 个，使用摘要 43 个，两者都不用 41 个（相对摘要 +5.6 个百分点，p = 0.52）。</span></p>
     </div>
   </div>
 </section>
 
 <!-- 08 · cost -->
 <section class="chapter" id="cost">
-  <div class="num">08 · Result 6</div>
-  <h2>Fewer model calls per solved task</h2>
-  <p>An Experience is small: a median of 81 tokens when delivered, about the size of a summary item. Building a store took 6 to 13 distillation calls, against 348 to 622 calls spent collecting its source runs. The saving shows up in the target runs, which solve more tasks while making fewer calls.</p>
+  <div class="num"><span class="en">08 · Result 6</span><span class="zh">08 · 结果六</span></div>
+  <h2><span class="en">Fewer model calls per solved task</span><span class="zh">每解决一个任务，模型调用更少</span></h2>
+  <p><span class="en">An Experience is small: a median of 81 tokens when delivered, about the size of a summary item. Building a store took 6 to 13 distillation calls, against 348 to 622 calls spent collecting its source runs. The saving shows up in the target runs, which solve more tasks while making fewer calls.</span><span class="zh">一条经验很小：投放时中位数为 81 个 token，和一条摘要差不多大。构建一个经验库只需 6 到 13 次提炼调用，而收集它的源运行花费了 348 到 622 次调用。节省体现在目标运行中：解决的任务更多，调用反而更少。</span></p>
   <div class="fig reveal">
     <div class="fig-head">
-      <div><div class="fig-title" id="costTitle">Model calls per solved task</div><div class="fig-sub">216 target attempts per arm</div></div>
+      <div><div class="fig-title" id="costTitle"></div><div class="fig-sub"><span class="en">216 target attempts per arm</span><span class="zh">每组 216 次目标尝试</span></div></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
-        <div class="seg" id="costMetric" role="group" aria-label="Measure"><button aria-pressed="true" data-v="calls">calls per pass</button><button aria-pressed="false" data-v="units">cost per pass</button><button aria-pressed="false" data-v="cap">runs that hit the cap</button></div>
+        <div class="seg" id="costMetric" role="group" aria-label="Measure"><button aria-pressed="true" data-v="calls"><span class="en">calls per pass</span><span class="zh">每次通过的调用数</span></button><button aria-pressed="false" data-v="units"><span class="en">cost per pass</span><span class="zh">每次通过的成本</span></button><button aria-pressed="false" data-v="cap"><span class="en">runs that hit the cap</span><span class="zh">触及上限的运行</span></button></div>
         <div class="seg" id="costCap" role="group" aria-label="Model-call cap"><button aria-pressed="true" data-v="24">24</button><button aria-pressed="false" data-v="48">48</button></div>
       </div>
     </div>
@@ -307,43 +315,43 @@
     <p class="caption" id="costCaption"></p>
   </div>
   <div class="bignums reveal">
-    <div class="bignum"><div class="n">−23%</div><div class="d">model calls per solved task at 24 calls: 29.2 with Experiences, 37.8 with no memory</div></div>
-    <div class="bignum"><div class="n">−22%</div><div class="d">at 48 calls: 32.1 against 41.4</div></div>
-    <div class="bignum"><div class="n t">81<small> tok</small></div><div class="d">median size of a delivered Experience; the summary item is 80</div></div>
+    <div class="bignum"><div class="n">−23%</div><div class="d"><span class="en">model calls per solved task at 24 calls: 29.2 with Experiences, 37.8 with no memory</span><span class="zh">24 次调用上限下，每解决一个任务的模型调用：经验 29.2，无记忆 37.8</span></div></div>
+    <div class="bignum"><div class="n">−22%</div><div class="d"><span class="en">at 48 calls: 32.1 against 41.4</span><span class="zh">48 次调用上限下：32.1 对 41.4</span></div></div>
+    <div class="bignum"><div class="n t">81<small> tok</small></div><div class="d"><span class="en">median size of a delivered Experience; the summary item is 80</span><span class="zh">投放的经验大小中位数；摘要条目为 80</span></div></div>
   </div>
 </section>
 
 <!-- 09 · scope -->
 <section class="chapter" id="scope">
-  <div class="num">09 · Takeaways and scope</div>
-  <h2>What this means for agent builders</h2>
+  <div class="num"><span class="en">09 · Takeaways and scope</span><span class="zh">09 · 要点与适用范围</span></div>
+  <h2><span class="en">What this means for agent builders</span><span class="zh">对智能体开发者意味着什么</span></h2>
   <div class="cards">
-    <div class="card2 reveal"><div class="k">01</div><h4>Learn from evidence the harness can check</h4><p>A failing check, an edit and a passing rerun of the identical check give a lesson its provenance. A reminder to rerun the check raised approved lessons from 37 to 66 of 144.</p></div>
-    <div class="card2 reveal"><div class="k">02</div><h4>Compare against a memory of the same runs</h4><p>A summary built from the same trajectories is the fair baseline. Against it, the gain shrinks to 4.6 and 6.9 points, and the content ablation shows where the remaining gain comes from.</p></div>
-    <div class="card2 reveal"><div class="k">03</div><h4>Write when a lesson applies</h4><p>Removing the applicability condition sent the procedure into 23 of 30 near misses and cost five near-miss solves.</p></div>
-    <div class="card2 reveal"><div class="k">04</div><h4>Gate sharing on independent receipts</h4><p>Aggregate pass counts hid a task collapse in one Skill. Two qualifying receipts from evaluators other than the publisher caught it.</p></div>
+    <div class="card2 reveal"><div class="k">01</div><h4><span class="en">Learn from evidence the harness can check</span><span class="zh">从框架能够核验的证据中学习</span></h4><p><span class="en">A failing check, an edit and a passing rerun of the identical check give a lesson its provenance. A reminder to rerun the check raised approved lessons from 37 to 66 of 144.</span><span class="zh">一次失败的检查、一次修改，加上同一检查重跑通过，构成了经验的来源凭据。一句重跑检查的提醒，让 144 个源任务中的获批经验从 37 条增至 66 条。</span></p></div>
+    <div class="card2 reveal"><div class="k">02</div><h4><span class="en">Compare against a memory of the same runs</span><span class="zh">与同源运行的记忆做对比</span></h4><p><span class="en">A summary built from the same trajectories is the fair baseline. Against it, the gain shrinks to 4.6 and 6.9 points, and the content ablation shows where the remaining gain comes from.</span><span class="zh">由同一批轨迹构建的摘要才是公平的基线。与它相比，提升缩小到 4.6 和 6.9 个百分点，而内容消融揭示了剩余提升从何而来。</span></p></div>
+    <div class="card2 reveal"><div class="k">03</div><h4><span class="en">Write when a lesson applies</span><span class="zh">写明经验何时适用</span></h4><p><span class="en">Removing the applicability condition sent the procedure into 23 of 30 near misses and cost five near-miss solves.</span><span class="zh">移除适用条件后，做法在 30 个近似干扰任务中的 23 个上被启动，并因此少解决了 5 个。</span></p></div>
+    <div class="card2 reveal"><div class="k">04</div><h4><span class="en">Gate sharing on independent receipts</span><span class="zh">用独立回执为共享把关</span></h4><p><span class="en">Aggregate pass counts hid a task collapse in one Skill. Two qualifying receipts from evaluators other than the publisher caught it.</span><span class="zh">总通过数掩盖了某个技能在单个任务上的崩溃；要求发布者以外的评估者提供两份合格回执，才把它拦了下来。</span></p></div>
   </div>
 
   <details class="more">
-    <summary>Scope and limitations, as stated in the paper</summary>
+    <summary><span class="en">Scope and limitations, as stated in the paper</span><span class="zh">论文中说明的适用范围与局限</span></summary>
     <div class="in"><ul>
-      <li>All results use one model (Claude Sonnet 4.5) through one provider route, with one attempt per target, arm and store. Cross-model transfer is untested.</li>
-      <li>The gain over the summary memory is within noise at each cap; only a post hoc pooled test reaches p = 0.022. Difficulty strata and delivery rates are post hoc and descriptive.</li>
-      <li>The authors built the recurring suites and ablation families, so their tasks recur by design. Benchmarks ran under adapted protocols on 8 to 36 sampled tasks each.</li>
-      <li>Reuse has losses as well as rescues: on the benchmarks, Experiences corrected 73 of the summary arm’s failures and lost 59 of its passes. Broad transfer to a new environment showed no gain.</li>
-      <li>Retrieval gating (+6.2 points over a random item, p = 0.55) and a growing store (+5.6 points over a frozen one, p = 0.31) gave small, inconclusive differences.</li>
-      <li>Sharing was tested on 3 Skill families, 2 evaluators and 2 consumers. The sanitizer is pattern-based, the poisoning probe tests one injected rule, and evaluators attest counts that the registry recomputes without rerunning tasks.</li>
-      <li>Experiment stores held 2 to 10 Experiences admitted by the authors acting as owners, and experiments used a lexical router; the product retrieves the newest approved records. Revoking an individual approved Experience is not yet implemented.</li>
+      <li><span class="en">All results use one model (Claude Sonnet 4.5) through one provider route, with one attempt per target, arm and store. Cross-model transfer is untested.</span><span class="zh">所有结果都使用同一个模型（Claude Sonnet 4.5），经同一条服务商通道调用，每个目标、组别和经验库只尝试一次。跨模型迁移尚未测试。</span></li>
+      <li><span class="en">The gain over the summary memory is within noise at each cap; only a post hoc pooled test reaches p = 0.022. Difficulty strata and delivery rates are post hoc and descriptive.</span><span class="zh">相对摘要记忆的提升在每个上限下都处在噪声范围内；只有事后合并检验达到 p = 0.022。难度分层和投放率都是事后的描述性分析。</span></li>
+      <li><span class="en">The authors built the recurring suites and ablation families, so their tasks recur by design. Benchmarks ran under adapted protocols on 8 to 36 sampled tasks each.</span><span class="zh">重复任务集和消融任务族由作者构建，其中的任务按设计就会重复出现。公开基准采用调整后的协议，每个只抽样 8 到 36 个任务。</span></li>
+      <li><span class="en">Reuse has losses as well as rescues: on the benchmarks, Experiences corrected 73 of the summary arm’s failures and lost 59 of its passes. Broad transfer to a new environment showed no gain.</span><span class="zh">复用既有挽回也有丢失：在公开基准上，经验纠正了摘要组的 73 次失败，同时丢失了它的 59 次通过。向新环境的远迁移没有带来提升。</span></li>
+      <li><span class="en">Retrieval gating (+6.2 points over a random item, p = 0.55) and a growing store (+5.6 points over a frozen one, p = 0.31) gave small, inconclusive differences.</span><span class="zh">检索门控（相对随机条目 +6.2 个百分点，p = 0.55）和持续增长的经验库（相对冻结的经验库 +5.6 个百分点，p = 0.31）带来的差异较小，尚无定论。</span></li>
+      <li><span class="en">Sharing was tested on 3 Skill families, 2 evaluators and 2 consumers. The sanitizer is pattern-based, the poisoning probe tests one injected rule, and evaluators attest counts that the registry recomputes without rerunning tasks.</span><span class="zh">共享只在 3 个技能族、2 名评估者和 2 个使用方上测试过。脱敏器基于模式匹配，投毒探测只测试一条注入规则，评估者提交的计数由注册中心重新计算，但不会重跑任务。</span></li>
+      <li><span class="en">Experiment stores held 2 to 10 Experiences admitted by the authors acting as owners, and experiments used a lexical router; the product retrieves the newest approved records. Revoking an individual approved Experience is not yet implemented.</span><span class="zh">实验中的经验库含 2 到 10 条经验，由作者以所有者身份准入，实验使用词法路由器；产品中则检索最新的获批记录。撤销单条已批准经验的功能尚未实现。</span></li>
     </ul></div>
   </details>
 </section>
 
 <!-- cite -->
 <section class="chapter cite" id="cite">
-  <div class="num">Cite</div>
+  <div class="num"><span class="en">Cite</span><span class="zh">引用</span></div>
   <h2>BibTeX</h2>
   <div style="position:relative">
-    <button class="copy" id="copyBib" type="button">copy</button>
+    <button class="copy" id="copyBib" type="button"><span class="en">copy</span><span class="zh">复制</span></button>
 <pre id="bib">@misc{wang2026scode,
   title  = {Verified Experience and Shared Skills for Safe, Speedy,
             Self-Evolving Coding Agents},
@@ -357,8 +365,8 @@
 </main>
 
 <footer>
-  <a href="https://al2wang.github.io/">← Guangyuan Wang</a> · <a href="https://github.com/sai-foundation/s-code">S-Code on GitHub</a> · <a href="https://sai-foundation.github.io/s-code-docs/">Docs</a><br>
-  Page layout inspired by <a href="https://wanlanglin.github.io/fit-not-format-edit-harness/">Physics of Coding Agents, Part 1</a>. Charts are drawn from the paper’s result tables. Fonts: Newsreader and JetBrains Mono (SIL Open Font License).
+  <a href="https://al2wang.github.io/">← Guangyuan Wang</a> · <a href="https://github.com/sai-foundation/s-code"><span class="en">S-Code on GitHub</span><span class="zh">GitHub 上的 S-Code</span></a> · <a href="https://sai-foundation.github.io/s-code-docs/"><span class="en">Docs</span><span class="zh">文档</span></a><br>
+  <span class="en">Page layout inspired by <a href="https://wanlanglin.github.io/fit-not-format-edit-harness/">Physics of Coding Agents, Part 1</a>. Charts are drawn from the paper’s result tables. Fonts: Newsreader and JetBrains Mono (SIL Open Font License).</span><span class="zh">页面布局参考了 <a href="https://wanlanglin.github.io/fit-not-format-edit-harness/">Physics of Coding Agents, Part 1</a>。图表依据论文中的结果表绘制。字体：Newsreader 与 JetBrains Mono（SIL Open Font License）。</span>
 </footer>
 <div class="tip" id="tip" role="tooltip"></div>
 </body>
