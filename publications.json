@@ -58,7 +58,7 @@
       "venue": "Manuscript in preparation",
       "tldr": "We present S-Code, an open-source coding harness whose self-evolution layer turns observed repairs into short, auditable lessons that later sessions and other agents can safely reuse, without changing model weights or agent code.",
       "url": "https://code.sai.foundation/",
-      "links": [{"label": "Webpage", "url": "https://code.sai.foundation/"}, {"label": "Docs", "url": "https://sai-foundation.github.io/s-code-docs/"}, {"label": "Code", "url": "https://github.com/sai-foundation/s-code"}],
+      "links": [{"label": "Project Page", "url": "s-code/"}, {"label": "Webpage", "url": "https://code.sai.foundation/"}, {"label": "Docs", "url": "https://sai-foundation.github.io/s-code-docs/"}, {"label": "Code", "url": "https://github.com/sai-foundation/s-code"}],
       "selected": true
     },
     {

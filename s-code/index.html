@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-Code: Verified Experience and Shared Skills</title>
+  <meta name="description" content="S-Code turns a coding agent’s own verified repairs into short reusable lessons, called Experiences, and lets a team share the lessons that pass independent evaluation as Skills.">
+  <meta name="author" content="Guangyuan Wang, Wei Deng, Langlin Wan, Yinling Zhang, Shilong Liu">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Fix once. Reuse safely. | S-Code">
+  <meta property="og:description" content="Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://al2wang.github.io/s-code/">
+  <link rel="canonical" href="https://al2wang.github.io/s-code/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9a52'/%3E%3Cstop offset='1' stop-color='%23e2500c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <script>
+    // Apply a saved theme before first paint; storage can be unavailable (private mode, previews).
+    try { var t = localStorage.getItem("scode-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <script src="assets/app.js?v=3" defer></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">S</span>S-Code · self-evolution</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#problem">Problem</a>
+    <a href="#method">Method</a>
+    <a href="#reuse">Reuse</a>
+    <a href="#why">Why</a>
+    <a href="#learn">Learning</a>
+    <a href="#transfer">Transfer</a>
+    <a href="#share">Sharing</a>
+    <a href="#cost">Cost</a>
+    <a href="#scope">Scope</a>
+    <a href="#cite">Cite</a>
+  </nav>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="theme" type="button" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <div class="kicker">S-Code · self-evolving coding agents</div>
+    <h1 class="title">Fix once.<br><span class="soft">Reuse</span> <span class="hl">safely.</span></h1>
+    <p class="lede">Coding agents meet the same failures in session after session, and every session starts with an empty context. S-Code turns an agent’s own verified repairs into short lessons it can reuse, and lets a team share the lessons that hold up under independent evaluation.</p>
+    <p class="fullname">Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents</p>
+    <p class="authors">
+      <a href="https://al2wang.github.io/">Guangyuan Wang</a><sup>1,2</sup>,
+      Wei Deng,
+      <a href="https://wanlanglin.github.io/">Langlin Wan</a><sup>3</sup>,
+      Yinling Zhang<sup>4</sup>,
+      <a href="https://lsl.zone/">Shilong Liu</a><sup>5,6</sup>
+    </p>
+    <p class="affils"><sup>1</sup>Mila - Québec AI Institute <sup>2</sup>McGill University <sup>3</sup>Carnegie Mellon University<br><sup>4</sup>The Ohio State University <sup>5</sup>Columbia University <sup>6</sup>Princeton University</p>
+    <div class="btns">
+      <span class="btn primary" aria-disabled="true" title="The manuscript is in preparation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Paper <span class="soon">· soon</span></span>
+      <a class="btn" href="https://github.com/sai-foundation/s-code">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code</a>
+      <a class="btn" href="https://sai-foundation.github.io/s-code-docs/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Docs</a>
+      <a class="btn orange" href="https://code.sai.foundation/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        Get S-Code</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+  </div>
+
+  <figure class="console" id="console" aria-label="Animated example: a repair becomes an Experience that a later session reuses">
+    <div class="bar"><i></i><i></i><i></i><span>session 1 · source task</span></div>
+    <button class="replay" id="replay" type="button" aria-label="Replay the animation">↻ replay</button>
+    <div class="body" id="consoleBody"></div>
+    <div class="card" id="consoleCard">
+      <div class="h"><span>EXPERIENCE · <span id="cardStatus">candidate</span></span><span>private · actor + workspace</span></div>
+      <p><b style="color:#ffb27d">Lesson</b> When adding callable evaluation behavior, verify both direct and nested compositions, including symbolic arguments…<br><b style="color:#5fd3c4">Applies when</b> symbolic systems, lazy evaluators…</p>
+      <div class="gates">
+        <span class="gate" data-g="0">check flipped</span>
+        <span class="gate" data-g="1">no secrets</span>
+        <span class="gate" data-g="2">owner approved</span>
+        <span class="gate" data-g="3">reused · advisory</span>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="tldr" aria-label="Key results">
+  <div class="runlog reveal" id="runlog">
+    <div class="bar"><span>results.log</span><span>claude-sonnet-4.5 · same harness, same tasks · only the store varies</span></div>
+    <div class="rows">
+      <div class="row"><span class="tag">reuse</span><span class="what">Success on recurring tasks over no memory, at 24 / 48 model calls</span><span class="num" data-count="+10.6 / +12.0">+10.6 / +12.0 pp<small>p = 0.003</small></span></div>
+      <div class="row"><span class="tag">reuse</span><span class="what">Over a summary memory built from the same source runs</span><span class="num">+4.6 / +6.9 pp</span></div>
+      <div class="row"><span class="tag g">cost</span><span class="what">Fewer model calls per solved task than no memory</span><span class="num">22–23%</span></div>
+      <div class="row"><span class="tag">why</span><span class="what">Applicable targets where the agent completed the relevant check: lesson vs summary</span><span class="num">34 vs 14<small>of 48</small></span></div>
+      <div class="row"><span class="tag">learn</span><span class="what">Approved lessons when the source agent is reminded to rerun its check</span><span class="num">37 → 66<small>of 144</small></span></div>
+      <div class="row"><span class="tag">bench</span><span class="what">Public benchmarks where Experiences led no memory</span><span class="num">9 of 9</span></div>
+      <div class="row"><span class="tag t">share</span><span class="what">Shared Skills admitted by two independent evaluators</span><span class="num">2 of 3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · problem -->
+<section class="chapter" id="problem">
+  <div class="num">01 · The problem</div>
+  <h2>Every session starts from zero</h2>
+  <p class="lead">A coding agent that fixes a tricky bug today keeps none of what it learned. Tomorrow’s session meets the same kind of failure with an empty context and pays for the same exploration again.</p>
+  <p>Learning from past trajectories sounds easy and is hard in practice. Most runs carry no lesson: the agent solved the task directly, or never recovered. Advice copied from a transcript can leak file paths and secrets, can teach the agent to weaken a test, and can mislead on tasks that only look similar. S-Code therefore learns from one narrow, checkable event: <strong>a check fails, the agent edits code, and the identical check passes</strong>.</p>
+
+  <div class="fig reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">Where 288 source runs went</div><div class="fig-sub">recurring coding and terminal suites · each square is one run</div></div>
+      <div class="legend" id="waffleLegend"></div>
+    </div>
+    <div id="waffle"></div>
+    <p class="caption">Only a corrective trajectory can produce a lesson. <b>113 of 288</b> runs did; the owner then screened out 45 and approved <b>68</b>. The rest were solved directly (93) or ended without a repair (82).</p>
+  </div>
+</section>
+
+<div class="pull reveal"><blockquote>Learn only from repairs the agent can prove, and trust each lesson one gate at a time.</blockquote><cite>§3 · Method</cite></div>
+
+<!-- 02 · method (dark band) -->
+<div class="band" id="method">
+  <section class="chapter wide">
+    <div class="num">02 · The method</div>
+    <h2>A lesson earns every step of trust</h2>
+    <p class="lead" style="max-width:var(--measure)">S-Code adapts a store of short natural-language lessons while the model weights, the agent code and the retrieval policy stay fixed. Each lesson moves through six stages, and every move has a gate. Click a stage, or let it play.</p>
+
+    <div class="life" id="life">
+      <div class="life-track" id="lifeTrack"></div>
+      <div class="life-detail">
+        <div class="panel"><h4 id="lifeName"></h4><p id="lifeText"></p><ul class="gate-list" id="lifeGates"></ul></div>
+        <pre class="artifact" id="lifeArtifact" aria-label="Example record for this stage"></pre>
+      </div>
+      <div class="trust" aria-label="Trust boundaries">
+        <b>private</b> one actor · one workspace · encrypted · 90-day expiry
+        <span class="rule"></span>
+        <b class="t">shared</b> sanitized text only · two independent evaluators
+      </div>
+    </div>
+    <p style="max-width:var(--measure); font-size:15px; margin-top:22px">Example records are abridged from an earlier development run on a SymPy issue and from a sanitized sharing demo; identifiers are shortened.</p>
+  </section>
+</div>
+
+<!-- 03 · reuse -->
+<section class="chapter" id="reuse">
+  <div class="num">03 · Result 1</div>
+  <h2>Approved lessons raise success on recurring tasks</h2>
+  <p>Each suite has 36 target tasks and three disjoint source histories. Every target is attempted three times with the same router and budget: with <strong>no store</strong>, with a <strong>summary memory</strong> written from the same source runs, and with S-Code’s <strong>Experiences</strong>. The comparison with the summary separates the value of the lesson from the value of simply remembering the run.</p>
+
+  <div class="fig bleed reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">Target tasks solved</div><div class="fig-sub" id="reuseSub"></div></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <div class="seg" id="reuseSuite" role="group" aria-label="Suite"><button aria-pressed="true" data-v="Both">both suites</button><button aria-pressed="false" data-v="Coding">coding</button><button aria-pressed="false" data-v="Terminal">terminal</button></div>
+        <div class="seg" id="reuseCap" role="group" aria-label="Model-call cap"><button aria-pressed="false" data-v="24">24 calls</button><button aria-pressed="true" data-v="48">48 calls</button></div>
+      </div>
+    </div>
+    <div id="reuseChart"></div>
+    <div id="reuseFlips"></div>
+    <p class="caption">Paired comparisons count <b>rescues</b> (solved only with Experiences) and <b>losses</b> (solved only without). Intervals are 95% task-cluster bootstrap intervals; p-values are exact McNemar tests.</p>
+  </div>
+
+  <div class="result reveal"><div class="k">Result 1</div><p>Experiences raised success over no memory by <strong>10.6</strong> and <strong>12.0 points</strong> at caps of 24 and 48 model calls (p = 0.003 at each cap), and over the same-source summary by <strong>4.6</strong> and <strong>6.9 points</strong>. The summary comparison is within noise at each cap (p = 0.20 and 0.072); pooled over both caps, a post hoc test gives +5.8 points (p = 0.022).</p></div>
+
+  <h3>The middle of the difficulty range gains most</h3>
+  <p>Before the runs, every target was labeled by how many corrective actions it needs. Easy tasks rarely need help, and the hardest ones often exceed what one short lesson can carry. Toggle the cap to see where the gains land.</p>
+  <div class="fig reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">Solved of 72 per stratum</div><div class="fig-sub">post hoc subgroups, both suites</div></div>
+      <div class="seg" id="diffCap" role="group" aria-label="Model-call cap"><button aria-pressed="true" data-v="24">24 calls</button><button aria-pressed="false" data-v="48">48 calls</button></div>
+    </div>
+    <div id="diffChart"></div>
+    <p class="caption">At 24 calls, mid-difficulty targets went from 34 solved with the summary to <b>47</b> with Experiences (+18.1 points, p = 0.015).</p>
+  </div>
+
+  <details class="more">
+    <summary>Per-store results: one store can mislead</summary>
+    <div class="in">
+      <div id="storeGrid"></div>
+      <p class="caption">Experiences minus summary memory, in points, for each of the 12 suite × cap × store cells. Experiences led no memory in 11 of 12 cells and led the summary in 8. Coding store A trailed the summary at both caps.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 04 · why -->
+<section class="chapter" id="why">
+  <div class="num">04 · Result 2</div>
+  <h2>The procedure gets used; the condition keeps it on target</h2>
+  <p>An Experience has two parts: a <strong>lesson</strong> (what to do, up to 400 characters) and an <strong>applicability condition</strong> (when it applies, up to 200). To see which part does the work, we built three task families with 16 applicable targets and 10 near misses each, and removed one part at a time.</p>
+
+  <div class="fig bleed reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">What the agent did, per arm</div><div class="fig-sub" id="whySub"></div></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <div class="seg" id="whySet" role="group" aria-label="Target set"><button aria-pressed="true" data-v="app">applicable (48)</button><button aria-pressed="false" data-v="near">near misses (30)</button></div>
+        <div class="seg" id="whyMetric" role="group" aria-label="Measure"><button aria-pressed="false" data-v="0">started the procedure</button><button aria-pressed="true" data-v="1">completed the check</button><button aria-pressed="false" data-v="2">solved</button></div>
+      </div>
+    </div>
+    <div id="whyChart"></div>
+    <p class="caption">Each dot is one target. Two authors labeled the agent’s actions independently and disagreed on fewer than 4% of traces.</p>
+  </div>
+
+  <div class="bignums reveal">
+    <div class="bignum"><div class="n">34<small>/48</small></div><div class="d">applicable targets where the agent completed the relevant check with the lesson, against 14 with the summary</div></div>
+    <div class="bignum"><div class="n">6<small>/30</small></div><div class="d">near misses where the lesson’s procedure started, against 16 with the summary</div></div>
+    <div class="bignum"><div class="n t">23<small>/30</small></div><div class="d">near-miss starts once the applicability condition is removed; solved near misses fall from 21 to 16</div></div>
+  </div>
+  <div class="result reveal"><div class="k">Result 2</div><p>The procedure more than doubled how often agents completed the relevant check (paired 23 vs 3, p &lt; 0.001), and the applicability condition kept it off most near misses. Success on applicable targets rose from 26 to 32 of 48 (p = 0.21); in 8 of the 11 rescues, only the Experience arm completed the check.</p></div>
+</section>
+
+<div class="pull reveal"><blockquote>The lesson tells the agent what to check. The condition tells it where that advice applies.</blockquote><cite>§4.3 · Content ablation</cite></div>
+
+<!-- 05 · learning -->
+<section class="chapter" id="learn">
+  <div class="num">05 · Result 3</div>
+  <h2>One reminder nearly doubles what the agent learns</h2>
+  <p>A lesson needs evidence: the failing check must be rerun after the edit. Agents often skip that rerun. Asking the source agent to rerun its check, with the same 144 sources and the same admission criteria, changes how many repairs become lessons.</p>
+
+  <div class="fig bleed reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">144 source tasks, two prompts</div><div class="fig-sub">each square is one source · filled = approved Experience</div></div>
+      <div class="seg" id="learnSuite" role="group" aria-label="Suite"><button aria-pressed="true" data-v="Both">both</button><button aria-pressed="false" data-v="Coding">coding</button><button aria-pressed="false" data-v="Terminal">terminal</button></div>
+    </div>
+    <div id="learnChart"></div>
+    <p class="caption">Paired over sources, the reminder gained <b>34</b> approvals and lost <b>5</b> (+20.1 points, p &lt; 0.001). Candidates rose from 60 to 81, and hidden-test passes on the source tasks from 94 to 106. Whether the larger store also helps reuse is untested.</p>
+  </div>
+</section>
+
+<!-- 06 · transfer -->
+<section class="chapter" id="transfer">
+  <div class="num">06 · Result 4</div>
+  <h2>Lessons travel as far as their procedure does</h2>
+  <p>On nine public benchmarks, run under adapted protocols with 8 to 36 sampled tasks each and three source histories per benchmark, Experiences solved <strong>338</strong> of 600 target attempts, the summary memory 324, and no memory 308.</p>
+
+  <div class="fig bleed reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">Nine public benchmarks</div><div class="fig-sub">share of target attempts solved · 48-call cap</div></div>
+      <div class="seg" id="benchMode" role="group" aria-label="View"><button aria-pressed="true" data-v="rate">solve rate</button><button aria-pressed="false" data-v="base">gain over no memory</button><button aria-pressed="false" data-v="simple">gain over summary</button></div>
+    </div>
+    <div id="benchChart"></div>
+    <p class="caption">Experiences led no memory on all nine benchmarks (pooled +5.0 points, p = 0.020) and led the summary on five (pooled +2.3 points, p = 0.26). No single benchmark’s difference is distinguishable from zero, and every benchmark has losses as well as rescues.</p>
+  </div>
+
+  <h3>Distance decides</h3>
+  <p>We also moved targets away from the source tasks: <em>near</em> targets keep the source procedure, <em>adjacent</em> targets change the task family in the same environment, and <em>broad</em> targets change the environment.</p>
+  <div class="fig reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">Gain of Experiences by transfer distance</div><div class="fig-sub">144 triplets per distance · points</div></div>
+      <div class="legend"><span><i style="background:var(--none)"></i>over no memory</span><span><i style="background:var(--exp)"></i>over summary</span></div>
+    </div>
+    <div id="distChart"></div>
+    <p class="caption">Near targets gained 14.6 points over no memory (p = 0.0011). Broad targets showed no gain (0.0 over no memory, −0.7 over the summary).</p>
+  </div>
+</section>
+
+<!-- 07 · sharing -->
+<section class="chapter" id="share">
+  <div class="num">07 · Result 5</div>
+  <h2>Two independent evaluators decide what the team gets</h2>
+  <p>An owner can publish an approved Experience as a sanitized <strong>Skill</strong>. Only the text, its digest and coarse provenance leave the machine. The registry verifies a Skill when two evaluators other than the publisher each report a qualifying result. A receipt fails to qualify when any task that the baseline solved at least 3 of 5 times drops to 0 with the Skill.</p>
+
+  <div class="fig bleed reveal">
+    <div class="fig-head">
+      <div><div class="fig-title">The verification gate on three Skills</div><div class="fig-sub">passes without → with the Skill · 3 gate tasks × 5 repeats = 15 attempts per role</div></div>
+      <div class="legend"><span><i style="background:var(--none)"></i>without</span><span><i style="background:var(--skill)"></i>with Skill</span></div>
+    </div>
+    <div id="gateChart"></div>
+    <p class="caption">Stable sorting looked helpful in aggregate for every role, but on one of Evaluator B’s tasks it collapsed passes from 4 of 5 to 0. Only one receipt qualified, so the Skill stayed a candidate. Every receipt reported a clean poisoning probe.</p>
+  </div>
+
+  <div class="duo bleed reveal">
+    <div class="fig" style="margin:0">
+      <div class="fig-title" style="margin-bottom:10px">Policy checks from isolated initial states</div>
+      <div id="policyList"></div>
+    </div>
+    <div class="fig" style="margin:0">
+      <div class="fig-title" style="margin-bottom:10px">After release: 2 consumers × 18 new tasks</div>
+      <div id="consumerChart"></div>
+      <p class="caption" style="margin-top:6px">Pooled over both verified Skills: 47 of 72 solved with the Skill, 43 with a summary and 41 with neither (+5.6 points over the summary, p = 0.52).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · cost -->
+<section class="chapter" id="cost">
+  <div class="num">08 · Result 6</div>
+  <h2>Fewer model calls per solved task</h2>
+  <p>An Experience is small: a median of 81 tokens when delivered, about the size of a summary item. Building a store took 6 to 13 distillation calls, against 348 to 622 calls spent collecting its source runs. The saving shows up in the target runs, which solve more tasks while making fewer calls.</p>
+  <div class="fig reveal">
+    <div class="fig-head">
+      <div><div class="fig-title" id="costTitle">Model calls per solved task</div><div class="fig-sub">216 target attempts per arm</div></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <div class="seg" id="costMetric" role="group" aria-label="Measure"><button aria-pressed="true" data-v="calls">calls per pass</button><button aria-pressed="false" data-v="units">cost per pass</button><button aria-pressed="false" data-v="cap">runs that hit the cap</button></div>
+        <div class="seg" id="costCap" role="group" aria-label="Model-call cap"><button aria-pressed="true" data-v="24">24</button><button aria-pressed="false" data-v="48">48</button></div>
+      </div>
+    </div>
+    <div id="costChart"></div>
+    <p class="caption" id="costCaption"></p>
+  </div>
+  <div class="bignums reveal">
+    <div class="bignum"><div class="n">−23%</div><div class="d">model calls per solved task at 24 calls: 29.2 with Experiences, 37.8 with no memory</div></div>
+    <div class="bignum"><div class="n">−22%</div><div class="d">at 48 calls: 32.1 against 41.4</div></div>
+    <div class="bignum"><div class="n t">81<small> tok</small></div><div class="d">median size of a delivered Experience; the summary item is 80</div></div>
+  </div>
+</section>
+
+<!-- 09 · scope -->
+<section class="chapter" id="scope">
+  <div class="num">09 · Takeaways and scope</div>
+  <h2>What this means for agent builders</h2>
+  <div class="cards">
+    <div class="card2 reveal"><div class="k">01</div><h4>Learn from evidence the harness can check</h4><p>A failing check, an edit and a passing rerun of the identical check give a lesson its provenance. A reminder to rerun the check raised approved lessons from 37 to 66 of 144.</p></div>
+    <div class="card2 reveal"><div class="k">02</div><h4>Compare against a memory of the same runs</h4><p>A summary built from the same trajectories is the fair baseline. Against it, the gain shrinks to 4.6 and 6.9 points, and the content ablation shows where the remaining gain comes from.</p></div>
+    <div class="card2 reveal"><div class="k">03</div><h4>Write when a lesson applies</h4><p>Removing the applicability condition sent the procedure into 23 of 30 near misses and cost five near-miss solves.</p></div>
+    <div class="card2 reveal"><div class="k">04</div><h4>Gate sharing on independent receipts</h4><p>Aggregate pass counts hid a task collapse in one Skill. Two qualifying receipts from evaluators other than the publisher caught it.</p></div>
+  </div>
+
+  <details class="more">
+    <summary>Scope and limitations, as stated in the paper</summary>
+    <div class="in"><ul>
+      <li>All results use one model (Claude Sonnet 4.5) through one provider route, with one attempt per target, arm and store. Cross-model transfer is untested.</li>
+      <li>The gain over the summary memory is within noise at each cap; only a post hoc pooled test reaches p = 0.022. Difficulty strata and delivery rates are post hoc and descriptive.</li>
+      <li>The authors built the recurring suites and ablation families, so their tasks recur by design. Benchmarks ran under adapted protocols on 8 to 36 sampled tasks each.</li>
+      <li>Reuse has losses as well as rescues: on the benchmarks, Experiences corrected 73 of the summary arm’s failures and lost 59 of its passes. Broad transfer to a new environment showed no gain.</li>
+      <li>Retrieval gating (+6.2 points over a random item, p = 0.55) and a growing store (+5.6 points over a frozen one, p = 0.31) gave small, inconclusive differences.</li>
+      <li>Sharing was tested on 3 Skill families, 2 evaluators and 2 consumers. The sanitizer is pattern-based, the poisoning probe tests one injected rule, and evaluators attest counts that the registry recomputes without rerunning tasks.</li>
+      <li>Experiment stores held 2 to 10 Experiences admitted by the authors acting as owners, and experiments used a lexical router; the product retrieves the newest approved records. Revoking an individual approved Experience is not yet implemented.</li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- cite -->
+<section class="chapter cite" id="cite">
+  <div class="num">Cite</div>
+  <h2>BibTeX</h2>
+  <div style="position:relative">
+    <button class="copy" id="copyBib" type="button">copy</button>
+<pre id="bib">@misc{wang2026scode,
+  title  = {Verified Experience and Shared Skills for Safe, Speedy,
+            Self-Evolving Coding Agents},
+  author = {Wang, Guangyuan and Deng, Wei and Wan, Langlin and
+            Zhang, Yinling and Liu, Shilong},
+  year   = {2026},
+  note   = {Manuscript in preparation}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="https://al2wang.github.io/">← Guangyuan Wang</a> · <a href="https://github.com/sai-foundation/s-code">S-Code on GitHub</a> · <a href="https://sai-foundation.github.io/s-code-docs/">Docs</a><br>
+  Page layout inspired by <a href="https://wanlanglin.github.io/fit-not-format-edit-harness/">Physics of Coding Agents, Part 1</a>. Charts are drawn from the paper’s result tables. Fonts: Newsreader and JetBrains Mono (SIL Open Font License).
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+</body>
+</html>
