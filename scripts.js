@@ -42,6 +42,22 @@
     });
   });
 
+  // Research intro: show the short version by default; the button swaps in the longer one and back.
+  const introToggle = document.querySelector('.intro-toggle');
+  if (introToggle) {
+    const introShort = document.getElementById('intro-short');
+    const introLong = document.getElementById('intro-long');
+    introToggle.hidden = false;
+    introToggle.addEventListener('click', function () {
+      const expand = introToggle.getAttribute('aria-expanded') !== 'true';
+      introLong.hidden = !expand;
+      introShort.hidden = expand;
+      introToggle.setAttribute('aria-expanded', String(expand));
+      introToggle.textContent = expand ? 'Show the shorter version' : 'Read the longer version';
+      if (!expand) introToggle.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
   // Research map: a looping ascent. The line is a prolate cycloid on a rising baseline, so every loop
   // (one round of improvement) starts higher than the last; loop tops sit under the four stops.
   // Shading deepens stage by stage, and short phrases (data-via on the figure) run along the line.

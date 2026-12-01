@@ -146,6 +146,12 @@ main > section + section { margin-top: var(--section-gap); }
 .research-interests { margin-top: var(--section-gap); }
 .interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
 .interest-list li::marker { color: var(--accent); }
+/* Research intro: a short version up front; the button swaps in the longer one (scripts.js). */
+.intro-toggle { display: inline-flex; align-items: center; gap: .3rem; margin: -.2rem 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; color: var(--accent); cursor: pointer; }
+.intro-toggle::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); transition: transform .2s ease; }
+.intro-toggle[aria-expanded="true"]::after { transform: translateY(.1em) rotate(-135deg); }
+.intro-toggle[hidden] { display: none; }
+.intro-toggle:hover, .intro-toggle:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 /* Research map: a looping ascent. Each loop is one round of improvement; loop tops mark the four stops (drawn by scripts.js).
    Shades of the accent deepen from the first stop to the goal. */
 .ascent { position: relative; margin: 1.5rem 0 1.4rem; }
