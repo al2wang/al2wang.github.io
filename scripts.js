@@ -173,7 +173,9 @@
           const text = el('text', { class: 'ascent-via', dy: -7 }, svg);
           text.style.setProperty('--i', k);
           text.style.setProperty('--shade', (.55 + .2 * k).toFixed(2));
-          const tp = el('textPath', { href: '#ascent-via-' + k, startOffset: '50%', 'text-anchor': 'middle' }, text);
+          // The last phrase leads into the goal, where only half a loop follows, so it can sit further right
+          // and clear the loop on its left.
+          const tp = el('textPath', { href: '#ascent-via-' + k, startOffset: k === n - 2 ? '57%' : '50%', 'text-anchor': 'middle' }, text);
           tp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#ascent-via-' + k);
           tp.textContent = phrase;
         });
