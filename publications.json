@@ -10,7 +10,7 @@
     },
     {
       "title": "Inference on Ceilings: Chandelier Debiasing for Optimal Policy Value with Continuous Treatments under Preference Data",
-      "thumbnail": "images/publications/chandelier-debiasing.webp?v=paper-fig",
+      "thumbnail": "images/publications/chandelier-debiasing.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Junwei Lu"],
       "venue": "Manuscript in preparation",
       "tldr": "We develop principled pointwise uncertainty quantification for rewards learned from preference comparisons under a Bradley–Terry model, with a Green-function debiasing correction whose estimator provably attains oracle rates and asymptotic normality.",
@@ -26,7 +26,7 @@
     },
     {
       "title": "When Should an Agent Refresh? Adaptive Index Reuse for Efficient Long-Horizon Agentic Reasoning",
-      "thumbnail": "images/publications/adaptive-index-reuse.webp",
+      "thumbnail": "images/publications/adaptive-index-reuse.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
       "venue": "arXiv preprint. Under review, NAACL 2027",
       "tldr": "Building on IndexCache’s cross-layer index reuse for sparse-attention models such as GLM, we introduce AIR (Adaptive Index Reuse), which uses reinforcement learning to decide when a long-horizon language agent should refresh its sparse-attention selections, improving both success and speed at the same compute budget on coding, terminal and tool-use benchmarks.",
@@ -35,7 +35,7 @@
     },
     {
       "title": "AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design",
-      "thumbnail": "images/publications/aichipbench.webp",
+      "thumbnail": "images/publications/aichipbench.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Chengran Li", "Minchen Luo", "Jichen Feng", "Mengdi Wang†", "Yifan Zhang†"],
       "venue": "arXiv preprint, 2026",
       "tldr": "We introduce AIChipBench, a benchmark that tests whether LLM coding agents can turn model specifications into working AI accelerator designs, with independent held-out checks that catch failures public tests miss.",
@@ -44,7 +44,7 @@
     },
     {
       "title": "TAME: Transfer-Aware Model-Harness Co-Evolution through Learned Harness Revisions",
-      "thumbnail": "images/publications/tame.webp",
+      "thumbnail": "images/publications/tame.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
       "venue": "Preprint. Under review, ICLR 2027",
       "tldr": "We show that the harness that helps an agent most during training does not always leave the strongest model, and introduce TAME, which trains a feedback agent with reinforcement learning to revise the training harness for gains that transfer to independent deployment harnesses.",
@@ -53,7 +53,7 @@
     },
     {
       "title": "Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents",
-      "thumbnail": "images/publications/s-code.webp",
+      "thumbnail": "images/publications/s-code.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Wei Deng", "Langlin Wan", "Yinling Zhang", "Shilong Liu"],
       "venue": "Manuscript in preparation",
       "tldr": "We present S-Code, an open-source coding harness whose self-evolution layer turns observed repairs into short, auditable lessons that later sessions and other agents can safely reuse, without changing model weights or agent code.",
@@ -63,7 +63,7 @@
     },
     {
       "title": "Physics of Coding Agents: Fit, Not Format at the Edit Interface",
-      "thumbnail": "images/publications/physics-of-coding-agents.webp",
+      "thumbnail": "images/publications/physics-of-coding-agents.webp?v=recolor",
       "authors": ["Langlin Wan", "Zhixuan Liang", "Guangyuan Wang", "Shilong Liu"],
       "venue": "Preprint. Under review, FSE 2027",
       "tldr": "We show that a coding agent’s edit interface works best when it asks for the forms a model writes most reliably: task success hides large differences in cost and failure modes across interfaces, which motivates Verified Selection, a new edit interface built on this fit.",
@@ -73,7 +73,7 @@
     },
     {
       "title": "Learning Where to Constrain: Meta-Learned Trust Allocation for LLM RL Reasoning",
-      "thumbnail": "images/publications/meta-trust.webp",
+      "thumbnail": "images/publications/meta-trust.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Padideh Nouri", "Doina Precup"],
       "venue": "Math Reasoning and AI Workshop, NeurIPS 2026",
       "tldr": "We introduce Meta-TA, which meta-learns where an RL trust region should constrain an LLM’s token-level updates during reasoning, replacing hand-set allocations with one learned from feedback.",
@@ -82,7 +82,7 @@
     },
     {
       "title": "Solving Reflected Diffusion Models: A Physics-Informed Approach",
-      "thumbnail": "images/publications/reflected-diffusion.webp",
+      "thumbnail": "images/publications/reflected-diffusion.webp?v=recolor",
       "authors": ["Liyuan Xu*", "Guangyuan Wang*", "Junwei Lu"],
       "venue": "Manuscript in preparation",
       "tldr": "We build a physics-informed score estimator for reflected diffusion models with a provable dimension-free, uniform-in-time error bound, and show that enforcing the Fokker–Planck boundary condition gives competitive likelihoods and efficient sampling.",

@@ -5,13 +5,18 @@
 \documentclass[border=0pt]{standalone}
 \usepackage{tikz}
 \input{thumbstyle}
+% Sepia and copper, so this thumbnail does not share the pastel palette of the others.
+\definecolor{copper}{HTML}{B5652B}
+\definecolor{sepia}{HTML}{F4EADB}
+\definecolor{umber}{HTML}{4E3423}
+\definecolor{stone}{HTML}{8C8279}
 \newsavebox{\drawing}
 \begin{document}
 \sbox{\drawing}{%
 \begin{tikzpicture}
 \useasboundingbox (0.7,0.3) rectangle (14.9,9.7);
 % Domain with a density inside.
-\shade[inner color=accent!50, outer color=teal!12] (5.4,5.0) circle (4.1);
+\shade[inner color=copper!55, outer color=sepia] (5.4,5.0) circle (4.1);
 \foreach \x in {2.2,3.0,...,8.7} \foreach \y in {1.8,2.6,...,8.3} {
   \pgfmathtruncatemacro{\inside}{((\x-5.4)^2+(\y-5.0)^2 < 13.5) ? 1 : 0}
   \ifnum\inside=1 \fill[ink!35] (\x,\y) circle (0.06); \fi
@@ -21,19 +26,19 @@
 \draw[ink, line width=3.2pt] (5.4,5.0) circle (4.1);
 % A sample path hits the boundary and reflects.
 \pgfmathsetseed{11}
-\draw[violet, line width=2pt, decorate, decoration={random steps, segment length=5pt, amplitude=2.5pt}] (3.0,6.55) -- (8.70,7.30);
-\draw[accent!80!black, line width=2pt, decorate, decoration={random steps, segment length=5pt, amplitude=2.5pt}] (8.70,7.30) -- (7.33,4.62);
-\fill[violet] (3.0,6.55) circle (0.17);
-\fill[accent!80!black] (7.33,4.62) circle (0.17);
+\draw[umber, line width=2pt, decorate, decoration={random steps, segment length=5pt, amplitude=2.5pt}] (3.0,6.55) -- (8.70,7.30);
+\draw[copper!85!black, line width=2pt, decorate, decoration={random steps, segment length=5pt, amplitude=2.5pt}] (8.70,7.30) -- (7.33,4.62);
+\fill[umber] (3.0,6.55) circle (0.17);
+\fill[copper!85!black] (7.33,4.62) circle (0.17);
 \fill[ink] (8.76,7.35) circle (0.14);
 \draw[arrow=ink] (8.76,7.35) -- ++(35:1.35);
 \node[text=ink] at (10.25,8.75) {\lbl{$n$}};
 % Physics-informed network for the density.
-\foreach \ya in {4.6,5.8} \foreach \yb in {3.6,4.6,5.6,6.6} \draw[accent!35, line width=1pt] (11.6,\ya) -- (13.0,\yb);
-\foreach \yb in {3.6,4.6,5.6,6.6} \draw[accent!35, line width=1pt] (13.0,\yb) -- (14.4,5.1);
-\foreach \ya in {4.6,5.8} \fill[teal] (11.6,\ya) circle (0.2);
-\foreach \yb in {3.6,4.6,5.6,6.6} \fill[violet] (13.0,\yb) circle (0.2);
-\fill[accent] (14.4,5.1) circle (0.24);
+\foreach \ya in {4.6,5.8} \foreach \yb in {3.6,4.6,5.6,6.6} \draw[copper!40, line width=1pt] (11.6,\ya) -- (13.0,\yb);
+\foreach \yb in {3.6,4.6,5.6,6.6} \draw[copper!40, line width=1pt] (13.0,\yb) -- (14.4,5.1);
+\foreach \ya in {4.6,5.8} \fill[stone] (11.6,\ya) circle (0.2);
+\foreach \yb in {3.6,4.6,5.6,6.6} \fill[umber] (13.0,\yb) circle (0.2);
+\fill[copper] (14.4,5.1) circle (0.24);
 \node[text=ink] at (13.0,2.35) {\lbl{$p_\theta(x,t)$}};
 \end{tikzpicture}}%
 \begin{tikzpicture}
@@ -41,8 +46,8 @@
 % The drawing, scaled uniformly (line widths included) into the top of the canvas.
 \node[inner sep=0pt] at (8,6.85) {\scalebox{0.64}{\usebox{\drawing}}};
 % Key equations.
-\fill[mist, rounded corners=8pt] (0.35,0.3) rectangle (15.65,3.55);
-\draw[violet!70, line width=1.2pt, rounded corners=8pt] (0.35,0.3) rectangle (15.65,3.55);
+\fill[sepia!70, rounded corners=8pt] (0.35,0.3) rectangle (15.65,3.55);
+\draw[copper!70, line width=1.2pt, rounded corners=8pt] (0.35,0.3) rectangle (15.65,3.55);
 \node[text=ink, font=\fontsize{12}{14}\selectfont] at (8,1.925) {%
   \renewcommand{\arraystretch}{1.55}%
   \begin{tabular}{@{}r@{\hspace{0.9em}}l@{}}
