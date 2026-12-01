@@ -26,7 +26,7 @@
     },
     {
       "title": "When Should an Agent Refresh? Adaptive Index Reuse for Efficient Long-Horizon Agentic Reasoning",
-      "thumbnail": "images/publications/adaptive-index-reuse.webp?v=recolor",
+      "thumbnail": "images/publications/adaptive-index-reuse.webp?v=recolor2",
       "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
       "venue": "arXiv preprint. Under review, NAACL 2027",
       "tldr": "Building on IndexCache’s cross-layer index reuse for sparse-attention models such as GLM, we introduce AIR (Adaptive Index Reuse), which uses reinforcement learning to decide when a long-horizon language agent should refresh its sparse-attention selections, improving both success and speed at the same compute budget on coding, terminal and tool-use benchmarks.",
@@ -35,7 +35,7 @@
     },
     {
       "title": "AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design",
-      "thumbnail": "images/publications/aichipbench.webp?v=recolor",
+      "thumbnail": "images/publications/aichipbench.webp?v=recolor2",
       "authors": ["Guangyuan Wang", "Chengran Li", "Minchen Luo", "Jichen Feng", "Mengdi Wang†", "Yifan Zhang†"],
       "venue": "arXiv preprint, 2026",
       "tldr": "We introduce AIChipBench, a benchmark that tests whether LLM coding agents can turn model specifications into working AI accelerator designs, with independent held-out checks that catch failures public tests miss.",
@@ -44,7 +44,7 @@
     },
     {
       "title": "TAME: Transfer-Aware Model-Harness Co-Evolution through Learned Harness Revisions",
-      "thumbnail": "images/publications/tame.webp?v=recolor",
+      "thumbnail": "images/publications/tame.webp?v=recolor2",
       "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
       "venue": "Preprint. Under review, ICLR 2027",
       "tldr": "We show that the harness that helps an agent most during training does not always leave the strongest model, and introduce TAME, which trains a feedback agent with reinforcement learning to revise the training harness for gains that transfer to independent deployment harnesses.",

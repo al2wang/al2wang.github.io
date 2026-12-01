@@ -40,10 +40,17 @@ def render_pdf_region(path, page_number, rect):
 HUE_FAMILIES = [("red", 345, 15), ("orange", 15, 45), ("yellow", 45, 70), ("green", 70, 165),
                 ("teal", 165, 195), ("blue", 195, 250), ("purple", 250, 290), ("magenta", 290, 345)]
 
-# Each palette maps a source hue family to (target hue in degrees, saturation scale).
-# A saturation scale of 0 turns that family gray; "*" is the fallback for unlisted families.
+# Each palette maps a source hue family to (target hue in degrees, saturation scale[, depth]).
+# A target hue of None keeps the original hue, and a saturation scale of 0 turns that family gray.
+# Depth > 1 darkens light tints (box fills) of that family, leaving dark strokes and text nearly as
+# they are, so families can land on different shades. "*" is the fallback for unlisted families.
 PALETTES = {
     "gray": {"*": (0, 0.0)},
+    # Grayscale where each hue family becomes its own shade, so differently colored blocks stay distinct.
+    "grayshades": {"green": (0, 0.0, 1.0), "red": (0, 0.0, 1.5), "purple": (0, 0.0, 2.0), "blue": (0, 0.0, 2.7),
+                   "orange": (0, 0.0, 3.3), "yellow": (0, 0.0, 3.3), "*": (0, 0.0, 1.5)},
+    # The original hues, desaturated and a little deeper.
+    "muted": {"*": (None, 0.6, 2.0)},
     "earth": {"blue": (36, 0.45), "green": (72, 0.42), "red": (12, 0.6), "magenta": (12, 0.55),
               "teal": (30, 0.18), "purple": (340, 0.3), "orange": (34, 0.75), "yellow": (40, 0.7), "*": (30, 0.3)},
     "forest": {"green": (152, 0.9), "teal": (152, 0.7), "blue": (0, 0.0), "purple": (0, 0.0),
@@ -66,16 +73,21 @@ def recolor(figure, palette):
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     safe = np.maximum(chroma, 1e-9)
     hue = np.select([high == r, high == g], [((g - b) / safe) % 6, (b - r) / safe + 2], (r - g) / safe + 4) * 60
-    new_hue, scale = np.zeros_like(hue), np.ones_like(hue)
+    new_hue, scale, depth = np.zeros_like(hue), np.ones_like(hue), np.ones_like(hue)
     fallback = PALETTES[palette]["*"] if "*" in PALETTES[palette] else None
     for name, start, end in HUE_FAMILIES:
         member = (hue >= start) & (hue < end) if start < end else (hue >= start) | (hue < end)
         target = PALETTES[palette].get(name, fallback)
         if target is None:
-            new_hue[member] = hue[member]
-        else:
-            new_hue[member], scale[member] = target
+            target = (None, 1.0)
+        new_hue[member] = hue[member] if target[0] is None else target[0]
+        scale[member] = target[1]
+        depth[member] = target[2] if len(target) > 2 else 1.0
+    colored = chroma > 0.02
     sat = np.clip(sat * scale, 0, 1)
+    # Darken light tints by their family's depth; the weight fades out for dark pixels.
+    weight = np.clip((light - 0.3) / 0.4, 0, 1)
+    light = np.where(colored, np.clip(light - (depth - 1) * (1 - light) * weight, 0, 1), light)
     # HLS back to RGB.
     c = (1 - np.abs(2 * light - 1)) * sat
     x = c * (1 - np.abs((new_hue / 60) % 2 - 1))
