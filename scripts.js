@@ -44,12 +44,14 @@
 
   // Research map: a looping ascent. The line is a prolate cycloid on a rising baseline, so every loop
   // (one round of improvement) starts higher than the last; loop tops sit under the four stops.
+  // Shading deepens stage by stage, and short phrases (data-via on the figure) run along the line.
   const ascent = document.querySelector('.ascent');
   if (ascent) {
     const NS = 'http://www.w3.org/2000/svg';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const narrow = window.matchMedia('(max-width: 600px)');
     const stops = Array.from(ascent.querySelectorAll('.ascent-stop'));
+    const via = (ascent.getAttribute('data-via') || '').split('|').filter(Boolean);
     const svg = ascent.querySelector('.ascent-svg');
     const TAU = 2 * Math.PI;
     let settled = false, lastWidth = 0;
@@ -58,6 +60,23 @@
       Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
       if (parent) parent.appendChild(node);
       return node;
+    };
+    const toD = function (list) {
+      return list.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+    };
+    const gradient = function (parent, tag, attrs, stopsList) {
+      const g = el(tag, attrs, parent);
+      stopsList.forEach(function (s) { el('stop', { offset: s[0], style: 'stop-color: var(--accent); stop-opacity: ' + s[1] }, g); });
+      return g;
+    };
+    // Where segment pq crosses segment rs, if it does.
+    const cross = function (p, q, r, s) {
+      const d1x = q[0] - p[0], d1y = q[1] - p[1], d2x = s[0] - r[0], d2y = s[1] - r[1];
+      const den = d1x * d2y - d1y * d2x;
+      if (Math.abs(den) < 1e-9) return null;
+      const wx = r[0] - p[0], wy = r[1] - p[1];
+      const u = (wx * d2y - wy * d2x) / den, v = (wx * d1y - wy * d1x) / den;
+      return u >= 0 && u <= 1 && v >= 0 && v <= 1 ? [p[0] + u * d1x, p[1] + u * d1y] : null;
     };
 
     const draw = function () {
@@ -69,10 +88,10 @@
         // Loops under the column centers; a and b are the horizontal and vertical loop radii.
         const centers = stops.map(function (s) { return s.offsetLeft + s.offsetWidth / 2; });
         const x0 = centers[0], step = (centers[n - 1] - x0) / (n - 1);
-        const a = Math.max(step / TAU * 2.4, 30), b = 26, rise = 26;
+        const a = Math.max(step / TAU * 2.4, 30), b = 26, rise = 26, below = 30;
         width = ascent.clientWidth;
-        height = (n - 1) * rise + rise / 2 + 2 * b + 30;
-        const base = height - rise / 2 - b - 6;
+        height = (n - 1) * rise + rise / 2 + 2 * b + 30 + below;
+        const base = height - below - rise / 2 - b - 6;
         curve = function (t) { return [x0 + step * t / TAU - a * Math.sin(t), base - rise * t / TAU - b * Math.cos(t)]; };
         t0 = -0.85 * Math.PI;
       } else {
@@ -89,27 +108,86 @@
       svg.setAttribute('height', height);
       if (vertical) svg.setAttribute('width', width); else svg.removeAttribute('width');
 
-      const t1 = TAU * (n - 1), steps = Math.ceil((t1 - t0) / TAU * 90);
-      let d = '';
-      for (let i = 0; i <= steps; i++) {
-        const p = curve(t0 + (t1 - t0) * i / steps);
-        d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
-      }
-      const defs = el('defs', {}, svg);
-      const grad = el('linearGradient', { id: 'ascent-gradient', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: vertical ? 0 : width, y2: vertical ? height : 0 }, defs);
-      el('stop', { offset: 0, style: 'stop-color: var(--accent); stop-opacity: .22' }, grad);
-      el('stop', { offset: 1, style: 'stop-color: var(--accent); stop-opacity: 1' }, grad);
-
+      const t1 = TAU * (n - 1), count = Math.ceil((t1 - t0) / TAU * 90), ts = [], pts = [];
+      for (let i = 0; i <= count; i++) { const t = t0 + (t1 - t0) * i / count; ts.push(t); pts.push(curve(t)); }
+      const d = toD(pts);
       const pins = stops.map(function (s, k) { return curve(TAU * k); });
-      const leaders = vertical ? [] : pins.map(function (p) { return el('line', { class: 'ascent-leader', x1: p[0], x2: p[0], y1: 2, y2: p[1] - 10 }, svg); });
+      const last = pins[n - 1];
+
+      const defs = el('defs', {}, svg);
+      gradient(defs, 'linearGradient', { id: 'ascent-gradient', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: vertical ? 0 : width, y2: vertical ? height : 0 }, [[0, .22], [1, 1]]);
+      gradient(defs, 'radialGradient', { id: 'ascent-glow' }, [[0, .3], [1, 0]]);
+
+      if (!vertical) {
+        // Shaded ground under the line's lower edge; it reads lighter on the left because the line starts low.
+        const bins = [];
+        pts.forEach(function (p) { const k = Math.round(p[0] / 3); bins[k] = bins[k] === undefined ? p[1] : Math.max(bins[k], p[1]); });
+        let env = [];
+        bins.forEach(function (y, k) { if (y !== undefined) env.push([k * 3, y]); });
+        env = env.map(function (p, i) {
+          const w = env.slice(Math.max(0, i - 5), i + 6);
+          return [p[0], w.reduce(function (s, q) { return s + q[1]; }, 0) / w.length];
+        });
+        const top = Math.min.apply(null, env.map(function (p) { return p[1]; }));
+        gradient(defs, 'linearGradient', { id: 'ascent-area', gradientUnits: 'userSpaceOnUse', x1: 0, y1: top, x2: 0, y2: height }, [[0, .17], [.5, .05], [1, 0]]);
+        const soft = el('filter', { id: 'ascent-soft', x: '-10%', y: '-30%', width: '120%', height: '160%' }, defs);
+        el('feGaussianBlur', { stdDeviation: 6 }, soft);
+        const ground = [[env[0][0], height]].concat(env, [[env[env.length - 1][0], height]]);
+        el('path', { class: 'ascent-shade ascent-area', d: toD(ground) + 'Z', fill: 'url(#ascent-area)', filter: 'url(#ascent-soft)' }, svg);
+        // Two faint echoes of the line below it.
+        [[12, .22], [24, .11]].forEach(function (e) {
+          el('path', { class: 'ascent-shade ascent-echo', d: d, transform: 'translate(0 ' + e[0] + ')', 'stroke-opacity': e[1] }, svg);
+        });
+      }
+
+      // Fill each closed loop, a shade deeper each round.
+      for (let k = 0; k < n - 1; k++) {
+        let best = null;
+        const idx = [];
+        ts.forEach(function (t, i) { if (t >= TAU * k - Math.PI && t <= TAU * k + Math.PI && i < pts.length - 1) idx.push(i); });
+        for (let x = 0; x < idx.length; x++) {
+          for (let y = x + 2; y < idx.length; y++) {
+            const i = idx[x], jj = idx[y], hit = cross(pts[i], pts[i + 1], pts[jj], pts[jj + 1]);
+            if (hit && (!best || jj - i < best[1] - best[0])) best = [i, jj, hit];
+          }
+        }
+        if (best) {
+          const loop = [best[2]].concat(pts.slice(best[0] + 1, best[1] + 1), [best[2]]);
+          el('path', { class: 'ascent-shade ascent-loop', d: toD(loop) + 'Z', 'fill-opacity': (.08 + .07 * k).toFixed(2) }, svg);
+        }
+      }
+
+      const leaders = vertical ? [] : pins.map(function (p, k) {
+        return el('line', { class: 'ascent-leader', x1: p[0], x2: p[0], y1: 2, y2: p[1] - 11, 'stroke-opacity': (.24 + .14 * k).toFixed(2) }, svg);
+      });
+      el('circle', { class: 'ascent-shade ascent-glow', cx: last[0], cy: last[1], r: 30, fill: 'url(#ascent-glow)' }, svg);
       const path = el('path', { class: 'ascent-path', d: d, stroke: 'url(#ascent-gradient)' }, svg);
       path.style.setProperty('--len', Math.ceil(path.getTotalLength()) + 'px');
-      const last = pins[n - 1];
+
+      // Phrases along the line, centered on the valley between two loops.
+      if (!vertical) {
+        via.slice(0, n - 1).forEach(function (phrase, k) {
+          const mid = TAU * k + Math.PI, seg = [];
+          for (let i = 0; i <= 40; i++) seg.push(curve(mid - 1.3 + 2.6 * i / 40));
+          el('path', { id: 'ascent-via-' + k, d: toD(seg) }, defs);
+          const text = el('text', { class: 'ascent-via', dy: -7 }, svg);
+          text.style.setProperty('--i', k);
+          text.style.setProperty('--shade', (.55 + .2 * k).toFixed(2));
+          const tp = el('textPath', { href: '#ascent-via-' + k, startOffset: '50%', 'text-anchor': 'middle' }, text);
+          tp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#ascent-via-' + k);
+          tp.textContent = phrase;
+        });
+      }
+
       el('circle', { class: 'ascent-ring', cx: last[0], cy: last[1], r: 7 }, svg);
       const pinNodes = pins.map(function (p, k) {
-        const c = el('circle', { class: 'ascent-pin', cx: p[0], cy: p[1], r: k === n - 1 ? 6.5 : 5 }, svg);
-        c.style.setProperty('--i', k);
-        return c;
+        const g = el('g', { class: 'ascent-pin' }, svg);
+        g.style.setProperty('--i', k);
+        const r = k === n - 1 ? 6.5 : 5;
+        el('circle', { class: 'ascent-halo', cx: p[0], cy: p[1], r: r + 2.5 }, g);
+        if (k === 0) el('circle', { class: 'ascent-core ascent-core--ring', cx: p[0], cy: p[1], r: r - 1 }, g);
+        else el('circle', { class: 'ascent-core', cx: p[0], cy: p[1], r: r, 'fill-opacity': k === n - 1 ? 1 : (.3 + .3 * k).toFixed(2) }, g);
+        return g;
       });
       if (!reduce) {
         const dot = el('circle', { class: 'ascent-dot', r: 3.2 }, svg);
