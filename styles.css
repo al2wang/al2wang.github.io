@@ -146,6 +146,40 @@ main > section + section { margin-top: var(--section-gap); }
 .research-interests { margin-top: var(--section-gap); }
 .interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
 .interest-list li::marker { color: var(--accent); }
+/* Research map: a looping ascent. Each loop is one round of improvement; loop tops mark the four stops (drawn by scripts.js). */
+.ascent { position: relative; margin: 1.5rem 0 1.4rem; }
+.ascent-stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 18px; }
+.ascent-stop { opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i) * .45s + .35s); }
+.ascent.is-in .ascent-stop { opacity: 1; transform: none; }
+.ascent-step { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: var(--accent); }
+.ascent-stop h3 { margin: .1rem 0 .25rem; font-size: .98rem; font-weight: 700; }
+.ascent-stop p { margin: 0; font-size: .84rem; line-height: 1.38; color: var(--muted); }
+.ascent-stop .ascent-papers { margin-top: .35rem; font-size: .78rem; }
+.ascent-stop.goal h3 { color: var(--accent); }
+.ascent-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ascent-path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke-dashoffset 2.4s cubic-bezier(.45, 0, .2, 1) .15s; }
+.ascent.is-in .ascent-path { stroke-dashoffset: 0; }
+.ascent-leader { stroke: var(--divider); stroke-width: 1; stroke-dasharray: 2 4; transition: stroke .25s ease; }
+.ascent-leader.is-active { stroke: var(--accent); }
+.ascent-pin { fill: var(--accent); stroke: var(--background); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.ascent.is-in .ascent-pin { transform: scale(1); transition-delay: calc(var(--i) * .6s + .3s); }
+.ascent.is-settled .ascent-pin { transition-delay: 0s; }
+.ascent.is-in .ascent-pin.is-active { transform: scale(1.45); }
+.ascent-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ascent.is-settled .ascent-ring { animation: ascent-pulse 2.6s ease-out infinite; }
+@keyframes ascent-pulse { 0% { transform: scale(.7); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+.ascent-dot { fill: var(--accent); opacity: 0; transition: opacity .6s ease; }
+.ascent.is-settled .ascent-dot { opacity: .9; }
+.ascent figcaption { margin-top: .5rem; font-size: .8rem; font-style: italic; color: var(--muted); text-align: center; }
+@media (max-width: 600px) {
+  .ascent-stops { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 1.1rem; padding-left: 60px; }
+  .ascent-svg { position: absolute; left: 0; top: 0; width: 56px; }
+  .ascent figcaption { text-align: left; padding-left: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ascent-stop, .ascent-pin, .ascent-path, .ascent-dot { transition: none !important; }
+  .ascent-ring, .ascent-dot { display: none; }
+}
 .contact-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; padding: 0; margin: .25rem 0 0; list-style: none; }
 .contact-label { font-weight: 700; }
 
