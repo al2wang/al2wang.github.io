@@ -40,6 +40,7 @@
       "venue": "arXiv preprint, 2026",
       "tldr": "We introduce AIChipBench, a benchmark that tests whether LLM coding agents can turn model specifications into working AI accelerator designs, with independent held-out checks that catch failures public tests miss.",
       "url": "https://arxiv.org/abs/2611.33093v1",
+      "links": [{"label": "Paper", "url": "https://arxiv.org/abs/2611.33093v1"}, {"label": "Webpage", "url": "https://frontiereval.github.io/AIChipBench/"}],
       "selected": true
     },
     {
