@@ -1,4 +1,4 @@
-/* S-Code project page. Every chart is drawn from the paper's result tables (numbers below).
+/* Project page for "Verified Experience and Shared Skills". Every chart is drawn from the paper's result tables (numbers below).
    Text comes in English/Chinese pairs; T(en, zh) and P([en, zh]) pick the current language. */
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
   var LANG = root.getAttribute("data-lang") === "zh" ? "zh" : "en";
   function T(en, zh) { return LANG === "zh" ? zh : en; }
   function P(pair) { return pair[LANG === "zh" ? 1 : 0]; }
-  var TITLE = ["Verified Experience and Shared Skills", "经过验证的经验与共享技能"];
+  var TITLE = ["Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents", "经过验证的经验与共享技能：面向安全、快速、自我进化的编程智能体"];
   var relabels = []; // functions that rewrite JS-generated text after a language switch
 
   /* ---------------- data (paper tables) ---------------- */
@@ -54,6 +54,26 @@
              [["Consumer opted in", "使用方选择接收"], ["2/2 deliveries", "2/2 次投放"], 2],
              [["Authoritative safety failure", "权威安全检查失败"], ["2/2 Skills deprecated", "2/2 技能被弃用"], 1]],
     consumer: [[[["CSV", "round-trip"], ["CSV", "往返"]], 36, 20, 22, 23], [[["Unit", "conversion"], ["单位换算", ""]], 36, 21, 21, 24]],
+    ledger: [ // paper Table 21, from data/aggregates.json: [group, comparison, control passes, treatment passes, n, rescues, losses, delta pp, 95% CI | null, p, test, Holm p (primary family)]
+      ["rec24", "mb", 93, 116, 216, 40, 17, 10.6, [3.2, 18.1], 0.0109, "perm", 0.0327],
+      ["rec24", "ms", 106, 116, 216, 30, 20, 4.6, [-1.4, 11.1], 0.1982, "perm", 0.1982],
+      ["rec24", "sb", 93, 106, 216, 30, 17, 6.0, [-0.5, 12.5], 0.0989, "perm"],
+      ["rec48", "mb", 128, 154, 216, 48, 22, 12.0, [4.2, 19.9], 0.0062, "perm", 0.0248],
+      ["rec48", "ms", 139, 154, 216, 38, 23, 6.9, [-0.5, 14.4], 0.0953, "perm", 0.1906],
+      ["rec48", "sb", 128, 139, 216, 31, 20, 5.1, [-1.4, 11.6], 0.1739, "perm"],
+      ["bench", "mb", 308, 338, 600, 93, 63, 5.0, null, 0.0199, "mcn"],
+      ["bench", "ms", 324, 338, 600, 73, 59, 2.3, null, 0.2578, "mcn"],
+      ["dist", "near", 82, 94, 144, 28, 16, 8.3, null, 0.0961, "mcn"],
+      ["dist", "adjacent", 81, 85, 144, 29, 25, 2.8, null, 0.6835, "mcn"],
+      ["dist", "broad", 71, 70, 144, 14, 15, -0.7, null, 1.0, "mcn"],
+      ["abl", "app", 26, 32, 48, 11, 5, 12.5, null, 0.2101, "mcn"],
+      ["abl", "nearmiss", 22, 21, 30, 4, 5, -3.3, null, 1.0, "mcn"],
+      ["ret", "gr", 25, 28, 48, 7, 4, 6.2, [-4.2, 16.7], 0.4619, "perm"],
+      ["ret", "gb", 25, 28, 48, 6, 3, 6.2, [-4.2, 16.7], 0.4548, "perm"],
+      ["acc", "af", 54, 60, 108, 15, 9, 5.6, null, 0.3075, "mcn"],
+      ["skill", "ks", 43, 47, 72, 13, 9, 5.6, null, 0.5235, "mcn"],
+      ["skill", "kb", 41, 47, 72, 14, 8, 8.3, null, 0.2863, "mcn"]
+    ],
     cost: { 24: { calls: [37.8, 32.2, 29.2], units: [0.315, 0.274, 0.239], cap: [55, 31, 26] }, 48: { calls: [41.4, 36.9, 32.1], units: [0.413, 0.360, 0.318], cap: [7, 8, 4] } }
   };
   function arms() { return [T("No memory", "无记忆"), T("Summary memory", "摘要记忆"), T("Experiences", "经验")]; }
@@ -143,14 +163,15 @@
   /* run a builder the first time its element scrolls into view; rerun it (again = true) on resize or language change */
   var builders = [];
   function onView(el, fn) {
-    if (!el) return;
+    if (!el) return null;
     var item = { el: el, fn: fn, done: false };
     builders.push(item);
-    if (!("IntersectionObserver" in window)) { item.done = true; fn(); return; }
+    if (!("IntersectionObserver" in window)) { item.done = true; fn(); return item; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting && !item.done) { item.done = true; fn(); io.disconnect(); } });
     }, { rootMargin: "0px 0px -12% 0px" });
     io.observe(el);
+    return item;
   }
   function redrawAll() { builders.forEach(function (b) { if (b.done) b.fn(true); }); }
   var lastW = window.innerWidth, rt;
@@ -184,14 +205,19 @@
   }
   $("#lang").addEventListener("click", function () { setLang(LANG === "zh" ? "en" : "zh"); });
 
-  var prog = $("#progress"), navLinks = $$(".topnav a");
+  var prog = $("#progress"), navLinks = $$(".topnav a, .rail a");
   var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  var spyOrder = $$(".rail a").map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+  if (!spyOrder.length) spyOrder = sections.filter(Boolean);
   function onScroll() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (max > 0 ? 100 * window.scrollY / max : 0) + "%";
-    var cur = -1;
-    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.35) cur = i; });
-    navLinks.forEach(function (a, i) { a.classList.toggle("active", i === cur); });
+    var cur = null;
+    spyOrder.forEach(function (s) { if (s.getBoundingClientRect().top < window.innerHeight * 0.35) cur = s; });
+    navLinks.forEach(function (a, i) {
+      var ids = (a.getAttribute("data-spy") || "").split(" ").filter(Boolean);
+      a.classList.toggle("active", cur !== null && (sections[i] === cur || ids.indexOf(cur.id) >= 0));
+    });
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   if ("IntersectionObserver" in window) {
@@ -697,6 +723,115 @@
   cs.cap = seg("costCap", function (v) { cs.cap = v; drawCost(); }) || "24";
   costLabels(); relabels.push(costLabels);
   onView($("#costChart"), function (again) { if (again) $("#costChart")._w = 0; drawCost(); });
+
+  /* ---------------- 10 evidence: every completed comparison ---------------- */
+  var LG = {
+    rec24: [["Recurring suites · 24 calls", "重复任务集 · 24 次调用"], ["72 tasks × 3 stores", "72 个任务 × 3 个经验库"]],
+    rec48: [["Recurring suites · 48 calls", "重复任务集 · 48 次调用"], ["72 tasks × 3 stores", "72 个任务 × 3 个经验库"]],
+    bench: [["Nine public benchmarks", "九个公开基准"], ["200 tasks × 3 stores", "200 个任务 × 3 个经验库"]],
+    dist: [["Transfer distance", "迁移距离"], ["24 tasks × 3 stores × 2 caps each", "每档 24 个任务 × 3 个经验库 × 2 个上限"]],
+    abl: [["Content ablation", "内容消融"], ["48 applicable · 30 near-miss tasks", "48 个适用任务 · 30 个近似干扰任务"]],
+    ret: [["Retrieval policy", "检索策略"], ["24 tasks × 2 repeats", "24 个任务 × 2 次重复"]],
+    acc: [["Accumulation", "持续积累"], ["36 tasks × 3 orders", "36 个任务 × 3 种顺序"]],
+    skill: [["Shared Skills", "共享技能"], ["2 consumers × 18 tasks × 2 families", "2 个使用方 × 18 个任务 × 2 个任务族"]]
+  };
+  var LC = {
+    mb: ["Experiences vs no memory", "经验 vs 无记忆"], ms: ["Experiences vs summary", "经验 vs 摘要"], sb: ["Summary vs no memory", "摘要 vs 无记忆"],
+    near: ["near · Experiences vs summary", "近迁移 · 经验 vs 摘要"], adjacent: ["adjacent · Experiences vs summary", "邻近 · 经验 vs 摘要"],
+    broad: ["broad · Experiences vs summary", "远迁移 · 经验 vs 摘要"], app: ["applicable · Experiences vs summary", "适用 · 经验 vs 摘要"],
+    nearmiss: ["near miss · Experiences vs summary", "近似干扰 · 经验 vs 摘要"], gr: ["Gated vs random item", "门控 vs 随机条目"],
+    gb: ["Gated vs no memory", "门控 vs 无记忆"], af: ["Growing vs frozen store", "增长 vs 冻结经验库"],
+    ks: ["Skill vs summary", "技能 vs 摘要"], kb: ["Skill vs no memory", "技能 vs 无记忆"]
+  };
+  var pfmt = function (p) { return p < 0.001 ? "<0.001" : p < 0.1 ? p.toFixed(3) : p.toFixed(2); };
+  var ciTxt = function (c) { return c ? signed(c[0]) + ", " + signed(c[1]) : "–"; };
+  var testName = function (t) { return t === "perm" ? T("task-cluster permutation test", "按任务聚类的置换检验") : T("exact McNemar test", "精确 McNemar 检验"); };
+  function ledgerTip(r) {
+    return "<b>" + P(LG[r[0]][0]) + "</b><br>" + P(LC[r[1]]) +
+      "<br>" + T("passes ", "通过 ") + r[2] + " → " + r[3] + T(" of ", " / ") + r[4] + " · +" + r[5] + "/−" + r[6] +
+      "<br>Δ " + signed(r[7]) + PP() + (r[8] ? " · 95% CI (" + ciTxt(r[8]) + ")" : "") +
+      "<br>p = " + pfmt(r[9]) + " · " + testName(r[10]) + (r[11] != null ? "<br>" + T("Holm-adjusted p = ", "Holm 校正后 p = ") + pfmt(r[11]) : "");
+  }
+  var lview = "chart";
+  function drawLedger() {
+    var box = $("#ledger"), lg = $("#ledgerLegend");
+    box.innerHTML = "";
+    lg.style.display = lview === "chart" ? "" : "none";
+    lg.innerHTML = '<span><i class="dot-f"></i>p &lt; 0.05</span><span><i class="dot-o"></i>p ≥ 0.05</span><span><i class="ci-k"></i>' +
+      T("95% task-cluster interval", "按任务聚类的 95% 区间") + "</span><span>★ " + T("primary family", "主要比较族") + "</span>";
+    if (lview === "table") {
+      var wrap = h("div", "tbl", box), tb = h("table", "matrix ledger-table", wrap);
+      h("thead", null, tb, "<tr><th>" + [T("Study", "研究"), T("Comparison", "比较"), T("Passes", "通过数"), "+/−", "Δ (pp)", "95% CI", "p", T("Test", "检验")].join("</th><th>") + "</th></tr>");
+      var body = h("tbody", null, tb), prevG = null;
+      D.ledger.forEach(function (r) {
+        var tr = h("tr", null, body);
+        h("td", "grp", tr, r[0] !== prevG ? P(LG[r[0]][0]) : ""); prevG = r[0];
+        h("td", null, tr, (r[11] != null ? "★ " : "") + P(LC[r[1]]));
+        h("td", "n", tr, r[2] + " → " + r[3] + " / " + r[4]);
+        h("td", "n", tr, "+" + r[5] + "/−" + r[6]);
+        h("td", "n", tr, signed(r[7]));
+        h("td", "n", tr, ciTxt(r[8]));
+        h("td", "n", tr, pfmt(r[9]) + (r[11] != null ? " <small>Holm " + pfmt(r[11]) + "</small>" : ""));
+        h("td", null, tr, testName(r[10]));
+      });
+      return;
+    }
+    var w = Math.max(300, box.clientWidth), narrow = w < 620;
+    var labelW = narrow ? 6 : 290, valW = narrow ? 46 : 128, rowH = narrow ? 38 : 26, headH = 32;
+    var H = 26, prev = null;
+    D.ledger.forEach(function (r) { if (r[0] !== prev) { H += headH; prev = r[0]; } H += rowH; });
+    var c = canvas(box, H), plotW = c.w - labelW - valW - 12, lo = -15, hi = 25;
+    var x = function (v) { return labelW + plotW * (v - lo) / (hi - lo); };
+    var gg = svg("g", { "class": "grid axis" }, c.s);
+    [-10, 0, 10, 20].forEach(function (t) {
+      var l = svg("line", { x1: x(t), x2: x(t), y1: 6, y2: H - 22 }, gg); if (t === 0) l.style.stroke = "var(--ink-2)";
+      svg("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, gg).textContent = (t > 0 ? "+" : "") + t;
+    });
+    var y = 0; prev = null;
+    D.ledger.forEach(function (r, i) {
+      if (r[0] !== prev) {
+        prev = r[0];
+        var gt = svg("text", { x: 0, y: y + 22, "class": narrow ? "name halo" : "name" }, c.s); gt.style.fontWeight = 700; gt.textContent = P(LG[r[0]][0]);
+        if (!narrow) { var gs = svg("text", { x: c.w, y: y + 22, "class": "lbl", "text-anchor": "end" }, c.s); gs.textContent = P(LG[r[0]][1]); }
+        y += headH;
+      }
+      var cy = narrow ? y + 26 : y + rowH / 2;
+      var lab = svg("text", { x: narrow ? 6 : 12, y: narrow ? y + 12 : cy + 4, "class": "lbl" }, c.s);
+      lab.textContent = (r[11] != null ? "★ " : "") + P(LC[r[1]]) + (narrow ? "  ·  p " + pfmt(r[9]) : "");
+      if (narrow) lab.setAttribute("class", "lbl halo");
+      if (r[8]) {
+        var ci = svg("line", { x1: x(r[8][0]), x2: x(r[8][1]), y1: cy, y2: cy }, c.s);
+        ci.style.stroke = "var(--ink-2)"; ci.style.strokeWidth = 2; ci.style.strokeLinecap = "round";
+      }
+      var dot = svg("circle", { cx: x(0), cy: cy, r: 5.5 }, c.s), sig = r[9] < 0.05;
+      dot.style.fill = sig ? "var(--exp)" : "var(--card)"; dot.style.stroke = "var(--exp)"; dot.style.strokeWidth = 2;
+      tween(dot, { cx: x(r[7]) }, 900, i * 28);
+      var vt = svg("text", { x: c.w, y: cy + 4, "class": "val", "text-anchor": "end" }, c.s);
+      vt.textContent = narrow ? signed(r[7]) : signed(r[7]) + " · p " + pfmt(r[9]);
+      var hit = svg("rect", { x: 0, y: y, width: c.w, height: rowH, rx: 6, "class": "hit" }, c.s);
+      bindTip(hit, function () { return ledgerTip(r); });
+      y += rowH;
+    });
+  }
+  var ledgerItem = null;
+  lview = seg("ledgerView", function (v) { lview = v; if (ledgerItem) ledgerItem.done = true; drawLedger(); }) || "chart";
+  ledgerItem = onView($("#ledger"), drawLedger);
+
+  /* ---------------- figure lightbox ---------------- */
+  var lb = $("#lightbox");
+  if (lb) {
+    var lbImg = $("img", lb), lbBack = null;
+    var lbClose = function () { lb.hidden = true; document.body.style.overflow = ""; if (lbBack) lbBack.focus(); };
+    $$(".zoom").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var im = $("img", b);
+        lbImg.src = b.getAttribute("data-zoom"); lbImg.alt = im ? im.alt : "";
+        lb.hidden = false; document.body.style.overflow = "hidden"; lbBack = b; $(".lb-close", lb).focus();
+      });
+    });
+    lb.addEventListener("click", lbClose);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) lbClose(); });
+  }
 
   /* ---------------- cite ---------------- */
   var copyBtn = $("#copyBib"), copyHTML = copyBtn.innerHTML;
