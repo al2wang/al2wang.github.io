@@ -12,7 +12,7 @@
   var LANG = root.getAttribute("data-lang") === "zh" ? "zh" : "en";
   function T(en, zh) { return LANG === "zh" ? zh : en; }
   function P(pair) { return pair[LANG === "zh" ? 1 : 0]; }
-  var TITLE = ["S-Code: Verified Experience and Shared Skills", "S-Code：经过验证的经验与共享技能"];
+  var TITLE = ["Verified Experience and Shared Skills", "经过验证的经验与共享技能"];
   var relabels = []; // functions that rewrite JS-generated text after a language switch
 
   /* ---------------- data (paper tables) ---------------- */
