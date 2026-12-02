@@ -309,7 +309,7 @@ footer a { color: var(--ink-2); }
 
 /* ---------- language toggle (EN / 中文) ---------- */
 html:not([data-lang="zh"]) .zh, html[data-lang="zh"] .en { display: none !important; }
-.langbtn { width: auto; padding: 0 11px; margin-right: 8px; font: 600 12px var(--mono); letter-spacing: .02em; }
+.langbtn { width: auto; padding: 0 11px; margin-right: 8px; font: 600 12px var(--mono); letter-spacing: .02em; white-space: nowrap; flex-shrink: 0; }
 html[data-lang="zh"] body { line-height: 1.8; }
 html[data-lang="zh"] .title, html[data-lang="zh"] .chapter h2, html[data-lang="zh"] .chapter h3,
 html[data-lang="zh"] .pull blockquote, html[data-lang="zh"] .card2 h4 { letter-spacing: .01em; }
@@ -325,6 +325,11 @@ html[data-lang="zh"] .lede { line-height: 1.75; }
 .title .sub { display: block; margin-top: .42em; font-size: .46em; font-weight: 500; line-height: 1.22; letter-spacing: -.01em; color: var(--ink-2); }
 html[data-lang="zh"] .title .sub { font-size: .5em; }
 .brand .logo svg { width: 14px; height: 14px; color: #fff; }
+.brand { flex-shrink: 0; }
+.brand .bt { display: flex; flex-direction: column; font: 600 11.5px/1.2 var(--mono); letter-spacing: -.01em; }
+.brand .bt b { font-weight: 600; }
+.topnav { min-width: 0; }
+@media (min-width: 641px) and (max-width: 1100px) { .brand .bt { display: none !important; } }
 
 /* ---------- chapter rail (wide screens only) ---------- */
 .rail { position: fixed; left: 14px; top: 50%; transform: translateY(-50%); z-index: 40; display: none; flex-direction: column; gap: 2px;
