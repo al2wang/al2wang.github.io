@@ -203,7 +203,7 @@
     relabels.forEach(function (fn) { fn(); });
     redrawAll();
   }
-  $("#lang").addEventListener("click", function () { setLang(LANG === "zh" ? "en" : "zh"); });
+  $("#lang").addEventListener("click", function () { setLang(LANG === "zh" ? "en" : "zh"); fitTex(); });
 
   var prog = $("#progress"), navLinks = $$(".topnav a, .rail a");
   var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
@@ -308,7 +308,7 @@
   /* ---------------- TeX: KaTeX (self-hosted) renders .tx elements and \( ... \) segments ---------------- */
   function texOne(el, src, display) {
     if (!window.katex) { el.textContent = src; return; }
-    try { window.katex.render(src, el, { displayMode: !!display, throwOnError: false }); } catch (e) { el.textContent = src; }
+    try { window.katex.render(src, el, { displayMode: !!display, throwOnError: false, strict: "ignore" }); } catch (e) { el.textContent = src; }
   }
   function texAll() {
     $$(".tx").forEach(function (el) {
@@ -325,6 +325,27 @@
     });
   }
   texAll();
+  /* scale a display equation down to its box on narrow screens (never below 62%) */
+  function fitTex() {
+    $$(".tx.dm").forEach(function (el) {
+      var k = $(".katex-display > .katex", el); if (!k) return;
+      k.style.fontSize = "";
+      var avail = el.clientWidth, need = k.scrollWidth;
+      if (!avail || need <= avail) return;
+      var cur = parseFloat(window.getComputedStyle(k).fontSize);
+      k.style.fontSize = (cur * Math.max(0.62, (avail - 2) / need)).toFixed(2) + "px";
+    });
+  }
+  fitTex();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTex);
+  var fitT;
+  window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitTex, 150); });
+
+  /* ---------------- 03 formal model: algorithm tabs ---------------- */
+  (function () {
+    var show = function (v) { $$(".algo[data-a]").forEach(function (p) { p.hidden = p.getAttribute("data-a") !== v; }); };
+    show(seg("algoView", show) || "a1");
+  })();
 
   /* ---------------- 02 lifecycle (example records stay in English) ---------------- */
   var LIFE = [

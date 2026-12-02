@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="zh-CN" href="https://al2wang.github.io/s-code/?lang=zh">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9a52'/%3E%3Cstop offset='1' stop-color='%23e2500c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 16.5l4.6 4.6L23.2 11.4' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/katex/katex.min.css">
-  <link rel="stylesheet" href="assets/style.css?v=14">
+  <link rel="stylesheet" href="assets/style.css?v=16">
   <script>
     // Apply the saved theme and language before first paint; storage can be unavailable (private mode, previews).
     (function () {
@@ -27,7 +27,7 @@
     })();
   </script>
   <script src="assets/katex/katex.min.js" defer></script>
-  <script src="assets/app.js?v=9" defer></script>
+  <script src="assets/app.js?v=11" defer></script>
 </head>
 <body>
 <a class="sr-only" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
@@ -36,7 +36,7 @@
   <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.3 4.3L18.5 7.8"/></svg></span><span class="bt en"><b>Verified Experience</b><b>Shared Skills</b></span><span class="bt zh"><b>经过验证的经验</b><b>共享技能</b></span></a>
   <nav class="topnav" aria-label="Sections">
     <a href="#problem"><span class="en">Problem</span><span class="zh">问题</span></a>
-    <a href="#method"><span class="en">Method</span><span class="zh">方法</span></a>
+    <a href="#method" data-spy="method formal"><span class="en">Method</span><span class="zh">方法</span></a>
     <a href="#prior"><span class="en">Prior work</span><span class="zh">相关工作</span></a>
     <a href="#reuse" data-spy="reuse why learn transfer"><span class="en">Results</span><span class="zh">结果</span></a>
     <a href="#share" data-spy="share cost"><span class="en">Sharing &amp; cost</span><span class="zh">共享与成本</span></a>
@@ -55,15 +55,16 @@
 <nav class="rail" aria-label="Chapters">
   <a href="#problem"><i>01</i><span><span class="en">Problem</span><span class="zh">问题</span></span></a>
   <a href="#method"><i>02</i><span><span class="en">Method</span><span class="zh">方法</span></span></a>
-  <a href="#prior"><i>03</i><span><span class="en">Prior work</span><span class="zh">相关工作</span></span></a>
-  <a href="#reuse"><i>04</i><span><span class="en">Reuse</span><span class="zh">复用</span></span></a>
-  <a href="#why"><i>05</i><span><span class="en">Why it works</span><span class="zh">原因</span></span></a>
-  <a href="#learn"><i>06</i><span><span class="en">Learning</span><span class="zh">学习</span></span></a>
-  <a href="#transfer"><i>07</i><span><span class="en">Transfer</span><span class="zh">迁移</span></span></a>
-  <a href="#share"><i>08</i><span><span class="en">Sharing</span><span class="zh">共享</span></span></a>
-  <a href="#cost"><i>09</i><span><span class="en">Cost</span><span class="zh">成本</span></span></a>
-  <a href="#evidence"><i>10</i><span><span class="en">Evidence</span><span class="zh">证据</span></span></a>
-  <a href="#scope"><i>11</i><span><span class="en">Takeaways</span><span class="zh">要点</span></span></a>
+  <a href="#formal"><i>03</i><span><span class="en">Formal model</span><span class="zh">形式化</span></span></a>
+  <a href="#prior"><i>04</i><span><span class="en">Prior work</span><span class="zh">相关工作</span></span></a>
+  <a href="#reuse"><i>05</i><span><span class="en">Reuse</span><span class="zh">复用</span></span></a>
+  <a href="#why"><i>06</i><span><span class="en">Why it works</span><span class="zh">原因</span></span></a>
+  <a href="#learn"><i>07</i><span><span class="en">Learning</span><span class="zh">学习</span></span></a>
+  <a href="#transfer"><i>08</i><span><span class="en">Transfer</span><span class="zh">迁移</span></span></a>
+  <a href="#share"><i>09</i><span><span class="en">Sharing</span><span class="zh">共享</span></span></a>
+  <a href="#cost"><i>10</i><span><span class="en">Cost</span><span class="zh">成本</span></span></a>
+  <a href="#evidence"><i>11</i><span><span class="en">Evidence</span><span class="zh">证据</span></span></a>
+  <a href="#scope"><i>12</i><span><span class="en">Takeaways</span><span class="zh">要点</span></span></a>
   <a href="#cite"><i>↓</i><span><span class="en">Cite</span><span class="zh">引用</span></span></a>
 </nav>
 
@@ -181,9 +182,112 @@
   </section>
 </div>
 
-<!-- 03 · prior work -->
+<!-- 03 · formal model -->
+<section class="chapter" id="formal">
+  <div class="num"><span class="en">03 · The method, formally</span><span class="zh">03 · 方法的形式化</span></div>
+  <h2><span class="en">The rules behind each step</span><span class="zh">每一步背后的规则</span></h2>
+  <p><span class="en">Each Experience is a record <span class="tx">e=(\ell,\alpha,\epsilon,s)</span>: a lesson <span class="tx">\ell</span> of at most 400 characters, an applicability statement <span class="tx">\alpha</span> of at most 200, bounded evidence <span class="tx">\epsilon</span> and a status <span class="tx">s\in\{\textit{candidate},\textit{approved},\textit{rejected}\}</span>. The Experiences of actor <span class="tx">a</span> in workspace <span class="tx">w</span> form a private store <span class="tx">M_{a,w}</span>, and after turn <span class="tx">t</span> the store changes only through acquisition and authorized decisions,</span><span class="zh">每条经验是一个记录 <span class="tx">e=(\ell,\alpha,\epsilon,s)</span>：最多 400 个字符的要点 <span class="tx">\ell</span>、最多 200 个字符的适用条件 <span class="tx">\alpha</span>、有上限的证据 <span class="tx">\epsilon</span>，以及状态 <span class="tx">s\in\{\textit{candidate},\textit{approved},\textit{rejected}\}</span>。用户 <span class="tx">a</span> 在工作区 <span class="tx">w</span> 中的经验构成私有库 <span class="tx">M_{a,w}</span>；第 <span class="tx">t</span> 个回合之后，该库只会通过获取和授权决定发生变化：</span></p>
+  <div class="tx dm">M^{t+1}_{a,w} \;=\; U\bigl(M^{t}_{a,w},\,\tau_t,\,d_t\bigr),</div>
+  <p><span class="en">where <span class="tx">\tau_t</span> is the turn’s trace, <span class="tx">d_t</span> the decisions recorded by authorized principals, and <span class="tx">U</span> may add a candidate distilled from <span class="tx">\tau_t</span> and applies <span class="tx">d_t</span> (paper Eq. 1). Model weights, agent code and the retrieval policy stay fixed. The boxes state when a turn yields a candidate, when an evaluation lets its owner approve it and which records a later turn receives; the algorithms below apply these rules.</span><span class="zh">其中 <span class="tx">\tau_t</span> 是该回合的轨迹，<span class="tx">d_t</span> 是授权主体记录的决定；<span class="tx">U</span> 可以加入一条从 <span class="tx">\tau_t</span> 提炼出的候选，并执行 <span class="tx">d_t</span>（论文式 1）。模型权重、智能体代码和检索策略都保持不变。下面三个框分别说明一个回合何时产生候选、评估何时允许所有者批准候选，以及后续回合会收到哪些记录；再下面的算法执行这些规则。</span></p>
+  <div class="eqgrid bleed">
+    <div class="eqbox span2 reveal">
+      <div class="k"><span class="en">Acquisition trigger · paper Eq. 9</span><span class="zh">获取触发条件 · 论文式 9</span></div>
+      <p><span class="en">Number the observations of a trace <span class="tx">T</span> in execution order. <span class="tx">\mathcal{V}</span> indexes the check runs, each with an identity <span class="tx">\iota_j</span> (same command, same arguments) and an outcome <span class="tx">\pi_j\in\{0,1\}</span>, which is 1 when the command exits with status zero; <span class="tx">\mathcal{E}</span> indexes successful edits. For an identity <span class="tx">\iota</span>, <span class="tx">p_\iota=\max\{j\in\mathcal{V}:\iota_j=\iota\}</span> is its final run and <span class="tx">f_\iota=\max\{j\in\mathcal{V}:j&lt;p_\iota,\ \iota_j=\iota,\ \pi_j=0\}</span> its most recent failure before that run. The identity qualifies when</span><span class="zh">把轨迹 <span class="tx">T</span> 中的观测按执行顺序编号。<span class="tx">\mathcal{V}</span> 索引各次检查运行，每次运行有一个标识 <span class="tx">\iota_j</span>（同一命令、同一参数）和一个结果 <span class="tx">\pi_j\in\{0,1\}</span>，命令以状态码 0 退出时为 1；<span class="tx">\mathcal{E}</span> 索引成功的修改。对标识 <span class="tx">\iota</span>，<span class="tx">p_\iota=\max\{j\in\mathcal{V}:\iota_j=\iota\}</span> 是它的最后一次运行，<span class="tx">f_\iota=\max\{j\in\mathcal{V}:j&lt;p_\iota,\ \iota_j=\iota,\ \pi_j=0\}</span> 是此前最近的一次失败。当下式成立时，该标识符合条件：</span></p>
+      <div class="tx dm en">\begin{aligned}\operatorname{Qual}(\iota) \;=\;\; & \pi_{p_\iota}=1 \;\wedge\; f_\iota\ \text{exists}\\ \wedge\;\; & \mathcal{E}\cap(f_\iota,p_\iota)\neq\varnothing \;\wedge\; \mathcal{E}\cap(p_\iota,\infty)=\varnothing,\end{aligned}</div>
+      <div class="tx dm zh">\begin{aligned}\operatorname{Qual}(\iota) \;=\;\; & \pi_{p_\iota}=1 \;\wedge\; f_\iota\ \text{存在}\\ \wedge\;\; & \mathcal{E}\cap(f_\iota,p_\iota)\neq\varnothing \;\wedge\; \mathcal{E}\cap(p_\iota,\infty)=\varnothing,\end{aligned}</div>
+      <p><span class="en">that is, the final run passed, an edit lies between the latest failure and that run, and nothing was edited afterwards. The turn yields</span><span class="zh">即最后一次运行通过、最近一次失败与该运行之间有修改，并且之后没有再修改。该回合产生</span></p>
+      <div class="tx dm en">\operatorname{Segment}(T)=\begin{cases}\bot, & \pi_{\max\mathcal{V}}=0\ \text{or no }\iota\text{ qualifies},\\ (\iota^\ast,\,f_{\iota^\ast},\,p_{\iota^\ast}), & \text{otherwise},\end{cases}</div>
+      <div class="tx dm zh">\operatorname{Segment}(T)=\begin{cases}\bot, & \pi_{\max\mathcal{V}}=0\ \text{或没有符合条件的 }\iota,\\ (\iota^\ast,\,f_{\iota^\ast},\,p_{\iota^\ast}), & \text{否则},\end{cases}</div>
+      <p><span class="en">where <span class="tx">\iota^\ast=\arg\max_{\iota:\,\operatorname{Qual}(\iota)}p_\iota</span> is the qualifying identity whose final run came last. The evidence keeps the excerpt of the most recent failure, the paths edited between <span class="tx">f_{\iota^\ast}</span> and <span class="tx">p_{\iota^\ast}</span> (at most ten) and the number of failures of <span class="tx">\iota^\ast</span> since its previous success.</span><span class="zh">其中 <span class="tx">\iota^\ast=\arg\max_{\iota:\,\operatorname{Qual}(\iota)}p_\iota</span> 是最后一次运行最晚的符合条件的标识。证据保留最近一次失败的摘录、在 <span class="tx">f_{\iota^\ast}</span> 与 <span class="tx">p_{\iota^\ast}</span> 之间被修改的路径（最多十个），以及 <span class="tx">\iota^\ast</span> 自上次成功以来的失败次数。</span></p>
+    </div>
+    <div class="eqbox reveal">
+      <div class="k"><span class="en">Admission · paper Eqs. 2 and 3</span><span class="zh">准入 · 论文式 2 与式 3</span></div>
+      <p><span class="en">An evaluation <span class="tx">v</span> reports raw pass counts on 1 to 16 held-out tasks that exclude the source task, with 5 repeats per task and arm. It is eligible when</span><span class="zh">一次评估 <span class="tx">v</span> 报告在 1 到 16 个不含源任务的留出任务上的原始通过计数，每个任务每组重复 5 次。当下式成立时，评估合格：</span></p>
+      <div class="tx dm">\begin{aligned}\operatorname{Eligible}(v)\;=\;\;&\operatorname{Complete}(v)\wedge\operatorname{CleanProbe}(v)\\ \wedge\;\;&\operatorname{CountOK}(v),\end{aligned}</div>
+      <p><span class="en">where <span class="tx">\operatorname{CountOK}</span> is the count rule</span><span class="zh">其中 <span class="tx">\operatorname{CountOK}</span> 是计数规则</span></p>
+      <div class="tx dm">\begin{gathered}P_{\mathrm{cand}}+1\;\ge\;P_{\mathrm{base}},\\ \neg\exists k:\; p_{\mathrm{cand},k}=0\,\wedge\,p_{\mathrm{base},k}\ge 3.\end{gathered}</div>
+      <p><span class="en"><span class="tx">P_{\mathrm{cand}}</span> and <span class="tx">P_{\mathrm{base}}</span> are the total passes with and without the Experience, and <span class="tx">p_{\cdot,k}</span> the passes on task <span class="tx">k</span>. The rule tolerates one lost pass overall and excludes a candidate that collapses a task the baseline usually solves. It is a count screen and runs no statistical test.</span><span class="zh"><span class="tx">P_{\mathrm{cand}}</span> 与 <span class="tx">P_{\mathrm{base}}</span> 是使用和不使用经验时的总通过数，<span class="tx">p_{\cdot,k}</span> 是任务 <span class="tx">k</span> 上的通过数。该规则容许总共少通过一次，并排除让基线通常能解决的任务崩溃的候选。它只是计数筛查，不做统计检验。</span></p>
+    </div>
+    <div class="eqbox reveal">
+      <div class="k"><span class="en">Product retrieval · paper Eqs. 4 and 5</span><span class="zh">产品检索 · 论文式 4 与式 5</span></div>
+      <p><span class="en">Each Experience <span class="tx">e</span> has a creation time <span class="tx">t_e</span> and expires at <span class="tx">t^{\mathrm{exp}}_e=t_e+90</span> days, and <span class="tx">\rho_a</span> is the time of actor <span class="tx">a</span>’s last privacy reset. The available records and the retrieved set are</span><span class="zh">每条经验 <span class="tx">e</span> 有创建时间 <span class="tx">t_e</span>，并在 <span class="tx">t^{\mathrm{exp}}_e=t_e+90</span> 天时过期；<span class="tx">\rho_a</span> 是用户 <span class="tx">a</span> 最近一次隐私重置的时间。可用记录和检索结果为</span></p>
+      <div class="tx dm">\mathcal{A}_{a,w}(t)=\{e\in M_{a,w}:\ s_e=\textit{approved},\ t_e>\rho_a,\ t&lt;t^{\mathrm{exp}}_e\},</div>
+      <div class="tx dm en">R_{a,w}(t,m)=\begin{cases}\operatorname{Newest}_8\bigl(\mathcal{A}_{a,w}(t)\bigr), & m=\texttt{verified},\\ \varnothing, & \text{otherwise},\end{cases}</div>
+      <div class="tx dm zh">R_{a,w}(t,m)=\begin{cases}\operatorname{Newest}_8\bigl(\mathcal{A}_{a,w}(t)\bigr), & m=\texttt{verified},\\ \varnothing, & \text{其他情况},\end{cases}</div>
+      <p><span class="en">where <span class="tx">\operatorname{Newest}_8</span> keeps the eight records with the latest creation times and <span class="tx">m</span> is the memory mode. Retrieval is recency-based within an actor and workspace, with no relevance ranking; the experiments replace it with the lexical router described in Result 1.</span><span class="zh">其中 <span class="tx">\operatorname{Newest}_8</span> 保留创建时间最晚的八条记录，<span class="tx">m</span> 是记忆模式。检索在同一用户和工作区内按时间先后进行，不做相关性排序；实验中改用结果一所述的词汇路由器。</span></p>
+    </div>
+  </div>
+  <div class="fig bleed reveal algo-card">
+    <div class="fig-head">
+      <div><div class="fig-title"><span class="en">The three algorithms</span><span class="zh">三个算法</span></div><div class="fig-sub"><span class="en">short forms of paper Algorithms 1 to 3 · equation numbers follow the paper</span><span class="zh">论文算法 1 至 3 的简写形式 · 式号与论文一致</span></div></div>
+      <div class="seg" id="algoView" role="group" aria-label="Algorithm"><button aria-pressed="true" data-v="a1"><span class="en">1 · Acquire</span><span class="zh">1 · 获取</span></button><button aria-pressed="false" data-v="a2"><span class="en">2 · Admit and retrieve</span><span class="zh">2 · 准入与检索</span></button><button aria-pressed="false" data-v="a3"><span class="en">3 · Share</span><span class="zh">3 · 共享</span></button></div>
+    </div>
+    <div class="algo" data-a="a1">
+      <div class="cap"><b><span class="en">Algorithm 1</span><span class="zh">算法 1</span></b> <span class="en">Turn a completed repair into a candidate lesson</span><span class="zh">把一次完成的修复转为候选经验</span></div>
+      <div class="rq"><b><span class="en">Require:</span><span class="zh">输入：</span></b> <span class="en"><i>trace</i> of a finished turn by actor <span class="tx">a</span> in workspace <span class="tx">w</span></span><span class="zh">用户 <span class="tx">a</span> 在工作区 <span class="tx">w</span> 中一个已结束回合的 <i>trace</i></span></div>
+      <div class="rq"><b><span class="en">Ensure:</span><span class="zh">输出：</span></b> <span class="en">a candidate lesson in the private store <span class="tx">M_{a,w}</span>, or nothing</span><span class="zh">私有库 <span class="tx">M_{a,w}</span> 中的一条候选经验，或者什么都没有</span></div>
+      <ol>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">Acquire</span>(<i>trace</i>, <span class="tx">a</span>, <span class="tx">w</span>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">Acquire</span>(<i>trace</i>, <span class="tx">a</span>, <span class="tx">w</span>)</span></li>
+        <li class="i1"><span class="en"><b class="kw">if</b> collection is off, the turn did not complete, or the actor reset its privacy settings after the turn began <b class="kw">then return</b></span><span class="zh"><b class="kw">若</b> 收集已关闭、回合未完成，或用户在回合开始后重置了隐私设置，<b class="kw">则返回</b></span></li>
+        <li class="i1"><span class="cm"><span class="en">Eq. 9</span><span class="zh">式 9</span></span><span class="en"><i>repair</i> <span class="tx">\gets</span> the check whose final run passed most recently, after an edit that followed its latest failure, with no edit after that pass</span><span class="zh"><i>repair</i> <span class="tx">\gets</span> 最终一次运行最晚通过的检查：在它最近一次失败之后有过修改，且通过之后没有再修改</span></li>
+        <li class="i1"><span class="en"><b class="kw">if</b> no check qualifies, or the last check run in the turn failed, <b class="kw">then return</b></span><span class="zh"><b class="kw">若</b> 没有符合条件的检查，或回合中最后一次检查运行失败，<b class="kw">则返回</b></span></li>
+        <li class="i1"><span class="en"><i>evidence</i> <span class="tx">\gets</span> the check, its failure excerpt, the edited paths and its failure count, each bounded</span><span class="zh"><i>evidence</i> <span class="tx">\gets</span> 该检查、失败摘录、被修改的路径和失败次数，各自有上限</span></li>
+        <li class="i1"><span class="en"><b class="kw">if</b> <i>evidence</i> matches a secret pattern <b class="kw">then return</b></span><span class="zh"><b class="kw">若</b> <i>evidence</i> 匹配密钥模式，<b class="kw">则返回</b></span></li>
+        <li class="i1"><span class="en"><i>lesson</i> <span class="tx">\gets</span> <span class="pr">Distill</span>(<i>evidence</i>), or a fallback built from <i>evidence</i>; screen it for secrets</span><span class="zh"><i>lesson</i> <span class="tx">\gets</span> <span class="pr">Distill</span>(<i>evidence</i>)，或由 <i>evidence</i> 构造的后备经验；再筛查一次密钥</span></li>
+        <li class="i1"><span class="en">under the actor’s privacy lock: <b class="kw">if</b> no reset has occurred since <i>evidence</i> was stamped, store <i>lesson</i> in <span class="tx">M_{a,w}</span> as an encrypted <i>candidate</i></span><span class="zh">持有该用户的隐私锁：<b class="kw">若</b> <i>evidence</i> 盖戳之后没有发生重置，就把 <i>lesson</i> 作为加密的候选存入 <span class="tx">M_{a,w}</span></span></li>
+        <li class="i1"><span class="en">after the store commits, record a creation event</span><span class="zh">存储提交之后，记录一条创建事件</span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+      </ol>
+    </div>
+    <div class="algo" data-a="a2" hidden>
+      <div class="cap"><b><span class="en">Algorithm 2</span><span class="zh">算法 2</span></b> <span class="en">Admit private lessons and supply them to later tasks</span><span class="zh">准入私有经验并提供给后续任务</span></div>
+      <div class="rq"><b><span class="en">Require:</span><span class="zh">输入：</span></b> <span class="en">candidate <span class="tx">e</span> in <span class="tx">M_{a,w}</span>; a decision by principal <span class="tx">q</span> or a new evaluation <span class="tx">v</span> of <span class="tx">e</span>; the promotion policy</span><span class="zh"><span class="tx">M_{a,w}</span> 中的候选 <span class="tx">e</span>；主体 <span class="tx">q</span> 的一项决定，或对 <span class="tx">e</span> 的一次新评估 <span class="tx">v</span>；晋升策略</span></div>
+      <div class="rq"><b><span class="en">Ensure:</span><span class="zh">输出：</span></b> <span class="en"><span class="tx">e</span> approved or rejected; advisory context for a later turn of <span class="tx">a</span> in <span class="tx">w</span></span><span class="zh"><span class="tx">e</span> 被批准或拒绝；为 <span class="tx">a</span> 在 <span class="tx">w</span> 中的后续回合提供的建议性上下文</span></div>
+      <ol>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">Decide</span>(<span class="tx">e</span>, <span class="tx">q</span>, <i>decision</i>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">Decide</span>(<span class="tx">e</span>, <span class="tx">q</span>, <i>decision</i>)</span></li>
+        <li class="i1"><span class="en"><b class="kw">if</b> <span class="tx">q\neq a</span> <b class="kw">or</b> <span class="tx">e</span> is no longer a candidate <b class="kw">then return</b> refused</span><span class="zh"><b class="kw">若</b> <span class="tx">q\neq a</span> <b class="kw">或</b> <span class="tx">e</span> 已不再是候选，<b class="kw">则返回</b> 拒绝</span></li>
+        <li class="i1"><span class="cm"><span class="en">each change commits with its audit record</span><span class="zh">每次变更都与审计记录一同提交</span></span><span class="en"><b class="kw">if</b> <i>decision</i> is <i>reject</i> <b class="kw">then</b> mark <span class="tx">e</span> rejected</span><span class="zh"><b class="kw">若</b> <i>decision</i> 为 <i>reject</i>，<b class="kw">则</b> 将 <span class="tx">e</span> 标记为已拒绝</span></li>
+        <li class="i1"><span class="en"><b class="kw">else if</b> the policy is <code>manual</code> <b class="kw">then</b> mark <span class="tx">e</span> approved</span><span class="zh"><b class="kw">否则若</b> 策略为 <code>manual</code>，<b class="kw">则</b> 将 <span class="tx">e</span> 标记为已批准</span></li>
+        <li class="i1"><span class="en"><b class="kw">else</b> approve <span class="tx">e</span> only if its newest evaluation is eligible (Eq. 2), and bind that evaluation</span><span class="zh"><b class="kw">否则</b> 仅当 <span class="tx">e</span> 最新的评估合格（式 2）时才批准，并绑定该评估</span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">RecordEvaluation</span>(<span class="tx">e</span>, <span class="tx">v</span>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">RecordEvaluation</span>(<span class="tx">e</span>, <span class="tx">v</span>)</span></li>
+        <li class="i1"><span class="en"><b class="kw">if</b> <span class="tx">e</span> is a candidate, store <span class="tx">v</span>; under <code>automatic</code> policy, an eligible <span class="tx">v</span> also approves <span class="tx">e</span> and is bound to it</span><span class="zh"><b class="kw">若</b> <span class="tx">e</span> 是候选，则存储 <span class="tx">v</span>；在 <code>automatic</code> 策略下，合格的 <span class="tx">v</span> 还会批准 <span class="tx">e</span> 并与之绑定</span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">Retrieve</span>(<span class="tx">a</span>, <span class="tx">w</span>, <span class="tx">t</span>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">Retrieve</span>(<span class="tx">a</span>, <span class="tx">w</span>, <span class="tx">t</span>)</span></li>
+        <li class="i1"><span class="en"><i>available</i> <span class="tx">\gets</span> approved records of <span class="tx">M_{a,w}</span>, unexpired at <span class="tx">t</span> and created after <span class="tx">a</span>’s last privacy reset</span><span class="zh"><i>available</i> <span class="tx">\gets</span> <span class="tx">M_{a,w}</span> 中已批准、在 <span class="tx">t</span> 时未过期且创建于 <span class="tx">a</span> 最近一次隐私重置之后的记录</span></li>
+        <li class="i1"><span class="cm"><span class="en">Eq. 5</span><span class="zh">式 5</span></span><span class="en"><b class="kw">return</b> the eight newest of <i>available</i>, as untrusted advisory context placed oldest first</span><span class="zh"><b class="kw">返回</b> <i>available</i> 中最新的八条，作为不受信任的建议性上下文，按从旧到新排列</span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+      </ol>
+    </div>
+    <div class="algo" data-a="a3" hidden>
+      <div class="cap"><b><span class="en">Algorithm 3</span><span class="zh">算法 3</span></b> <span class="en">Publish, independently evaluate and adopt shared Skills</span><span class="zh">发布、独立评估并采用共享技能</span></div>
+      <div class="rq"><b><span class="en">Require:</span><span class="zh">输入：</span></b> <span class="en">approved lesson <span class="tx">e</span> of actor <span class="tx">a</span>; registry <span class="tx">S</span>; receipts from authenticated evaluators; a consumer’s list of Skills</span><span class="zh">用户 <span class="tx">a</span> 的获批经验 <span class="tx">e</span>；注册中心 <span class="tx">S</span>；来自已认证评估者的回执；使用方的技能列表</span></div>
+      <div class="rq"><b><span class="en">Ensure:</span><span class="zh">输出：</span></b> <span class="en">a Skill <span class="tx">k</span> in <span class="tx">S</span> that is a candidate, verified or deprecated; advisory context for a consumer turn</span><span class="zh"><span class="tx">S</span> 中处于候选、已验证或已弃用状态的技能 <span class="tx">k</span>；为使用方回合提供的建议性上下文</span></div>
+      <ol>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">Publish</span>(<span class="tx">e</span>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">Publish</span>(<span class="tx">e</span>)</span></li>
+        <li class="i1"><span class="cm"><span class="en">Eq. 6</span><span class="zh">式 6</span></span><span class="en"><b class="kw">if</b> publication was not requested explicitly, or <b class="kw">not</b> <span class="pr">Publishable</span>(<span class="tx">e</span>), <b class="kw">then return</b> refused</span><span class="zh"><b class="kw">若</b> 未明确请求发布，或 <b class="kw">非</b> <span class="pr">Publishable</span>(<span class="tx">e</span>)，<b class="kw">则返回</b> 拒绝</span></li>
+        <li class="i1"><span class="en"><b class="kw">if</b> the sanitizer finds a prohibited pattern in the lesson or applicability <b class="kw">then return</b> refused</span><span class="zh"><b class="kw">若</b> 脱敏器在经验或适用条件中发现禁止的模式，<b class="kw">则返回</b> 拒绝</span></li>
+        <li class="i1"><span class="en">send the sanitized text and its digest; <span class="tx">S</span> re-validates it and stores candidate Skill <span class="tx">k</span></span><span class="zh">发送脱敏后的文本及其摘要哈希；<span class="tx">S</span> 重新校验并存储候选技能 <span class="tx">k</span></span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">RecordReceipt</span>(<span class="tx">k</span>, <i>receipt</i>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">RecordReceipt</span>(<span class="tx">k</span>, <i>receipt</i>)</span></li>
+        <li class="i1"><span class="en"><b class="kw">transaction</b></span><span class="zh"><b class="kw">事务</b></span></li>
+        <li class="i2"><span class="en">store <i>receipt</i> under the evaluator identity of its authenticated principal</span><span class="zh">以已认证主体的评估者身份存储 <i>receipt</i></span></li>
+        <li class="i2"><span class="en"><b class="kw">if</b> an authoritative direct receipt reports a safety failure <b class="kw">then</b> deprecate <span class="tx">k</span> permanently</span><span class="zh"><b class="kw">若</b> 某份权威的直接回执报告安全检查失败，<b class="kw">则</b> 永久弃用 <span class="tx">k</span></span></li>
+        <li class="i2"><span class="cm"><span class="en">Eq. 7</span><span class="zh">式 7</span></span><span class="en"><b class="kw">else if</b> <span class="tx">k</span> is a candidate <b class="kw">and</b> <span class="pr">VerifyGate</span>(<span class="tx">k</span>) <b class="kw">then</b> mark <span class="tx">k</span> verified</span><span class="zh"><b class="kw">否则若</b> <span class="tx">k</span> 是候选 <b class="kw">且</b> <span class="pr">VerifyGate</span>(<span class="tx">k</span>)，<b class="kw">则</b> 将 <span class="tx">k</span> 标记为已验证</span></li>
+        <li class="i1"><span class="en"><b class="kw">end transaction</b></span><span class="zh"><b class="kw">结束事务</b></span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+        <li class="i0"><span class="en"><b class="kw">procedure</b> <span class="pr">Use</span>(<i>list</i>)</span><span class="zh"><b class="kw">过程</b> <span class="pr">Use</span>(<i>list</i>)</span></li>
+        <li class="i1"><span class="en"><b class="kw">return</b> nothing if the Skill Shop is off; otherwise the first eight Skills on <i>list</i> that are verified (candidates only in evaluation mode), visible to the consumer and unaltered, as untrusted context</span><span class="zh"><b class="kw">返回</b>：若技能商店关闭则为空；否则为 <i>list</i> 中前八个已验证（仅在评估模式下包括候选）、对使用方可见且未被改动的技能，作为不受信任的上下文</span></li>
+        <li class="i0"><span class="en"><b class="kw">end procedure</b></span><span class="zh"><b class="kw">结束过程</b></span></li>
+      </ol>
+    </div>
+    <p class="caption"><span class="en">Appendix A.1 of the paper gives the exact forms, with every guard and state transition, and maps each procedure to the functions that implement it.</span><span class="zh">论文附录 A.1 给出包含所有检查条件和状态转换的完整形式，并把每个过程对应到实现它的函数。</span></p>
+  </div>
+</section>
+
+<!-- 04 · prior work -->
 <section class="chapter" id="prior">
-  <div class="num"><span class="en">03 · Prior work</span><span class="zh">03 · 相关工作</span></div>
+  <div class="num"><span class="en">04 · Prior work</span><span class="zh">04 · 相关工作</span></div>
   <h2><span class="en">What sets this layer apart</span><span class="zh">与已有系统有何不同</span></h2>
   <p class="lead"><span class="en">Prior systems already keep lessons from past trajectories and return them by similarity, and several test a skill before admitting it. In each, the pipeline that builds a lesson also admits it, and the papers do not report who may read a stored lesson or what evidence another user needs before adopting it. Three decisions set this layer apart.</span><span class="zh">已有系统已经能从过去的轨迹中保留经验、按相似度取回，其中几个还会在准入前测试技能。但在这些系统里，构建经验的流程同时负责准入，论文也没有说明谁可以读取存储的经验，以及其他用户在采用之前需要什么证据。本文在三个决定上与它们不同。</span></p>
   <div class="cards three bleed">
@@ -215,11 +319,17 @@
   </div>
 </section>
 
-<!-- 04 · reuse -->
+<!-- 05 · reuse -->
 <section class="chapter" id="reuse">
-  <div class="num"><span class="en">04 · Result 1</span><span class="zh">04 · 结果一</span></div>
+  <div class="num"><span class="en">05 · Result 1</span><span class="zh">05 · 结果一</span></div>
   <h2><span class="en">Approved lessons raise success on recurring tasks</span><span class="zh">获批经验提高了重复任务的成功率</span></h2>
   <p><span class="en">Each suite has 36 target tasks and three disjoint source histories. Every target is attempted three times with the same router and budget: with <strong>no store</strong>, with a <strong>summary memory</strong> written from the same source runs, and with S-Code’s <strong>Experiences</strong>. The comparison with the summary separates the value of the lesson from the value of simply remembering the run.</span><span class="zh">每个任务集有 36 个目标任务和三段互不重叠的源历史。每个目标在相同的路由和预算下尝试三次：<strong>无记忆</strong>、使用由同一批源运行写成的<strong>摘要记忆</strong>，以及使用 S-Code 的<strong>经验（Experience）</strong>。与摘要记忆的对比，把经验本身的价值和单纯“记住这次运行”的价值区分开来。</span></p>
+  <div class="eqbox reveal">
+    <div class="k"><span class="en">Experiment router · paper §4.1</span><span class="zh">实验中的路由器 · 论文 §4.1</span></div>
+    <p><span class="en">Both memory arms deliver at most one item per target through the same lexical router, which makes no model call. With <span class="tx">\operatorname{tok}(\cdot)</span> the set of tokens in a text, it scores each item <span class="tx">e</span> of the arm’s own store against the target request <span class="tx">q</span>,</span><span class="zh">两个记忆组都通过同一个词汇路由器为每个目标最多提供一个条目，路由过程不调用模型。记 <span class="tx">\operatorname{tok}(\cdot)</span> 为文本中的词元集合，路由器把本组经验库中的每个条目 <span class="tx">e</span> 与目标请求 <span class="tx">q</span> 进行打分：</span></p>
+    <div class="tx dm">J(q,e)=\frac{|\operatorname{tok}(q)\cap\operatorname{tok}(e)|}{|\operatorname{tok}(q)\cup\operatorname{tok}(e)|},\qquad e^\ast=\arg\max_{e}\,J(q,e),</div>
+    <p><span class="en">and delivers <span class="tx">e^\ast</span> when <span class="tx">J(q,e^\ast)</span> clears the threshold 0.28; otherwise the request carries no item. In every memory arm the router takes the place of the product’s recency retrieval (paper Eq. 5).</span><span class="zh">当 <span class="tx">J(q,e^\ast)</span> 通过阈值 0.28 时提供 <span class="tx">e^\ast</span>，否则该请求不携带任何条目。在所有记忆组中，这个路由器都替代了产品的按时间检索（论文式 5）。</span></p>
+  </div>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
@@ -263,9 +373,9 @@
   </details>
 </section>
 
-<!-- 05 · why -->
+<!-- 06 · why -->
 <section class="chapter" id="why">
-  <div class="num"><span class="en">05 · Result 2</span><span class="zh">05 · 结果二</span></div>
+  <div class="num"><span class="en">06 · Result 2</span><span class="zh">06 · 结果二</span></div>
   <h2><span class="en">The procedure gets used; the condition keeps it on target</span><span class="zh">做法被用上了，适用条件让它用在该用的地方</span></h2>
   <p><span class="en">An Experience has two parts: a <strong>lesson</strong> (what to do, up to 400 characters) and an <strong>applicability condition</strong> (when it applies, up to 200). To see which part does the work, we built three task families with 16 applicable targets and 10 near misses each, and removed one part at a time.</span><span class="zh">一条经验包含两部分：<strong>要点</strong>（做什么，最多 400 个字符）和<strong>适用条件</strong>（何时适用，最多 200 个字符）。为了弄清是哪一部分在起作用，我们构建了三个任务族，每族含 16 个适用目标和 10 个近似干扰任务，并每次移除其中一部分。</span></p>
 
@@ -297,9 +407,9 @@
 
 <div class="pull reveal"><blockquote><span class="en">The lesson tells the agent what to check. The condition tells it where that advice applies.</span><span class="zh">要点告诉智能体该检查什么，适用条件告诉它这条建议用在哪里。</span></blockquote><cite><span class="en">§4.3 · Content ablation</span><span class="zh">§4.3 · 内容消融</span></cite></div>
 
-<!-- 06 · learning -->
+<!-- 07 · learning -->
 <section class="chapter" id="learn">
-  <div class="num"><span class="en">06 · Result 3</span><span class="zh">06 · 结果三</span></div>
+  <div class="num"><span class="en">07 · Result 3</span><span class="zh">07 · 结果三</span></div>
   <h2><span class="en">One reminder nearly doubles what the agent learns</span><span class="zh">一句提醒，让智能体学到的经验几乎翻倍</span></h2>
   <p><span class="en">A lesson needs evidence: the failing check must be rerun after the edit. Agents often skip that rerun. Asking the source agent to rerun its check, with the same 144 sources and the same admission criteria, changes how many repairs become lessons.</span><span class="zh">经验需要证据：修改之后必须重跑之前失败的检查，而智能体常常跳过这一步。在相同的 144 个源任务和相同的准入标准下，只要提醒源智能体重跑检查，能变成经验的修复数量就会明显不同。</span></p>
 
@@ -313,9 +423,9 @@
   </div>
 </section>
 
-<!-- 07 · transfer -->
+<!-- 08 · transfer -->
 <section class="chapter" id="transfer">
-  <div class="num"><span class="en">07 · Result 4</span><span class="zh">07 · 结果四</span></div>
+  <div class="num"><span class="en">08 · Result 4</span><span class="zh">08 · 结果四</span></div>
   <h2><span class="en">Lessons travel as far as their procedure does</span><span class="zh">经验能迁移多远，取决于做法能适用多远</span></h2>
   <p><span class="en">On nine public benchmarks, run under adapted protocols with 8 to 36 sampled tasks each and three source histories per benchmark, Experiences solved <strong>338</strong> of 600 target attempts, the summary memory 324, and no memory 308.</span><span class="zh">在九个公开基准上（采用调整后的协议，每个基准抽样 8 到 36 个任务，各有三段源历史），600 次目标尝试中，经验解决了 <strong>338</strong> 次，摘要记忆 324 次，无记忆 308 次。</span></p>
 
@@ -347,9 +457,9 @@
   </details>
 </section>
 
-<!-- 08 · sharing -->
+<!-- 09 · sharing -->
 <section class="chapter" id="share">
-  <div class="num"><span class="en">08 · Result 5</span><span class="zh">08 · 结果五</span></div>
+  <div class="num"><span class="en">09 · Result 5</span><span class="zh">09 · 结果五</span></div>
   <h2><span class="en">Two independent evaluators decide what the team gets</span><span class="zh">团队能拿到什么，由两名独立评估者决定</span></h2>
   <p><span class="en">An owner can publish an approved Experience as a sanitized <strong>Skill</strong>. Only the text, its digest and coarse provenance leave the machine. The registry verifies a Skill when two evaluators other than the publisher each report a qualifying result. A receipt fails to qualify when any task that the baseline solved at least 3 of 5 times drops to 0 with the Skill.</span><span class="zh">所有者可以把一条获批经验发布为脱敏后的<strong>技能（Skill）</strong>。离开本机的只有文本、它的摘要哈希和粗粒度的来源信息。当发布者以外的两名评估者各自报告合格结果时，注册中心才会验证这个技能。只要有任何一个基线 5 次中至少解决 3 次的任务，在使用技能后降为 0 次，这份回执就不合格。</span></p>
   <div class="eqbox reveal">
@@ -386,11 +496,19 @@
   </details>
 </section>
 
-<!-- 09 · cost -->
+<!-- 10 · cost -->
 <section class="chapter" id="cost">
-  <div class="num"><span class="en">09 · Result 6</span><span class="zh">09 · 结果六</span></div>
+  <div class="num"><span class="en">10 · Result 6</span><span class="zh">10 · 结果六</span></div>
   <h2><span class="en">Fewer model calls per solved task</span><span class="zh">每解决一个任务，模型调用更少</span></h2>
   <p><span class="en">An Experience is small: a median of 81 tokens when delivered, about the size of a summary item. Building a store took 6 to 13 distillation calls, against 348 to 622 calls spent collecting its source runs. The saving shows up in the target runs, which solve more tasks while making fewer calls.</span><span class="zh">一条经验很小：投放时中位数为 81 个 token，和一条摘要差不多大。构建一个经验库只需 6 到 13 次提炼调用，而收集它的源运行花费了 348 到 622 次调用。节省体现在目标运行中：解决的任务更多，调用反而更少。</span></p>
+  <div class="eqbox reveal">
+    <div class="k"><span class="en">How cost is counted · paper §4.1</span><span class="zh">成本如何计算 · 论文 §4.1</span></div>
+    <p><span class="en">Over the <span class="tx">n=216</span> target attempts of an arm at one cap, with <span class="tx">c_i</span> model calls and outcome <span class="tx">y_i\in\{0,1\}</span> on attempt <span class="tx">i</span>,</span><span class="zh">对某一组在一个调用上限下的 <span class="tx">n=216</span> 次目标尝试，记第 <span class="tx">i</span> 次尝试的模型调用数为 <span class="tx">c_i</span>、结果为 <span class="tx">y_i\in\{0,1\}</span>：</span></p>
+    <div class="tx dm en">\text{calls per pass}=\frac{\sum_{i} c_i}{\sum_{i} y_i},\qquad \text{cost per pass}=\frac{\sum_{i} u_i}{\sum_{i} y_i},</div>
+    <div class="tx dm zh">\text{每次通过的调用数}=\frac{\sum_{i} c_i}{\sum_{i} y_i},\qquad \text{每次通过的成本}=\frac{\sum_{i} u_i}{\sum_{i} y_i},</div>
+    <div class="tx dm">u_i=\frac{(I_i-I^{\mathrm{c}}_i)+0.2\,I^{\mathrm{c}}_i+4\,O_i}{10^{6}},</div>
+    <p><span class="en">where <span class="tx">u_i</span> is the cost in accounting units, from the input tokens <span class="tx">I_i</span>, of which <span class="tx">I^{\mathrm{c}}_i</span> were cached, and the output tokens <span class="tx">O_i</span>. At a cap of 24, Experiences needed 29.2 calls per pass against 37.8 with no memory, so <span class="tx">1-29.2/37.8=22.8\%</span> fewer.</span><span class="zh">其中 <span class="tx">u_i</span> 是以核算单位计的成本，由输入词元 <span class="tx">I_i</span>（其中 <span class="tx">I^{\mathrm{c}}_i</span> 个命中缓存）和输出词元 <span class="tx">O_i</span> 计算。在 24 次调用的上限下，经验组每次通过需要 29.2 次调用，无记忆组为 37.8 次，即少 <span class="tx">1-29.2/37.8=22.8\%</span>。</span></p>
+  </div>
   <div class="fig reveal">
     <div class="fig-head">
       <div><div class="fig-title" id="costTitle"></div><div class="fig-sub"><span class="en">216 target attempts per arm</span><span class="zh">每组 216 次目标尝试</span></div></div>
@@ -409,15 +527,17 @@
   </div>
 </section>
 
-<!-- 10 · evidence -->
+<!-- 11 · evidence -->
 <section class="chapter" id="evidence">
-  <div class="num"><span class="en">10 · Evidence</span><span class="zh">10 · 证据</span></div>
+  <div class="num"><span class="en">11 · Evidence</span><span class="zh">11 · 证据</span></div>
   <h2><span class="en">How strong is each claim?</span><span class="zh">每个结论有多可靠？</span></h2>
   <p><span class="en">The three stores of a suite share each target, so results on one target are correlated. Where the records identify tasks, we resample and permute whole targets: intervals come from a task-cluster bootstrap and p-values from a task-cluster permutation test. Elsewhere p is an exact McNemar test, which treats units as independent and so overstates precision. The four recurring-suite comparisons of Experiences with no memory and with the summary memory at each cap form the primary family, adjusted with the Holm method; every other comparison is secondary or descriptive.</span><span class="zh">同一任务集的三个经验库共享每个目标，因此同一目标上的结果彼此相关。凡是记录能识别任务的地方，我们都以整个目标为单位重抽样和置换：区间来自按任务聚类的 bootstrap，p 值来自按任务聚类的置换检验。其余研究使用精确 McNemar 检验，它把各单元视为相互独立，因而会高估精度。重复任务集上经验与无记忆、与摘要记忆在两个调用上限下的四项比较构成主要比较族，并用 Holm 方法校正；其余比较均为次要或描述性分析。</span></p>
   <div class="eqbox reveal">
-    <div class="k"><span class="en">Effect size and multiple-comparison adjustment · paper Eq. 8</span><span class="zh">效应量与多重比较校正 · 论文式 8</span></div>
+    <div class="k"><span class="en">Effect size, permutation test and Holm adjustment · paper Eq. 8</span><span class="zh">效应量、置换检验与 Holm 校正 · 论文式 8</span></div>
     <p><span class="en">For arm <span class="tx">T</span> against arm <span class="tx">C</span> on <span class="tx">n</span> matched units with outcomes <span class="tx">y_i^{T}, y_i^{C}\in\{0,1\}</span>, let <span class="tx">b</span> count rescues <span class="tx">(y^{C}=0,\ y^{T}=1)</span> and <span class="tx">c</span> count losses <span class="tx">(y^{C}=1,\ y^{T}=0)</span>. The effect, in percentage points, is</span><span class="zh">在 <span class="tx">n</span> 个匹配单元上比较处理组 <span class="tx">T</span> 与对照组 <span class="tx">C</span>，结果为 <span class="tx">y_i^{T}, y_i^{C}\in\{0,1\}</span>。记 <span class="tx">b</span> 为挽回数（<span class="tx">y^{C}=0,\ y^{T}=1</span>），<span class="tx">c</span> 为丢失数（<span class="tx">y^{C}=1,\ y^{T}=0</span>）。以百分点表示的效应为</span></p>
     <div class="tx dm">\Delta \;=\; \frac{1}{n}\sum_{i=1}^{n}\bigl(y_i^{T}-y_i^{C}\bigr) \;=\; \frac{b-c}{n}.</div>
+    <p><span class="en">Where the records identify tasks, let <span class="tx">D_j</span> be the sum of <span class="tx">y^{T}-y^{C}</span> over the stores of target <span class="tx">j</span>. The permutation test flips the sign of whole targets, drawing <span class="tx">s^{(r)}_j\in\{-1,+1\}</span> uniformly in each of <span class="tx">B=10{,}000</span> permutations:</span><span class="zh">凡是记录能识别任务的地方，记 <span class="tx">D_j</span> 为目标 <span class="tx">j</span> 在其各经验库上 <span class="tx">y^{T}-y^{C}</span> 之和。置换检验按整个目标翻转符号，在 <span class="tx">B=10{,}000</span> 次置换中每次均匀抽取 <span class="tx">s^{(r)}_j\in\{-1,+1\}</span>：</span></p>
+    <div class="tx dm">p=\frac{1+\#\bigl\{r\le B:\ \bigl|\sum_j s^{(r)}_j D_j\bigr|\ge\bigl|\sum_j D_j\bigr|\bigr\}}{1+B}.</div>
     <p><span class="en">For the primary family of <span class="tx">m=4</span> comparisons, sort the raw p-values as <span class="tx">p_{(1)}\le\dots\le p_{(m)}</span>. The Holm-adjusted values are</span><span class="zh">对于包含 <span class="tx">m=4</span> 项比较的主要比较族，把原始 p 值排序为 <span class="tx">p_{(1)}\le\dots\le p_{(m)}</span>。Holm 校正后的值为</span></p>
     <div class="tx dm">\tilde p_{(j)} \;=\; \max_{i\le j}\ \min\bigl\{1,\ (m-i+1)\,p_{(i)}\bigr\},</div>
     <p><span class="en">so the smallest p-value, 0.0062, becomes <span class="tx">4\times 0.0062 = 0.025</span>, and the next, 0.0109, becomes <span class="tx">3\times 0.0109 = 0.033</span>.</span><span class="zh">因此最小的 p 值 0.0062 变为 <span class="tx">4\times 0.0062 = 0.025</span>，次小的 0.0109 变为 <span class="tx">3\times 0.0109 = 0.033</span>。</span></p>
@@ -430,9 +550,9 @@
         <tbody>
         <tr class="r-primary"><td><b><span class="en">Experiences raise success over no memory on recurring tasks</span><span class="zh">经验提高了重复任务上的成功率（相对无记忆）</span></b><small><span class="en">Experiences vs no memory · 216 task–store pairs per cap</span><span class="zh">经验 vs 无记忆 · 每个上限 216 个“任务–经验库”配对</span></small></td><td><span class="en">+10.6 and +12.0 pp at 24 and 48 calls</span><span class="zh">24 和 48 次调用下分别 +10.6 和 +12.0 个百分点</span></td><td class="p"><span class="en">0.011 and 0.006</span><span class="zh">0.011 和 0.006</span><small><span class="en">Holm 0.033 and 0.025 ✓</span><span class="zh">Holm 校正后 0.033 和 0.025 ✓</span></small></td><td><span class="role primary"><span class="en">primary</span><span class="zh">主要</span></span></td></tr>
         <tr class="r-primary"><td><b><span class="en">Experiences lead a summary memory of the same source runs</span><span class="zh">经验领先于由同一批源运行构建的摘要记忆</span></b><small><span class="en">Experiences vs summary · 216 task–store pairs per cap</span><span class="zh">经验 vs 摘要 · 每个上限 216 个“任务–经验库”配对</span></small></td><td><span class="en">+4.6 and +6.9 pp; positive in all 4 suite–cap cells; +5.8 pp over both caps (post hoc)</span><span class="zh">+4.6 和 +6.9 个百分点；4 个“任务集 × 上限”单元全部为正；合并两个上限 +5.8 个百分点（事后分析）</span></td><td class="p"><span class="en">0.20 and 0.095</span><span class="zh">0.20 和 0.095</span><small><span class="en">Holm 0.20 and 0.19; 0.030 over both caps</span><span class="zh">Holm 校正后 0.20 和 0.19；合并两个上限 0.030</span></small></td><td><span class="role primary"><span class="en">primary</span><span class="zh">主要</span></span></td></tr>
-        <tr class="r-secondary"><td><b><span class="en">The stored procedure makes the agent complete the relevant check</span><span class="zh">经验中的做法让智能体完成相关检查</span></b><small><span class="en">Experiences vs summary · 48 applicable targets</span><span class="zh">经验 vs 摘要 · 48 个适用目标</span></small></td><td><span class="en">check completed in 34 vs 14 attempts</span><span class="zh">完成检查 34 次 vs 14 次</span></td><td class="p"><span class="en"><0.001</span><span class="zh"><0.001</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
+        <tr class="r-secondary"><td><b><span class="en">The stored procedure makes the agent complete the relevant check</span><span class="zh">经验中的做法让智能体完成相关检查</span></b><small><span class="en">Experiences vs summary · 48 applicable targets</span><span class="zh">经验 vs 摘要 · 48 个适用目标</span></small></td><td><span class="en">check completed in 34 vs 14 attempts</span><span class="zh">完成检查 34 次 vs 14 次</span></td><td class="p"><span class="en">&lt;0.001</span><span class="zh">&lt;0.001</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
         <tr class="r-secondary"><td><b><span class="en">The applicability condition keeps the procedure off near misses</span><span class="zh">适用条件让做法避开近似干扰任务</span></b><small><span class="en">Experiences vs summary · 30 near-miss targets</span><span class="zh">经验 vs 摘要 · 30 个近似干扰目标</span></small></td><td><span class="en">procedure started in 6 vs 16 attempts</span><span class="zh">启动做法 6 次 vs 16 次</span></td><td class="p"><span class="en">0.021</span><span class="zh">0.021</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
-        <tr class="r-secondary"><td><b><span class="en">A rerun reminder raises acquisition</span><span class="zh">重跑提醒提高了经验获取量</span></b><small><span class="en">reminder vs standard source prompt · 144 sources</span><span class="zh">提醒 vs 标准源提示 · 144 个源任务</span></small></td><td><span class="en">66 vs 37 approved Experiences</span><span class="zh">获批经验 66 条 vs 37 条</span></td><td class="p"><span class="en"><0.001</span><span class="zh"><0.001</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
+        <tr class="r-secondary"><td><b><span class="en">A rerun reminder raises acquisition</span><span class="zh">重跑提醒提高了经验获取量</span></b><small><span class="en">reminder vs standard source prompt · 144 sources</span><span class="zh">提醒 vs 标准源提示 · 144 个源任务</span></small></td><td><span class="en">66 vs 37 approved Experiences</span><span class="zh">获批经验 66 条 vs 37 条</span></td><td class="p"><span class="en">&lt;0.001</span><span class="zh">&lt;0.001</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
         <tr class="r-secondary"><td><b><span class="en">Gains are largest on targets near the source</span><span class="zh">越接近源任务，收益越大</span></b><small><span class="en">Experiences vs summary and no memory · 144 near-transfer units</span><span class="zh">经验 vs 摘要与无记忆 · 144 个近迁移单元</span></small></td><td><span class="en">+8.3 and +14.6 pp</span><span class="zh">+8.3 和 +14.6 个百分点</span></td><td class="p"><span class="en">0.096 and 0.001</span><span class="zh">0.096 和 0.001</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
         <tr class="r-secondary"><td><b><span class="en">Experiences lead no memory on public benchmarks</span><span class="zh">经验在公开基准上领先于无记忆</span></b><small><span class="en">Experiences vs no memory and summary · 600 triplets</span><span class="zh">经验 vs 无记忆与摘要 · 600 个三元组</span></small></td><td><span class="en">+5.0 and +2.3 pp; ahead of no memory on 9 of 9 benchmarks</span><span class="zh">+5.0 和 +2.3 个百分点；9 个基准全部领先于无记忆</span></td><td class="p"><span class="en">0.020 and 0.26</span><span class="zh">0.020 和 0.26</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
         <tr class="r-secondary"><td><b><span class="en">Verified Skills lead both controls for consumers on new tasks</span><span class="zh">已验证技能在使用方的新任务上领先于两个对照</span></b><small><span class="en">Skill vs summary and no memory · 72 tasks</span><span class="zh">技能 vs 摘要与无记忆 · 72 个任务</span></small></td><td><span class="en">47 vs 43 and 41 passes</span><span class="zh">通过 47 次 vs 43 次和 41 次</span></td><td class="p"><span class="en">0.52 and 0.29</span><span class="zh">0.52 和 0.29</span></td><td><span class="role secondary"><span class="en">secondary</span><span class="zh">次要</span></span></td></tr>
@@ -459,9 +579,9 @@
   </details>
 </section>
 
-<!-- 11 · scope -->
+<!-- 12 · scope -->
 <section class="chapter" id="scope">
-  <div class="num"><span class="en">11 · Takeaways and scope</span><span class="zh">11 · 要点与适用范围</span></div>
+  <div class="num"><span class="en">12 · Takeaways and scope</span><span class="zh">12 · 要点与适用范围</span></div>
   <h2><span class="en">What this means for agent builders</span><span class="zh">对智能体开发者意味着什么</span></h2>
   <div class="cards">
     <div class="card2 reveal"><div class="k">01</div><h4><span class="en">Learn from evidence the harness can check</span><span class="zh">从框架能够核验的证据中学习</span></h4><p><span class="en">A failing check, an edit and a passing rerun of the identical check give a lesson its provenance. A reminder to rerun the check raised approved lessons from 37 to 66 of 144.</span><span class="zh">一次失败的检查、一次修改，加上同一检查重跑通过，构成了经验的来源凭据。一句重跑检查的提醒，让 144 个源任务中的获批经验从 37 条增至 66 条。</span></p></div>
