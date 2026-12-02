@@ -409,3 +409,16 @@ html[data-lang="zh"] .matrix thead th { letter-spacing: .04em; }
   .matrix.claims td.p { white-space: normal; }
   .matrix.claims td.p::before { content: "p = "; color: var(--muted); }
 }
+
+/* ---------- equations (KaTeX, self-hosted in assets/katex) ---------- */
+.katex { font-size: 1.07em; }
+.eqbox { margin: 26px 0 10px; padding: 16px 22px 6px; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; box-shadow: var(--shadow); }
+.eqbox .k { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px; }
+.eqbox p { font-size: 16.5px; line-height: 1.6; color: var(--ink-2); margin: 6px 0 10px; }
+.tx.dm { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.tx:not(.dm), .txi { white-space: nowrap; }
+.tx.dm .katex-display { margin: .45em 0; }
+.gate-list .txi { white-space: nowrap; }
+.gate-list .txi .katex { font-size: 1.3em; }
+html[data-lang="zh"] .eqbox .k { letter-spacing: .08em; }
+@media (max-width: 640px) { .eqbox { padding: 14px 14px 4px; } .tx.dm .katex-display > .katex { font-size: .98em; } }

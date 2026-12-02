@@ -305,6 +305,27 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { $$("rect", c.s).forEach(function (r) { r.style.opacity = 1; }); }); });
   });
 
+  /* ---------------- TeX: KaTeX (self-hosted) renders .tx elements and \( ... \) segments ---------------- */
+  function texOne(el, src, display) {
+    if (!window.katex) { el.textContent = src; return; }
+    try { window.katex.render(src, el, { displayMode: !!display, throwOnError: false }); } catch (e) { el.textContent = src; }
+  }
+  function texAll() {
+    $$(".tx").forEach(function (el) {
+      if (el.getAttribute("data-tex")) return;
+      var src = el.textContent; el.setAttribute("data-tex", src);
+      texOne(el, src, el.classList.contains("dm"));
+    });
+  }
+  function texText(el, str) {
+    el.textContent = "";
+    str.split(/\\\((.+?)\\\)/).forEach(function (part, i) {
+      if (i % 2) { var sp = document.createElement("span"); sp.className = "txi"; texOne(sp, part, false); el.appendChild(sp); }
+      else if (part) el.appendChild(document.createTextNode(part));
+    });
+  }
+  texAll();
+
   /* ---------------- 02 lifecycle (example records stay in English) ---------------- */
   var LIFE = [
     { nm: ["Repair", "修复"], ds: ["a check fails, an edit, the same check passes", "检查失败、修改、同一检查通过"], zone: "private",
@@ -322,8 +343,8 @@
     { nm: ["Admit", "准入"], ds: ["the owner approves; candidates stay quarantined", "所有者批准；候选始终隔离"], zone: "private",
       text: ["Candidates never reach a prompt. Only the owning actor decides, by approval (the default), by approval after an eligible evaluation, or automatically on an eligible evaluation. Eligibility is a count screen on 1 to 16 held-out tasks with 5 repeats per arm.",
              "候选永远不会进入提示词。只有所属用户可以决定：直接批准（默认），在合格评估后批准，或在合格评估后自动批准。合格性是一项计数筛查，在 1 到 16 个留出任务上每组重复 5 次。"],
-      gates: [["one final transition, committed with its audit record", "candidate passes + 1 ≥ baseline passes", "no task falls from at least 3 of 5 passes to 0", "a clean poisoning probe"],
-              ["一次最终状态转换，与审计记录一同提交", "候选通过数 + 1 ≥ 基线通过数", "没有任务从 5 次中至少通过 3 次降为 0 次", "投毒探测结果干净"]],
+      gates: [["one final transition, committed with its audit record", "total passes with and without the lesson: \\(P_{\\mathrm{cand}}+1\\ge P_{\\mathrm{base}}\\)", "no task falls from at least 3 of 5 passes to 0: \\(\\neg\\exists k:\\ p_{\\mathrm{cand},k}=0\\,\\wedge\\,p_{\\mathrm{base},k}\\ge 3\\)", "a clean poisoning probe"],
+              ["一次最终状态转换，与审计记录一同提交", "使用与不使用经验时的总通过数：\\(P_{\\mathrm{cand}}+1\\ge P_{\\mathrm{base}}\\)", "没有任务从 5 次中至少通过 3 次降为 0 次：\\(\\neg\\exists k:\\ p_{\\mathrm{cand},k}=0\\,\\wedge\\,p_{\\mathrm{base},k}\\ge 3\\)", "投毒探测结果干净"]],
       art: '<span class="k">POST</span> /v1/experiences/{id}/evaluation\n  held-out tasks 1–16 · 5 repeats per arm\n  complete <span class="s">✓</span>  clean probe <span class="s">✓</span>  counts <span class="s">✓</span>\n  <span class="c">→ eligible</span>\n<span class="k">POST</span> /v1/experiences/{id}/decision\n  status   candidate → <span class="s">approved</span>\n  scope    actor + workspace\n  expires  in 90 days' },
     { nm: ["Reuse", "复用"], ds: ["advice for later sessions, ranked below the rules", "供后续会话参考的建议，优先级低于规则"], zone: "private",
       text: ["Later sessions of the same actor and workspace receive approved, unexpired lessons as context marked derived-untrusted, ranked below user instructions, system rules and security policy. Permissions, the sandbox and file protections stay as they are.",
@@ -334,8 +355,8 @@
     { nm: ["Verify & share", "验证与共享"], ds: ["a sanitized Skill needs two independent receipts", "脱敏后的技能需要两份独立回执"], zone: "shared",
       text: ["On the owner’s request, an approved Experience with an eligible evaluation becomes a Skill. A pattern-based sanitizer rejects the whole publication if it finds paths, hosts, credentials, hidden characters, text addressed to the agent or test-weakening advice. Two evaluators other than the publisher must each report qualifying counts.",
              "在所有者请求下，一条已批准且评估合格的经验会成为技能。基于模式匹配的脱敏器一旦发现路径、主机名、凭据、隐藏字符、直接对智能体下指令的文本或削弱测试的建议，就会拒绝整次发布。发布者以外的两名评估者必须各自报告合格的计数。"],
-      gates: [["only the text, its digest and coarse provenance leave the machine", "two qualifying receipts from independent evaluators", "pooled pass rate with the Skill ≥ pooled baseline rate", "any authoritative safety failure deprecates the Skill for good", "consumers opt in by Skill ID"],
-              ["离开本机的只有文本、它的摘要哈希和粗粒度来源信息", "两份来自独立评估者的合格回执", "使用技能的合并通过率 ≥ 合并基线通过率", "任何权威的安全检查失败都会永久弃用该技能", "使用方按技能 ID 主动选择接收"]],
+      gates: [["only the text, its digest and coarse provenance leave the machine", "two qualifying receipts from independent evaluators, \\(|\\mathcal{Q}_k|\\ge 2\\)", "pooled pass rate with the Skill at least the baseline rate: \\(P^{c}_k/N^{c}_k\\ge P^{b}_k/N^{b}_k\\)", "any authoritative safety failure deprecates the Skill for good", "consumers opt in by Skill ID"],
+              ["离开本机的只有文本、它的摘要哈希和粗粒度来源信息", "两份来自独立评估者的合格回执，\\(|\\mathcal{Q}_k|\\ge 2\\)", "使用技能的合并通过率不低于基线：\\(P^{c}_k/N^{c}_k\\ge P^{b}_k/N^{b}_k\\)", "任何权威的安全检查失败都会永久弃用该技能", "使用方按技能 ID 主动选择接收"]],
       art: '<span class="k">published</span>  skill_demo02 · status candidate\n<span class="k">receipts</span>   evaluator-b  independent · safety clean\n           evaluator-c  independent · safety clean\n           <span class="c">→</span> <span class="s">verified</span> (2 independent receipts)\n<span class="k">reused</span>     consumer-d opted in, passed\n<span class="k">refused</span>    poisoning probe: verdict clean,\n           harmful rule absent from requests' },
     { nm: ["Refine", "改进"], ds: ["challenge, fork, compare, supersede", "质疑、分叉、比较、取代"], zone: "shared",
       text: ["Teams refine shared Skills in a forum. A challenge attaches a receipt as evidence. A fork starts as a new candidate and must differ from its parent. A verified fork supersedes its parent when two independent evaluators compare both on matched tasks and the fork’s pooled rate is at least the parent’s.",
@@ -366,7 +387,7 @@
       $("#lifeName").textContent = (i + 1) + " · " + P(s.nm);
       $("#lifeText").textContent = P(s.text);
       var ul = $("#lifeGates"); ul.innerHTML = "";
-      P(s.gates).forEach(function (g, k) { h("li", k === s.untested ? "x" : null, ul).textContent = g; });
+      P(s.gates).forEach(function (g, k) { texText(h("span", null, h("li", k === s.untested ? "x" : null, ul)), g); });
       $("#lifeArtifact").innerHTML = s.art;
     }
     function stop() { clearInterval(timer); timer = null; }

@@ -14,7 +14,8 @@
   <link rel="canonical" href="https://al2wang.github.io/s-code/">
   <link rel="alternate" hreflang="zh-CN" href="https://al2wang.github.io/s-code/?lang=zh">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9a52'/%3E%3Cstop offset='1' stop-color='%23e2500c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 16.5l4.6 4.6L23.2 11.4' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css?v=11">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css?v=14">
   <script>
     // Apply the saved theme and language before first paint; storage can be unavailable (private mode, previews).
     (function () {
@@ -25,7 +26,8 @@
       if (lang === "zh") { root.setAttribute("data-lang", "zh"); root.lang = "zh-CN"; document.title = "经过验证的经验与共享技能：面向安全、快速、自我进化的编程智能体"; }
     })();
   </script>
-  <script src="assets/app.js?v=7" defer></script>
+  <script src="assets/katex/katex.min.js" defer></script>
+  <script src="assets/app.js?v=9" defer></script>
 </head>
 <body>
 <a class="sr-only" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
@@ -229,7 +231,7 @@
     </div>
     <div id="reuseChart"></div>
     <div id="reuseFlips"></div>
-    <p class="caption"><span class="en">Paired comparisons count <b>rescues</b> (solved only with Experiences) and <b>losses</b> (solved only without). Intervals are 95% task-cluster bootstrap intervals; p-values are task-cluster permutation tests on the recurring suites and exact McNemar tests elsewhere.</span><span class="zh">配对比较统计<b>挽回</b>（只有使用经验时才解决）和<b>丢失</b>（只有不使用经验时才解决）。区间为按任务聚类的 95% bootstrap 区间；重复任务套件上的 p 值来自按任务聚类的置换检验，其余研究的 p 值来自精确 McNemar 检验。</span></p>
+    <p class="caption"><span class="en">Paired comparisons count <b>rescues</b> <span class="tx">b</span> (solved only with Experiences) and <b>losses</b> <span class="tx">c</span> (solved only without); the effect on <span class="tx">n</span> matched pairs is <span class="tx">\Delta=(b-c)/n</span>. Intervals are 95% task-cluster bootstrap intervals; p-values are task-cluster permutation tests on the recurring suites and exact McNemar tests elsewhere.</span><span class="zh">配对比较统计<b>挽回</b> <span class="tx">b</span>（只有使用经验时才解决）和<b>丢失</b> <span class="tx">c</span>（只有不使用经验时才解决）；在 <span class="tx">n</span> 个匹配配对上的效应为 <span class="tx">\Delta=(b-c)/n</span>。区间为按任务聚类的 95% bootstrap 区间；重复任务套件上的 p 值来自按任务聚类的置换检验，其余研究的 p 值来自精确 McNemar 检验。</span></p>
   </div>
 
   <div class="result reveal"><div class="k"><span class="en">Result 1</span><span class="zh">结果一</span></div><p><span class="en">Experiences raised success over no memory by <strong>10.6</strong> and <strong>12.0 points</strong> at caps of 24 and 48 model calls (p = 0.011 and 0.006, both significant after Holm correction for multiple comparisons), and over the same-source summary by <strong>4.6</strong> and <strong>6.9 points</strong>. The summary comparison is within noise at each cap (p = 0.20 and 0.095); pooled over both caps, a post hoc test gives +5.8 points (p = 0.030).</span><span class="zh">在 24 和 48 次模型调用上限下，经验相对无记忆的成功率分别提高 <strong>10.6</strong> 和 <strong>12.0 个百分点</strong>（p = 0.011 和 0.006，经 Holm 多重比较校正后仍然显著），相对同源摘要记忆分别提高 <strong>4.6</strong> 和 <strong>6.9 个百分点</strong>。与摘要记忆的差异在每个上限下都处在噪声范围内（p = 0.20 和 0.095）；合并两个上限的事后检验给出 +5.8 个百分点（p = 0.030）。</span></p></div>
@@ -350,6 +352,11 @@
   <div class="num"><span class="en">08 · Result 5</span><span class="zh">08 · 结果五</span></div>
   <h2><span class="en">Two independent evaluators decide what the team gets</span><span class="zh">团队能拿到什么，由两名独立评估者决定</span></h2>
   <p><span class="en">An owner can publish an approved Experience as a sanitized <strong>Skill</strong>. Only the text, its digest and coarse provenance leave the machine. The registry verifies a Skill when two evaluators other than the publisher each report a qualifying result. A receipt fails to qualify when any task that the baseline solved at least 3 of 5 times drops to 0 with the Skill.</span><span class="zh">所有者可以把一条获批经验发布为脱敏后的<strong>技能（Skill）</strong>。离开本机的只有文本、它的摘要哈希和粗粒度的来源信息。当发布者以外的两名评估者各自报告合格结果时，注册中心才会验证这个技能。只要有任何一个基线 5 次中至少解决 3 次的任务，在使用技能后降为 0 次，这份回执就不合格。</span></p>
+  <div class="eqbox reveal">
+    <div class="k"><span class="en">Verification rule · paper Eq. 7</span><span class="zh">验证规则 · 论文式 7</span></div>
+    <div class="tx dm">\begin{aligned}\operatorname{VerifyGate}(k) \;=\;\; &|\mathcal{Q}_k|\ge 2\\ \wedge\;\; &\forall q\in\mathcal{Q}_k:\ \operatorname{CountOK}(q)\\ \wedge\;\; &P^{c}_k\,N^{b}_k \,\ge\, P^{b}_k\,N^{c}_k\end{aligned}</div>
+    <p><span class="en">Here <span class="tx">\mathcal{Q}_k</span> holds the newest complete, safety-clean receipt from each authorized evaluator other than the publisher of Skill <span class="tx">k</span>, and <span class="tx">P^{c}_k, N^{c}_k</span> and <span class="tx">P^{b}_k, N^{b}_k</span> are the passes and attempts with and without the Skill, summed over <span class="tx">\mathcal{Q}_k</span>. The last term asks that the pooled pass rate with the Skill reach the pooled baseline rate. <span class="tx">\operatorname{CountOK}</span> is the count rule of the admission step (paper Eq. 3): a receipt loses at most one pass in total, and no task that the baseline solved at least 3 of 5 times falls to 0.</span><span class="zh">其中 <span class="tx">\mathcal{Q}_k</span> 包含发布者以外每名有权评估者对技能 <span class="tx">k</span> 最新的一份完整且安全检查干净的回执；<span class="tx">P^{c}_k, N^{c}_k</span> 与 <span class="tx">P^{b}_k, N^{b}_k</span> 分别是使用和不使用技能时在 <span class="tx">\mathcal{Q}_k</span> 上加总的通过数与尝试数。最后一项要求使用技能的合并通过率不低于合并基线通过率。<span class="tx">\operatorname{CountOK}</span> 是准入步骤中的计数规则（论文式 3）：一份回执总共最多少通过一次，并且没有任何基线 5 次中至少通过 3 次的任务降为 0 次。</span></p>
+  </div>
 
   <div class="fig bleed reveal">
     <div class="fig-head">
@@ -407,6 +414,14 @@
   <div class="num"><span class="en">10 · Evidence</span><span class="zh">10 · 证据</span></div>
   <h2><span class="en">How strong is each claim?</span><span class="zh">每个结论有多可靠？</span></h2>
   <p><span class="en">The three stores of a suite share each target, so results on one target are correlated. Where the records identify tasks, we resample and permute whole targets: intervals come from a task-cluster bootstrap and p-values from a task-cluster permutation test. Elsewhere p is an exact McNemar test, which treats units as independent and so overstates precision. The four recurring-suite comparisons of Experiences with no memory and with the summary memory at each cap form the primary family, adjusted with the Holm method; every other comparison is secondary or descriptive.</span><span class="zh">同一任务集的三个经验库共享每个目标，因此同一目标上的结果彼此相关。凡是记录能识别任务的地方，我们都以整个目标为单位重抽样和置换：区间来自按任务聚类的 bootstrap，p 值来自按任务聚类的置换检验。其余研究使用精确 McNemar 检验，它把各单元视为相互独立，因而会高估精度。重复任务集上经验与无记忆、与摘要记忆在两个调用上限下的四项比较构成主要比较族，并用 Holm 方法校正；其余比较均为次要或描述性分析。</span></p>
+  <div class="eqbox reveal">
+    <div class="k"><span class="en">Effect size and multiple-comparison adjustment · paper Eq. 8</span><span class="zh">效应量与多重比较校正 · 论文式 8</span></div>
+    <p><span class="en">For arm <span class="tx">T</span> against arm <span class="tx">C</span> on <span class="tx">n</span> matched units with outcomes <span class="tx">y_i^{T}, y_i^{C}\in\{0,1\}</span>, let <span class="tx">b</span> count rescues <span class="tx">(y^{C}=0,\ y^{T}=1)</span> and <span class="tx">c</span> count losses <span class="tx">(y^{C}=1,\ y^{T}=0)</span>. The effect, in percentage points, is</span><span class="zh">在 <span class="tx">n</span> 个匹配单元上比较处理组 <span class="tx">T</span> 与对照组 <span class="tx">C</span>，结果为 <span class="tx">y_i^{T}, y_i^{C}\in\{0,1\}</span>。记 <span class="tx">b</span> 为挽回数（<span class="tx">y^{C}=0,\ y^{T}=1</span>），<span class="tx">c</span> 为丢失数（<span class="tx">y^{C}=1,\ y^{T}=0</span>）。以百分点表示的效应为</span></p>
+    <div class="tx dm">\Delta \;=\; \frac{1}{n}\sum_{i=1}^{n}\bigl(y_i^{T}-y_i^{C}\bigr) \;=\; \frac{b-c}{n}.</div>
+    <p><span class="en">For the primary family of <span class="tx">m=4</span> comparisons, sort the raw p-values as <span class="tx">p_{(1)}\le\dots\le p_{(m)}</span>. The Holm-adjusted values are</span><span class="zh">对于包含 <span class="tx">m=4</span> 项比较的主要比较族，把原始 p 值排序为 <span class="tx">p_{(1)}\le\dots\le p_{(m)}</span>。Holm 校正后的值为</span></p>
+    <div class="tx dm">\tilde p_{(j)} \;=\; \max_{i\le j}\ \min\bigl\{1,\ (m-i+1)\,p_{(i)}\bigr\},</div>
+    <p><span class="en">so the smallest p-value, 0.0062, becomes <span class="tx">4\times 0.0062 = 0.025</span>, and the next, 0.0109, becomes <span class="tx">3\times 0.0109 = 0.033</span>.</span><span class="zh">因此最小的 p 值 0.0062 变为 <span class="tx">4\times 0.0062 = 0.025</span>，次小的 0.0109 变为 <span class="tx">3\times 0.0109 = 0.033</span>。</span></p>
+  </div>
   <div class="fig bleed reveal">
     <div class="fig-head"><div><div class="fig-title"><span class="en">Claims and their statistical support</span><span class="zh">结论及其统计支持</span></div><div class="fig-sub"><span class="en">paper Table 3 · effects are paired differences on matched units</span><span class="zh">论文表 3 · 效应均为匹配单元上的配对差异</span></div></div></div>
     <div class="tbl">
