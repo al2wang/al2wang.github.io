@@ -248,6 +248,13 @@ main > section + section { margin-top: var(--section-gap); }
 .section-heading h2 { margin: 0; }
 .section-link { font-size: .875rem; }
 
+/* Topic tabs above the publication list (rendered from publications.json; scripts.js filters the list). */
+.publication-topics { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; margin: -.1rem 0 1.15rem; border-bottom: 1px solid var(--divider); }
+.topic-tab { display: inline-flex; flex-direction: column; align-items: center; margin-bottom: -1px; padding: .2rem 0 .45rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: .9rem; line-height: 1.2; }
+/* Reserve the bold width so the row doesn't shift when a tab becomes active. */
+.topic-tab::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.topic-tab:hover { color: var(--accent); }
+.topic-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
 .publication-list { clear: both; margin: 0; padding: 0; list-style: none; line-height: 1.45; }
 .publication-list > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
 .publication-list > li + li { margin-top: 1rem; }

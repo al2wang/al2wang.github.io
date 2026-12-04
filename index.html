@@ -15,9 +15,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://al2wang.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=red" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=nick2">
+  <link rel="stylesheet" href="styles.css?v=topics">
   <script src="theme.js"></script>
-  <script src="scripts.js?v=projects" defer></script>
+  <script src="scripts.js?v=topics" defer></script>
   <title>(Alex) Guangyuan Wang</title>
 </head>
 <body id="top">
@@ -142,8 +142,15 @@
     <section class="publications" id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Publications and Preprints</h2>
       <!-- PUBLICATIONS:START -->
+      <div class="publication-topics" role="group" aria-label="Show publications by topic" hidden>
+        <button class="topic-tab" type="button" data-topic="all" data-label="All" aria-pressed="true">All</button>
+        <button class="topic-tab" type="button" data-topic="co-scientists" data-label="AI Co-Scientists" aria-pressed="false">AI Co-Scientists</button>
+        <button class="topic-tab" type="button" data-topic="agentic-rl" data-label="Agentic RL" aria-pressed="false">Agentic RL</button>
+        <button class="topic-tab" type="button" data-topic="self-improvement" data-label="Self-Improvement" aria-pressed="false">Self-Improvement</button>
+        <button class="topic-tab" type="button" data-topic="theory" data-label="Theory" aria-pressed="false">Theory</button>
+      </div>
       <ol class="publication-list">
-        <li id="when-should-an-agent-refresh-adaptive-index-reuse-for-efficient-long-horizon-agentic-reasoning">
+        <li id="when-should-an-agent-refresh-adaptive-index-reuse-for-efficient-long-horizon-agentic-reasoning" data-topics="agentic-rl">
           <a class="publication-thumb" href="https://arxiv.org/abs/2611.01429" tabindex="-1" aria-hidden="true"><img src="images/publications/adaptive-index-reuse.webp?v=recolor2" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://arxiv.org/abs/2611.01429">When Should an Agent Refresh? Adaptive Index Reuse for Efficient Long-Horizon Agentic Reasoning</a></h3>
@@ -153,7 +160,7 @@
             <p class="publication-tldr" id="tldr-when-should-an-agent-refresh-adaptive-index-reuse-for-efficient-long-horizon-agentic-reasoning" hidden>Building on IndexCache’s cross-layer index reuse for sparse-attention models such as GLM, we introduce AIR (Adaptive Index Reuse), which uses reinforcement learning to decide when a long-horizon language agent should refresh its sparse-attention selections, improving both success and speed at the same compute budget on coding, terminal and tool-use benchmarks.</p>
           </div>
         </li>
-        <li id="aichipbench-benchmarking-llm-agents-for-automated-ai-accelerator-design">
+        <li id="aichipbench-benchmarking-llm-agents-for-automated-ai-accelerator-design" data-topics="co-scientists">
           <a class="publication-thumb" href="https://arxiv.org/abs/2611.33093v1" tabindex="-1" aria-hidden="true"><img src="images/publications/aichipbench.webp?v=recolor2" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://arxiv.org/abs/2611.33093v1">AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design</a></h3>
@@ -163,7 +170,7 @@
             <p class="publication-tldr" id="tldr-aichipbench-benchmarking-llm-agents-for-automated-ai-accelerator-design" hidden>We introduce AIChipBench, a benchmark that tests whether LLM coding agents can turn model specifications into working AI accelerator designs, with independent held-out checks that catch failures public tests miss.</p>
           </div>
         </li>
-        <li id="tame-transfer-aware-model-harness-co-evolution-through-learned-harness-revisions">
+        <li id="tame-transfer-aware-model-harness-co-evolution-through-learned-harness-revisions" data-topics="self-improvement">
           <a class="publication-thumb" href="https://openreview.net/pdf?id=IXnpSW8g3v" tabindex="-1" aria-hidden="true"><img src="images/publications/tame.webp?v=recolor2" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://openreview.net/pdf?id=IXnpSW8g3v">TAME: Transfer-Aware Model-Harness Co-Evolution through Learned Harness Revisions</a></h3>
@@ -173,7 +180,7 @@
             <p class="publication-tldr" id="tldr-tame-transfer-aware-model-harness-co-evolution-through-learned-harness-revisions" hidden>We show that the harness that helps an agent most during training does not always leave the strongest model, and introduce TAME, which trains a feedback agent with reinforcement learning to revise the training harness for gains that transfer to independent deployment harnesses.</p>
           </div>
         </li>
-        <li id="verified-experience-and-shared-skills-for-safe-speedy-self-evolving-coding-agents">
+        <li id="verified-experience-and-shared-skills-for-safe-speedy-self-evolving-coding-agents" data-topics="self-improvement">
           <a class="publication-thumb" href="https://code.sai.foundation/" tabindex="-1" aria-hidden="true"><img src="images/publications/s-code.webp?v=recolor" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://code.sai.foundation/">Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents</a></h3>
@@ -183,7 +190,7 @@
             <p class="publication-tldr" id="tldr-verified-experience-and-shared-skills-for-safe-speedy-self-evolving-coding-agents" hidden>We present S-Code, an open-source coding harness whose self-evolution layer turns observed repairs into short, auditable lessons that later sessions and other agents can safely reuse, without changing model weights or agent code.</p>
           </div>
         </li>
-        <li id="physics-of-coding-agents-fit-not-format-at-the-edit-interface">
+        <li id="physics-of-coding-agents-fit-not-format-at-the-edit-interface" data-topics="self-improvement">
           <a class="publication-thumb" href="https://www.preprints.org/manuscript/202610.1889" tabindex="-1" aria-hidden="true"><img src="images/publications/physics-of-coding-agents.webp?v=recolor" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://www.preprints.org/manuscript/202610.1889">Physics of Coding Agents: Fit, Not Format at the Edit Interface</a></h3>
@@ -193,7 +200,7 @@
             <p class="publication-tldr" id="tldr-physics-of-coding-agents-fit-not-format-at-the-edit-interface" hidden>We show that a coding agent’s edit interface works best when it asks for the forms a model writes most reliably: task success hides large differences in cost and failure modes across interfaces, which motivates Verified Selection, a new edit interface built on this fit.</p>
           </div>
         </li>
-        <li id="learning-where-to-constrain-meta-learned-trust-allocation-for-llm-rl-reasoning">
+        <li id="learning-where-to-constrain-meta-learned-trust-allocation-for-llm-rl-reasoning" data-topics="agentic-rl">
           <a class="publication-thumb" href="https://openreview.net/pdf?id=n1ceQKZApq" tabindex="-1" aria-hidden="true"><img src="images/publications/meta-trust.webp?v=recolor" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://openreview.net/pdf?id=n1ceQKZApq">Learning Where to Constrain: Meta-Learned Trust Allocation for LLM RL Reasoning</a></h3>
@@ -203,7 +210,7 @@
             <p class="publication-tldr" id="tldr-learning-where-to-constrain-meta-learned-trust-allocation-for-llm-rl-reasoning" hidden>We introduce Meta-TA, which meta-learns where an RL trust region should constrain an LLM’s token-level updates during reasoning, replacing hand-set allocations with one learned from feedback.</p>
           </div>
         </li>
-        <li id="phases-of-muon-when-muon-eclipses-signsgd">
+        <li id="phases-of-muon-when-muon-eclipses-signsgd" data-topics="theory">
           <a class="publication-thumb" href="https://arxiv.org/abs/2605.09552" tabindex="-1" aria-hidden="true"><img src="images/publications/phases-of-muon.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://arxiv.org/abs/2605.09552">Phases of Muon: When Muon Eclipses SignSGD</a></h3>
@@ -213,7 +220,7 @@
             <p class="publication-tldr" id="tldr-phases-of-muon-when-muon-eclipses-signsgd" hidden>We provably characterize the high-dimensional training dynamics of stochastic Muon and SignSGD, deriving explicit deterministic dynamics and a phase diagram of when each optimizer wins, which shows why replacing Adam with Muon is not trivial even from a pure optimization perspective.</p>
           </div>
         </li>
-        <li id="ss-esoap-self-scaled-adaptive-preconditioning-for-physics-informed-learning">
+        <li id="ss-esoap-self-scaled-adaptive-preconditioning-for-physics-informed-learning" data-topics="co-scientists">
           <a class="publication-thumb" href="https://www.alphaxiv.org/abs/2608.29448" tabindex="-1" aria-hidden="true"><img src="images/publications/ss-esoap.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://www.alphaxiv.org/abs/2608.29448">SS-ESOAP: Self-Scaled Adaptive Preconditioning for Physics-Informed Learning</a></h3>
@@ -223,7 +230,7 @@
             <p class="publication-tldr" id="tldr-ss-esoap-self-scaled-adaptive-preconditioning-for-physics-informed-learning" hidden>We introduce SS-ESOAP, a principled self-scaled Kronecker-factored preconditioner for physics-informed neural networks whose scaling factor provably solves a secant-matching problem, reaching lower residuals than first-order and SOAP-style optimizers on most PDE benchmarks.</p>
           </div>
         </li>
-        <li id="high-dimensional-isotropic-scaling-dynamics-of-muon-and-sgd">
+        <li id="high-dimensional-isotropic-scaling-dynamics-of-muon-and-sgd" data-topics="theory">
           <a class="publication-thumb" href="https://openreview.net/pdf?id=6sh0yBvLr4" tabindex="-1" aria-hidden="true"><img src="images/publications/isotropic-scaling-muon.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://openreview.net/pdf?id=6sh0yBvLr4">High-Dimensional Isotropic Scaling Dynamics of Muon and SGD</a></h3>
@@ -233,7 +240,7 @@
             <p class="publication-tldr" id="tldr-high-dimensional-isotropic-scaling-dynamics-of-muon-and-sgd" hidden>We derive exact risk recursions for Muon and SGD in high-dimensional matrix linear regression, giving principled rules for scaling batch size with dimension and suggesting that Muon’s default normalization may not preserve its nonlinear behavior at scale.</p>
           </div>
         </li>
-        <li id="langevin-soft-actor-critic-efficient-exploration-through-uncertainty-driven-critic-learning">
+        <li id="langevin-soft-actor-critic-efficient-exploration-through-uncertainty-driven-critic-learning" data-topics="agentic-rl">
           <a class="publication-thumb" href="https://openreview.net/pdf?id=FvQsk3la17" tabindex="-1" aria-hidden="true"><img src="images/publications/langevin-sac.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
           <div class="publication-body">
             <h3 class="publication-title"><a href="https://openreview.net/pdf?id=FvQsk3la17">Langevin Soft Actor-Critic: Efficient Exploration through Uncertainty-Driven Critic Learning</a></h3>
@@ -247,7 +254,7 @@
       <details class="more-publications">
         <summary>More papers in preparation</summary>
         <ol class="publication-list">
-          <li id="can-language-models-learn-forever-stationarity-and-plasticity-under-continual-pretraining">
+          <li id="can-language-models-learn-forever-stationarity-and-plasticity-under-continual-pretraining" data-topics="self-improvement">
             <div class="publication-thumb" aria-hidden="true"><img src="images/publications/continual-pretraining.webp?v=paper-fig" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
             <div class="publication-body">
               <h3 class="publication-title">Can Language Models Learn Forever? Stationarity and Plasticity Under Continual Pretraining</h3>
@@ -256,7 +263,7 @@
               <p class="publication-tldr" id="tldr-can-language-models-learn-forever-stationarity-and-plasticity-under-continual-pretraining" hidden>We study when a long-trained language model is still worth continuing on new data, separating how well it holds onto its source corpus (stationarity) from how readily it can still learn (plasticity), and find that weight decay decides whether age slows learning down or speeds it up.</p>
             </div>
           </li>
-          <li id="inference-on-ceilings-chandelier-debiasing-for-optimal-policy-value-with-continuous-treatments-under-preference-data">
+          <li id="inference-on-ceilings-chandelier-debiasing-for-optimal-policy-value-with-continuous-treatments-under-preference-data" data-topics="theory">
             <div class="publication-thumb" aria-hidden="true"><img src="images/publications/chandelier-debiasing.webp?v=recolor" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
             <div class="publication-body">
               <h3 class="publication-title">Inference on Ceilings: Chandelier Debiasing for Optimal Policy Value with Continuous Treatments under Preference Data</h3>
@@ -265,7 +272,7 @@
               <p class="publication-tldr" id="tldr-inference-on-ceilings-chandelier-debiasing-for-optimal-policy-value-with-continuous-treatments-under-preference-data" hidden>We develop principled pointwise uncertainty quantification for rewards learned from preference comparisons under a Bradley–Terry model, with a Green-function debiasing correction whose estimator provably attains oracle rates and asymptotic normality.</p>
             </div>
           </li>
-          <li id="reflectagents-teaching-multimodal-agents-to-say-no">
+          <li id="reflectagents-teaching-multimodal-agents-to-say-no" data-topics="agentic-rl">
             <div class="publication-thumb" aria-hidden="true"><img src="images/publications/reflectagents.webp?v=paper-fig" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
             <div class="publication-body">
               <h3 class="publication-title">ReflectAgents: Teaching Multimodal Agents to Say No</h3>
@@ -274,7 +281,7 @@
               <p class="publication-tldr" id="tldr-reflectagents-teaching-multimodal-agents-to-say-no" hidden>We study when reflection is worth its cost for tool-using vision–language agents, defining its value against a matched-compute continuation and using that value to train agents that reflect only when it helps.</p>
             </div>
           </li>
-          <li id="solving-reflected-diffusion-models-a-physics-informed-approach">
+          <li id="solving-reflected-diffusion-models-a-physics-informed-approach" data-topics="co-scientists theory">
             <div class="publication-thumb" aria-hidden="true"><img src="images/publications/reflected-diffusion.webp?v=recolor" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
             <div class="publication-body">
               <h3 class="publication-title">Solving Reflected Diffusion Models: A Physics-Informed Approach</h3>

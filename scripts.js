@@ -42,6 +42,29 @@
     });
   });
 
+  // Publication topic tabs: show only the papers tagged with the chosen topic (data-topics on each item).
+  const topicBar = document.querySelector('.publication-topics');
+  if (topicBar) {
+    const topicTabs = Array.from(topicBar.querySelectorAll('.topic-tab'));
+    const papers = Array.from(document.querySelectorAll('.publications li[data-topics]'));
+    const morePapers = document.querySelector('.more-publications');
+    const showTopic = function (topic) {
+      topicTabs.forEach(function (tab) { tab.setAttribute('aria-pressed', String(tab.dataset.topic === topic)); });
+      papers.forEach(function (li) { li.hidden = topic !== 'all' && li.dataset.topics.split(' ').indexOf(topic) < 0; });
+      if (morePapers) morePapers.hidden = !morePapers.querySelector('li[data-topics]:not([hidden])');
+    };
+    topicTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { showTopic(tab.dataset.topic); });
+    });
+    // A link to a paper the filter is hiding (e.g. from the research map) switches back to All first.
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href^="#"]');
+      const target = link && document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+      if (target && target.hidden && target.matches('li[data-topics]')) showTopic('all');
+    });
+    topicBar.hidden = false;
+  }
+
   // Research intro: show the short version by default; the button swaps in the longer one and back.
   const introToggle = document.querySelector('.intro-toggle');
   if (introToggle) {

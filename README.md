@@ -28,7 +28,10 @@ theme preference.
   `venue`, an optional `url` (linked from the title), and `selected` (only selected
   entries are shown, in file order). Suffix an author with `*` for equal
   contribution or `†` for equal advising; use an empty `authors` list to
-  withhold authors (e.g. for anonymous review). After editing, run
+  withhold authors (e.g. for anonymous review). Each selected entry also needs
+  `topics`, a list of ids from the top-level `topics` array; these drive the
+  topic tabs above the list (the renderer fails if one is missing or unknown).
+  After editing, run
   `python3 tools/render_publications.py` to regenerate the HTML between the
   `PUBLICATIONS:START` / `PUBLICATIONS:END` markers in `index.html`.
 - Each publication can set `thumbnail` to a 640x400 (16:10) WebP in

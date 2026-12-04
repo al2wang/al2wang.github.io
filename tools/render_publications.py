@@ -78,13 +78,23 @@ def render_links(publication, slug):
     return '<ul class="publication-links" aria-label="Links">{}</ul>'.format(tags)
 
 
+def render_topic_tabs(topics):
+    """Tabs that filter the list by topic (scripts.js); hidden until the script runs, so no-JS shows every paper."""
+    buttons = ['<button class="topic-tab" type="button" data-topic="all" data-label="All" aria-pressed="true">All</button>']
+    buttons += ['<button class="topic-tab" type="button" data-topic="{0}" data-label="{1}" aria-pressed="false">{1}</button>'.format(
+        escape(topic["id"], quote=True), escape(topic["label"])) for topic in topics]
+    return "\n".join(['      <div class="publication-topics" role="group" aria-label="Show publications by topic" hidden>',
+                      *["        " + button for button in buttons],
+                      "      </div>"])
+
+
 def render_publication(publication, show_authors=True):
     title = escape(publication["title"])
     if publication.get("url"):
         title = '<a href="{}">{}</a>'.format(link_url(publication["url"]), title)
     slug = re.sub(r"[^a-z0-9]+", "-", publication["title"].lower()).strip("-")
     lines = [
-        '<li id="{}">'.format(slug),
+        '<li id="{}" data-topics="{}">'.format(slug, escape(" ".join(publication.get("topics", [])), quote=True)),
         "  " + render_thumbnail(publication),
         '  <div class="publication-body">',
         '    <h3 class="publication-title">{}</h3>'.format(title),
@@ -107,11 +117,23 @@ def has_links(publication):
     return bool(publication.get("url") or publication.get("links"))
 
 
-def render_section(selected):
-    """Papers with a link are listed up front; the rest wait behind a toggle, like the older news."""
+def check_topics(selected, topics):
+    """Every shown paper needs at least one topic, and only topics listed in publications.json."""
+    known = {topic["id"] for topic in topics}
+    for publication in selected:
+        tags = publication.get("topics") or []
+        unknown = [tag for tag in tags if tag not in known]
+        if not tags or unknown:
+            raise ValueError("Publication needs topics from {}: {} (got {})".format(
+                sorted(known), publication["title"], tags))
+
+
+def render_section(selected, topics):
+    """Topic tabs, then papers with a link up front; the rest wait behind a toggle, like the older news."""
     shown = [publication for publication in selected if has_links(publication)]
     held = [publication for publication in selected if not has_links(publication)]
-    parts = ['      <ol class="publication-list">',
+    parts = [render_topic_tabs(topics)] if topics else []
+    parts += ['      <ol class="publication-list">',
              *[render_publication(publication) for publication in shown],
              "      </ol>"]
     if held:
@@ -128,9 +150,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the homepage needs regeneration.")
     args = parser.parse_args()
-    publications = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))["publications"]
+    data = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
+    publications, topics = data["publications"], data.get("topics", [])
     selected = [publication for publication in publications if publication.get("selected")]
-    content = render_section(selected)
+    if topics:
+        check_topics(selected, topics)
+    content = render_section(selected, topics)
     homepage = ROOT / "index.html"
     original = homepage.read_text(encoding="utf-8")
     if START not in original and END not in original:
