@@ -153,7 +153,17 @@ main > section + section { margin-top: var(--section-gap); }
 .intro-header { margin-bottom: 1.3rem; }
 .intro-description { margin-bottom: 0; font-weight: 600; }
 .profile { float: right; width: 30%; margin: .2rem 0 1.2rem 1.6rem; }
-.profile img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 2px 5px #0003; }
+/* Profile photos crossfade in a square frame; scripts.js adds the dots, click-to-advance and a 3 s auto-advance. */
+.carousel-frame { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; box-shadow: 0 2px 5px #0003; }
+.carousel-frame[role="button"] { cursor: pointer; }
+.carousel-slide { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.carousel-slide.is-current { opacity: 1; }
+.carousel-dots { display: flex; justify-content: center; gap: 9px; margin-top: .6rem; }
+.carousel-dot { position: relative; width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--accent) 28%, transparent); transition: background-color .2s ease; }
+.carousel-dot::after { content: ""; position: absolute; inset: -6px; }  /* a larger tap target */
+.carousel-dot:hover { background: color-mix(in srgb, var(--accent) 60%, transparent); }
+.carousel-dot[aria-current="true"] { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .carousel-slide, .carousel-dot { transition: none; } }
 .research-interests { margin-top: var(--section-gap); }
 .interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
 .interest-list li::marker { color: var(--accent); }

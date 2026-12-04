@@ -42,6 +42,59 @@
     });
   });
 
+  // Profile photos: dots below, click the photo for the next one, and advance every 3 s. Auto-advance pauses while
+  // a mouse is over the photos or they have keyboard focus, stops in background tabs, and is off for reduced motion.
+  const photoCarousel = document.querySelector('.profile-carousel');
+  const photoSlides = photoCarousel ? Array.from(photoCarousel.querySelectorAll('.carousel-slide')) : [];
+  if (photoSlides.length > 1) {
+    const frame = photoCarousel.querySelector('.carousel-frame');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dotsBox = document.createElement('div');
+    dotsBox.className = 'carousel-dots';
+    dotsBox.setAttribute('role', 'group');
+    dotsBox.setAttribute('aria-label', 'Choose a photo');
+    let current = 0, timer = null, hovered = false, focused = false;
+    const show = function (k) {
+      current = (k + photoSlides.length) % photoSlides.length;
+      photoSlides.forEach(function (img, i) {
+        img.classList.toggle('is-current', i === current);
+        img.setAttribute('aria-hidden', String(i !== current));
+      });
+      dots.forEach(function (dot, i) { dot.setAttribute('aria-current', String(i === current)); });
+    };
+    const restart = function () {
+      clearInterval(timer);
+      timer = null;
+      if (!still && !hovered && !focused && !document.hidden) timer = setInterval(function () { show(current + 1); }, 3000);
+    };
+    const dots = photoSlides.map(function (img, i) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + photoSlides.length);
+      dot.addEventListener('click', function () { show(i); restart(); });
+      dotsBox.appendChild(dot);
+      return dot;
+    });
+    photoCarousel.appendChild(dotsBox);
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('tabindex', '0');
+    frame.setAttribute('aria-label', 'Next photo');
+    frame.addEventListener('click', function () { show(current + 1); restart(); });
+    frame.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(current + 1); restart(); }
+    });
+    photoCarousel.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') { hovered = true; restart(); } });
+    photoCarousel.addEventListener('pointerleave', function (event) { if (event.pointerType === 'mouse') { hovered = false; restart(); } });
+    photoCarousel.addEventListener('focusin', function () { focused = true; restart(); });
+    photoCarousel.addEventListener('focusout', function (event) {
+      if (!photoCarousel.contains(event.relatedTarget)) { focused = false; restart(); }
+    });
+    document.addEventListener('visibilitychange', restart);
+    show(0);
+    restart();
+  }
+
   // Publication topic tabs: show only the papers tagged with the chosen topic (data-topics on each item).
   const topicBar = document.querySelector('.publication-topics');
   if (topicBar) {
