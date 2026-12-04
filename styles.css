@@ -39,7 +39,7 @@
   --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
-  --background: #fdf9f5;  /* the cartoon portrait's peach (#f9ebdc) blended with 70% white */
+  --background: #fcf5ee;  /* the cartoon portrait's peach (#f9ebdc) blended with 50% white */
   --text: #202124;
   --muted: #656565;
   --nickname: #8c8c8c;
