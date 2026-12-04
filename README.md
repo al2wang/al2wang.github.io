@@ -59,10 +59,10 @@ Push to `main` to deploy through the existing GitHub Pages configuration.
 
 ## Credits
 
-The layout follows Jonas Hübotter's al-folio site, with typography matching juliachae.github.io.
+The layout follows Jonas Hübotter's al-folio site, with fonts matching jyopari.github.io.
 The al-folio MIT license is retained in
-`assets/licenses/al-folio.txt`. Text uses Avenir where the system provides it and otherwise Lato, matching juliachae.github.io. Lato is served
-locally from `assets/fonts/lato-*.woff2` (SIL Open Font License in `assets/fonts/LATO-OFL.txt`). The repository's existing MIT license is
+`assets/licenses/al-folio.txt`. Text uses IBM Plex Sans, with IBM Plex Mono for small labels such as news dates. Both are served
+locally from `assets/fonts/ibm-plex-*.woff2` (SIL Open Font License in `assets/fonts/IBM-PLEX-OFL.txt`). The repository's existing MIT license is
 preserved in `LICENSE`.
 
 ## Placeholder portrait
