@@ -347,6 +347,19 @@ html[data-lang="zh"] .title .sub { font-size: .5em; }
 
 /* ---------- overview figure, paper figures, lightbox ---------- */
 .teaser { max-width: var(--wide); margin: 34px auto 0; padding: 0 20px; }
+/* video */
+.vidsec { max-width: var(--wide); margin: 34px auto 0; padding: 0 20px; scroll-margin-top: 76px; }
+.vidcard { margin: 0; background: var(--card); border: 1px solid var(--hair); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 14px 10px; }
+.vidcard video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #141312; }
+.vidcard figcaption { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); margin: 12px 8px 4px; }
+.vidcard figcaption b { color: var(--ink); }
+.vidcard figcaption a { color: var(--accent-ink); }
+@media (max-width: 640px) {
+  .vidsec { padding: 0 12px; margin-top: 24px; }
+  .vidcard { padding: 8px 8px 6px; border-radius: 14px; }
+  .vidcard video { border-radius: 9px; }
+  .vidcard figcaption { font-size: 14px; }
+}
 .figcard { margin: 0; background: #fff; border: 1px solid color-mix(in srgb, var(--hair) 80%, transparent); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 24px 16px; }
 .figcard figcaption, details.paperfig figcaption { font-size: 15.5px; line-height: 1.5; color: #4a4741; margin-top: 12px; }
 .figcard figcaption b, details.paperfig figcaption b { color: #1d1c1a; }
