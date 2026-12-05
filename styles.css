@@ -39,7 +39,7 @@
   --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
-  --background: #fcf5ee;  /* the cartoon portrait's peach (#f9ebdc) blended with 50% white */
+  --background: #fafaf8;  /* the warm near-white of twni2016.github.io */
   --text: #202124;
   --muted: #656565;
   --nickname: #8c8c8c;
@@ -94,7 +94,7 @@ body {
   font-family: var(--sans);
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.6;
   overflow-wrap: break-word;
 }
 
@@ -165,7 +165,7 @@ main > section + section { margin-top: var(--section-gap); }
 .carousel-dot[aria-current="true"] { background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .carousel-slide, .carousel-dot { transition: none; } }
 .research-interests { margin-top: var(--section-gap); }
-.interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.45; }
+.interest-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.6; }
 .interest-list li::marker { color: var(--accent); }
 .directions li + li { margin-top: .3rem; }
 /* Direction headlines are buttons that highlight their stop in the research map (scripts.js). */
@@ -265,7 +265,7 @@ main > section + section { margin-top: var(--section-gap); }
 .topic-tab::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
 .topic-tab:hover { color: var(--accent); }
 .topic-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
-.publication-list { clear: both; margin: 0; padding: 0; list-style: none; line-height: 1.45; }
+.publication-list { clear: both; margin: 0; padding: 0; list-style: none; line-height: 1.55; }
 .publication-list > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
 .publication-list > li + li { margin-top: 1rem; }
 .publication-body { padding-top: .1rem; }
@@ -297,7 +297,7 @@ a.publication-thumb:hover { border-color: var(--accent); box-shadow: 0 4px 14px 
 .publication-links a, .tldr-toggle { display: inline-block; padding: .02rem .5rem; border: 1px solid var(--accent); border-radius: 4px; font-size: .78rem; line-height: 1.45; }
 .publication-links a:hover, .tldr-toggle:hover, .tldr-toggle[aria-expanded="true"] { background: var(--accent); color: var(--background); text-decoration: none; }
 .tldr-toggle { background: transparent; color: var(--accent); font-family: inherit; cursor: pointer; }
-.publication-tldr { margin: .4rem 0 0; font-size: .92rem; line-height: 1.45; }
+.publication-tldr { margin: .4rem 0 0; font-size: .92rem; line-height: 1.6; }
 .publication-note { color: var(--muted); font-size: .8rem; margin: .9rem 0 0; }
 .talks-list > div { margin-bottom: 1.5rem; }
 .talks-list p { margin: .1rem 0 .45rem; color: var(--muted); }
