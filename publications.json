@@ -66,7 +66,7 @@
     },
     {
       "title": "Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents",
-      "thumbnail": "images/publications/s-code.webp?v=recolor",
+      "thumbnail": "images/publications/s-code.webp?v=fig1",
       "authors": ["Guangyuan Wang", "Wei Deng", "Langlin Wan", "Yinling Zhang", "Shilong Liu"],
       "venue": "Preprint, 2026",
       "tldr": "We present S-Code, an open-source coding harness whose self-evolution layer turns observed repairs into short, auditable lessons that later sessions and other agents can safely reuse, without changing model weights or agent code.",
