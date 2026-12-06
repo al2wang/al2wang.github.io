@@ -62,11 +62,12 @@ Push to `main` to deploy through the existing GitHub Pages configuration.
 
 ## Credits
 
-The layout follows Jonas Hübotter's al-folio site, with fonts matching jyopari.github.io.
+The layout follows Jonas Hübotter's al-folio site, with type matching amyx.lu.
 The al-folio MIT license is retained in
-`assets/licenses/al-folio.txt`. Text uses IBM Plex Sans, with IBM Plex Mono for small labels such as news dates. Both are served
-locally from `assets/fonts/ibm-plex-*.woff2` (SIL Open Font License in `assets/fonts/IBM-PLEX-OFL.txt`). The repository's existing MIT license is
-preserved in `LICENSE`.
+`assets/licenses/al-folio.txt`. All text is set in Palatino from the visitor's system (Palatino on macOS, Palatino
+Linotype or Book Antiqua on Windows). Where none is installed, the browser downloads TeX Gyre Pagella, a free Palatino
+clone served unmodified from `assets/fonts/texgyrepagella-*.woff2` (GUST Font License in
+`assets/fonts/GUST-FONT-LICENSE.txt`). The repository's existing MIT license is preserved in `LICENSE`.
 
 ## Placeholder portrait
 
