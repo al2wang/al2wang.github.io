@@ -33,6 +33,7 @@
   --muted: #656565;
   --nickname: #8c8c8c;
   --accent: #a51c30;
+  --link-hover: rgba(165, 28, 48, .13);  /* light red behind hovered text links */
   --divider: #e5e5e5;
   --badge-text: #fff;
   --focus: #6e1220;
@@ -48,6 +49,7 @@
   --muted: #b4b4b8;
   --nickname: #8e8e93;
   --accent: #e8737f;
+  --link-hover: rgba(232, 115, 127, .22);
   --divider: #424246;
   --badge-text: #17252a;
   --focus: #f2a6ae;
@@ -63,6 +65,7 @@
     --muted: #b4b4b8;
   --nickname: #8e8e93;
     --accent: #e8737f;
+    --link-hover: rgba(232, 115, 127, .22);
     --divider: #424246;
     --badge-text: #17252a;
     --focus: #f2a6ae;
@@ -90,6 +93,22 @@ body {
 [hidden] { display: none !important; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .16em; }
+/* Links in running text (bio, profile links, news), styled like amyx.lu: a solid 1.5px underline set 3px below
+   the text, 3px of padding and rounded corners, here in the accent red; hovering fills the box with light red.
+   The negative side margin cancels the padding's width, so links keep normal word spacing and line starts align. */
+.biography p a, .dated-list dd a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  padding: 3px;
+  margin-inline: -3px;
+  border-radius: 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color .2s ease-in-out;
+}
+.biography p a:hover, .dated-list dd a:hover { background-color: var(--link-hover); }
+@media (prefers-reduced-motion: reduce) { .biography p a, .dated-list dd a { transition: none; } }
 .logo-word { white-space: nowrap; }
 .inline-logo { display: inline-block; width: auto; height: 1.15em; margin-right: .22em; vertical-align: -.2em; }
 :root[data-theme="dark"] .mila-logo { filter: brightness(2.4) saturate(.85); }
