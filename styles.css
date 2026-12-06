@@ -172,7 +172,7 @@ main > section + section { margin-top: var(--section-gap); }
 .direction { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline dotted color-mix(in srgb, var(--accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .direction:hover, .direction[aria-pressed="true"] { color: var(--accent); }
 .directions-hint { margin: -.45rem 0 .6rem; font-size: .82rem; color: var(--muted); }
-/* Research intro: a short version up front; the button swaps in the longer one (scripts.js). */
+/* Research intro: brief wording up front; the button switches every part to its full wording (scripts.js). */
 .intro-toggle { display: inline-flex; align-items: center; gap: .3rem; margin: -.2rem 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; color: var(--accent); cursor: pointer; }
 .intro-toggle::after { content: ""; width: .38em; height: .38em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); transition: transform .2s ease; }
 .intro-toggle[aria-expanded="true"]::after { transform: translateY(.1em) rotate(-135deg); }

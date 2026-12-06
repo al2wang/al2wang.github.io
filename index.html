@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/favicon.svg?v=red" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=airy">
   <script src="theme.js"></script>
-  <script src="scripts.js?v=photos" defer></script>
+  <script src="scripts.js?v=themes" defer></script>
   <title>(Alex) Guangyuan Wang</title>
 </head>
 <body id="top">
@@ -60,30 +60,14 @@
         <section class="research-interests" id="research-interests" aria-labelledby="research-interests-title">
           <h2 id="research-interests-title">Research Interests</h2>
           <div class="intro">
-            <div class="intro-short" id="intro-short">
-              <p>My long-term research goal is to <strong>build AI co-scientists: agents that take on long-horizon research and engineering problems, check their own work, and improve with every attempt</strong>.</p>
-              <p>Such an agent learns from feedback it partly produces itself: test results, rewards, its own earlier repairs. So the same question comes up at every level, from a single optimizer step to a whole research loop: <strong>when is feedback reliable enough to learn from, and will what is learned still hold at a larger scale or in a new setting?</strong> Experiments with agents reveal where feedback misleads, often in failures that look like success. Theory can tell which feedback to trust and which gains will last before anyone pays for the runs, which matters more as agents run longer and start to train themselves. That is why I work on both, in four directions that build on one another:</p>
-              <ul class="interest-list directions">
-                <li><button type="button" class="direction" data-stop="3" aria-pressed="false">AI Co-Scientists and Automated R&amp;D</button>: the goal, and where checking is hardest. In engineering design such as AI accelerators, a design’s outputs can pass the tests while its internal state has already gone wrong. What feedback lets an agent find such errors and fix them?</li>
-                <li><button type="button" class="direction" data-stop="1" aria-pressed="false">Agentic Reinforcement Learning</button>: turning feedback into training. Where should reinforcement learning constrain an LLM’s updates, and when should an agent refresh which parts of its earlier context it attends to?</li>
-                <li><button type="button" class="direction" data-stop="2" aria-pressed="false">Efficient Recursive Self-Improvement</button>: making gains add up across attempts and agents. How can a verified repair become a skill that other agents reuse? Which edit interface does a model use most reliably, and does a harness gain found in training hold in a different harness?</li>
-                <li><button type="button" class="direction" data-stop="0" aria-pressed="false">Theoretical Foundations</button>: knowing what will hold before running it. I take these questions from what the systems above run on: when does Muon beat SignSGD, how should batch size scale as models grow, and how far can a reward model learned from human preferences be trusted?</li>
-              </ul>
-              <p class="directions-hint" hidden>Click a direction to highlight its papers in the map below.</p>
-            </div>
-            <div class="intro-long" id="intro-long" hidden>
-              <ul class="interest-list">
-                <li>Agentic Reinforcement Learning</li>
-                <li>Efficient Recursive Self-Improvement</li>
-                <li>Model Architectures and Continual Learning</li>
-                <li>AI for Science and Automated R&amp;D</li>
-              </ul>
-              <p>I work on AI agents that reliably solve long-horizon technical tasks, especially in research and engineering, and that improve themselves over time.</p>
-              <p>My core interest is <strong>agentic reinforcement learning</strong> for <strong>recursive self-improvement</strong>. Concretely, I study where RL should constrain an LLM’s token-level updates, when an agent should refresh its attention to reason over long horizons cheaply, and how models and their harnesses can co-evolve into safe, fast, and reliable coding agents. I have pursued these questions through meta-learned trust allocation for LLM RL reasoning, adaptive reuse of sparse-attention indices, transfer-aware model–harness co-evolution, edit interfaces fitted to the model, and coding agents that distill verified experience into shared skills.</p>
-              <p>I am particularly interested in applying these agents to <strong>automated R&amp;D</strong>, from <strong>scientific discovery</strong> to <strong>engineering design</strong> such as AI accelerator design. To ground the systems work, I study the <strong>optimization theory</strong> of how models train, from the high-dimensional dynamics of optimizers such as Muon and SignSGD to preconditioners for physics-informed learning, and the <strong>statistical foundations</strong> of reinforcement learning and generative models.</p>
-              <p><strong>Overall, I aim to build a principled understanding of agentic reasoning systems and to make them practically useful for complex, open-ended work.</strong> I am currently excited about scaling reinforcement learning for agents, attention and memory architectures co-designed with hardware for fast long-context decoding, and continual learning that keeps models plastic.</p>
-            </div>
-            <button type="button" class="intro-toggle" aria-expanded="false" aria-controls="intro-long" hidden>Read the longer version</button>
+            <p>My long-term goal is to <strong>build AI co-scientists: agents that take on long-horizon research and engineering problems, check their own work, and keep improving from experience</strong>. My research centers on two themes:</p>
+            <ul class="interest-list directions" id="research-themes">
+              <li><button type="button" class="direction" data-stop="1" aria-pressed="false">Agentic Reinforcement Learning</button>: <span class="intro-brief">how agents learn from feedback to reason and act over long interactions, and how they can spend computation and attention efficiently.</span><span class="intro-full" hidden>how agents learn from feedback to reason and act over long interactions. I study where reinforcement learning should constrain an LLM’s updates, and when an agent should refresh the parts of its earlier context it attends to, so that long-horizon reasoning stays cheap.</span></li>
+              <li><button type="button" class="direction" data-stop="2" aria-pressed="false">Efficient Recursive Self-Improvement</button>: <span class="intro-brief">how agents improve their models, harnesses, and reusable skills from verified experience, so that gains carry over to new tasks and other agents.</span><span class="intro-full" hidden>how agents improve their models, harnesses, and reusable skills from experience. I study how coding agents turn verified repairs into skills that other agents can reuse, which edit interfaces fit what a model writes most reliably, and how to revise a training harness so that gains hold when the model is deployed in a different one.</span></li>
+            </ul>
+            <p id="research-context"><span class="intro-brief">I apply these ideas to engineering and scientific problems where results are hard to check, such as AI accelerator design and physical systems. I also work on the foundations of reinforcement learning, optimization, and statistical learning: experiments expose mechanisms and failures worth understanding, theory helps explain them and guides algorithm design, and some foundational questions are worth answering in their own right.</span><span class="intro-full" hidden>I apply these ideas to engineering and scientific problems where results are hard to check: AIChipBench and FrontierEE evaluate agents on AI accelerator and electrical-engineering design against held-out checks, and SS-ESOAP improves the optimization of physics-informed networks for physical systems. My theory work studies the training dynamics of optimizers such as Muon, how batch size should scale as models grow, and how far rewards learned from human preferences can be trusted. Experiments expose mechanisms and failures worth understanding, theory helps explain them and guides algorithm design, and some foundational questions are worth answering in their own right.</span></p>
+            <p class="directions-hint" hidden>Click a theme to highlight its papers in the map below.</p>
+            <button type="button" class="intro-toggle" aria-expanded="false" aria-controls="research-themes research-context" hidden>Read the longer version</button>
           </div>
           <figure class="ascent" aria-label="How my research fits together" data-via="theory grounds practice|agents close the loop|toward AI co-scientists">
             <ol class="ascent-stops">

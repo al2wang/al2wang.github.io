@@ -118,16 +118,16 @@
     topicBar.hidden = false;
   }
 
-  // Research intro: show the short version by default; the button swaps in the longer one and back.
+  // Research intro: each part has a brief and a full wording; the button switches all of them at once.
   const introToggle = document.querySelector('.intro-toggle');
   if (introToggle) {
-    const introShort = document.getElementById('intro-short');
-    const introLong = document.getElementById('intro-long');
+    const briefs = document.querySelectorAll('.intro-brief');
+    const fulls = document.querySelectorAll('.intro-full');
     introToggle.hidden = false;
     introToggle.addEventListener('click', function () {
       const expand = introToggle.getAttribute('aria-expanded') !== 'true';
-      introLong.hidden = !expand;
-      introShort.hidden = expand;
+      briefs.forEach(function (node) { node.hidden = expand; });
+      fulls.forEach(function (node) { node.hidden = !expand; });
       introToggle.setAttribute('aria-expanded', String(expand));
       introToggle.textContent = expand ? 'Show the shorter version' : 'Read the longer version';
       if (!expand) introToggle.scrollIntoView({ block: 'nearest' });
