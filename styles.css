@@ -27,6 +27,8 @@
 
 :root {
   --font: Palatino, "Palatino Linotype", "Book Antiqua", "TeX Gyre Pagella", serif;
+  /* Headings: Neue Haas Grotesk where installed (commercial, so not served), otherwise Helvetica. */
+  --heading: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color-scheme: light;
   --background: #fffff8;  /* the off-white of amyx.lu (Tufte's paper color) */
   --text: #202124;
@@ -94,7 +96,7 @@ a:hover { text-decoration: underline; text-underline-offset: .16em; }
    the text, 3px of padding and rounded corners, here in the accent red; hovering fills the box with light red.
    The text keeps its normal color; only the underline is red. The negative side margin cancels the padding's width,
    so links keep normal word spacing and line starts align. */
-.biography p a, .dated-list dd a {
+.biography p:not(.ascent-papers) a, .dated-list dd a {
   color: var(--text);
   text-decoration: underline solid var(--accent);
   text-decoration-thickness: 1.5px;
@@ -106,8 +108,14 @@ a:hover { text-decoration: underline; text-underline-offset: .16em; }
   box-decoration-break: clone;
   transition: background-color .2s ease-in-out;
 }
-.biography p a:hover, .dated-list dd a:hover { background-color: var(--link-hover); }
-@media (prefers-reduced-motion: reduce) { .biography p a, .dated-list dd a { transition: none; } }
+.biography p:not(.ascent-papers) a:hover, .dated-list dd a:hover { background-color: var(--link-hover); }
+/* Profile links as a row of icons, as on amyx.lu: 26px icons with 10px of padding and the site's name as a tooltip.
+   The row's -10px left margin lines the first icon up with the text. */
+.social-icons { display: flex; flex-wrap: wrap; margin: -.4rem 0 .3rem -10px; }
+.social-icons a { display: inline-flex; padding: 10px; border-radius: 8px; color: var(--text); transition: color .2s ease-in-out, background-color .2s ease-in-out; }
+.social-icons a:hover { color: var(--accent); background-color: var(--link-hover); text-decoration: none; }
+.social-icons svg { display: block; width: 26px; height: 26px; }
+@media (prefers-reduced-motion: reduce) { .biography p:not(.ascent-papers) a, .dated-list dd a, .social-icons a { transition: none; } }
 .logo-word { white-space: nowrap; }
 .inline-logo { display: inline-block; width: auto; height: 1.15em; margin-right: .22em; vertical-align: -.2em; }
 :root[data-theme="dark"] .mila-logo { filter: brightness(2.4) saturate(.85); }
@@ -123,9 +131,9 @@ button { font: inherit; cursor: pointer; }
 strong { font-weight: 600; }
 p { margin: 0 0 1rem; }
 h1, h2, h3 { line-height: 1.25; }
-h1 { margin: 0 0 .55rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -.01em; }
+h1 { margin: 0 0 .55rem; font-family: var(--heading); font-size: 1.75rem; font-weight: 400; letter-spacing: -.01em; }
 h1 .nickname { color: var(--accent); }
-h2 { margin: 0 0 .6rem; font-size: 1.4rem; font-weight: 600; }
+h2 { margin: 0 0 .6rem; font-family: var(--heading); font-size: 1.4rem; font-weight: 400; }
 h3 { margin: 0; font-size: 1rem; font-weight: 600; }
 svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .container { width: min(100% - 3rem, 820px); margin-inline: auto; }
@@ -210,7 +218,7 @@ main > section + section { margin-top: var(--section-gap); }
 .ascent-stop:nth-child(2) .ascent-step { background: color-mix(in srgb, var(--accent) 17%, transparent); }
 .ascent-stop:nth-child(3) .ascent-step { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 .ascent-stop.goal .ascent-step { background: var(--accent); color: var(--background); }
-.ascent-stop h3 { margin: .3rem 0 .25rem; font-size: .98rem; font-weight: 600; }
+.ascent-stop h3 { margin: .3rem 0 .25rem; font-family: var(--heading); font-size: .98rem; font-weight: 400; }
 .ascent-stop p { margin: 0; font-size: .84rem; line-height: 1.38; color: var(--muted); }
 .ascent-stop .ascent-papers { margin-top: .35rem; font-size: .78rem; }
 .ascent-stop.goal h3 { color: var(--accent); }

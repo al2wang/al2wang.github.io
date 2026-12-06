@@ -67,7 +67,10 @@ The al-folio MIT license is retained in
 `assets/licenses/al-folio.txt`. All text is set in Palatino from the visitor's system (Palatino on macOS, Palatino
 Linotype or Book Antiqua on Windows). Where none is installed, the browser downloads TeX Gyre Pagella, a free Palatino
 clone served unmodified from `assets/fonts/texgyrepagella-*.woff2` (GUST Font License in
-`assets/fonts/GUST-FONT-LICENSE.txt`). The repository's existing MIT license is preserved in `LICENSE`.
+`assets/fonts/GUST-FONT-LICENSE.txt`). Headings use Neue Haas Grotesk where the visitor has it, otherwise Helvetica
+(neither is served). The profile icons under the bio follow amyx.lu: Google Scholar, GitHub, X and ORCID come from
+the Hugo PaperMod theme (MIT), and the OpenReview (document) and Mila profile (person) icons from Feather Icons (MIT).
+The repository's existing MIT license is preserved in `LICENSE`.
 
 ## Placeholder portrait
 
