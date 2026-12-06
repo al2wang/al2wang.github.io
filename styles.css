@@ -95,9 +95,11 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .16em; }
 /* Links in running text (bio, profile links, news), styled like amyx.lu: a solid 1.5px underline set 3px below
    the text, 3px of padding and rounded corners, here in the accent red; hovering fills the box with light red.
-   The negative side margin cancels the padding's width, so links keep normal word spacing and line starts align. */
+   The text keeps its normal color; only the underline is red. The negative side margin cancels the padding's width,
+   so links keep normal word spacing and line starts align. */
 .biography p a, .dated-list dd a {
-  text-decoration: underline;
+  color: var(--text);
+  text-decoration: underline solid var(--accent);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   padding: 3px;
@@ -177,8 +179,11 @@ main > section + section { margin-top: var(--section-gap); }
 .interest-list li::marker { color: var(--accent); }
 .directions li + li { margin-top: .3rem; }
 /* Direction headlines are buttons that highlight their stop in the research map (scripts.js). */
-.direction { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline dotted color-mix(in srgb, var(--accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.direction:hover, .direction[aria-pressed="true"] { color: var(--accent); }
+/* Same underline and hover box as the text links. The -3px margins cancel the padding so the line height is unchanged;
+   the box stays on while a theme is selected in the map. */
+.direction { padding: 3px; margin: -3px; border: 0; border-radius: 8px; background: none; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline solid var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: background-color .2s ease-in-out; }
+.direction:hover, .direction[aria-pressed="true"] { background-color: var(--link-hover); }
+@media (prefers-reduced-motion: reduce) { .direction { transition: none; } }
 .directions-hint { margin: -.45rem 0 .6rem; font-size: .82rem; color: var(--muted); }
 /* Research intro: brief wording up front; the button switches every part to its full wording (scripts.js). */
 .intro-toggle { display: inline-flex; align-items: center; gap: .3rem; margin: -.2rem 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: .88rem; color: var(--accent); cursor: pointer; }
