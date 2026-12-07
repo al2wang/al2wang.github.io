@@ -70,8 +70,8 @@
       "authors": ["Guangyuan Wang", "Wei Deng", "Langlin Wan", "Yinling Zhang", "Shilong Liu"],
       "venue": "arXiv preprint, 2026",
       "tldr": "We present S-Code, an open-source coding harness whose self-evolution layer turns observed repairs into short, auditable lessons that later sessions and other agents can safely reuse, without changing model weights or agent code.",
-      "url": "https://arxiv.org/pdf/2612.07455v1",
-      "links": [{"label": "Paper", "url": "https://arxiv.org/pdf/2612.07455v1"}, {"label": "Project Page", "url": "s-code/"}, {"label": "Webpage", "url": "https://code.sai.foundation/"}, {"label": "Docs", "url": "https://sai-foundation.github.io/s-code-docs/"}, {"label": "Code", "url": "https://github.com/sai-foundation/s-code"}],
+      "url": "https://arxiv.org/abs/2612.07455v1",
+      "links": [{"label": "Paper", "url": "https://arxiv.org/abs/2612.07455v1"}, {"label": "Project Page", "url": "s-code/"}, {"label": "Webpage", "url": "https://code.sai.foundation/"}, {"label": "Docs", "url": "https://sai-foundation.github.io/s-code-docs/"}, {"label": "Code", "url": "https://github.com/sai-foundation/s-code"}],
       "topics": ["self-improvement"],
       "selected": true
     },
