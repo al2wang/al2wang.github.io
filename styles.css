@@ -98,7 +98,12 @@ a:hover { text-decoration: underline; text-underline-offset: .16em; }
    so links keep normal word spacing and line starts align. */
 .biography p:not(.ascent-papers) a, .dated-list dd a {
   color: var(--text);
-  text-decoration: underline solid var(--accent);
+  /* Longhands, not the "underline solid <color>" shorthand: Safari drops that shorthand unless it is -webkit- prefixed,
+     which left phones with no underline at all. */
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  -webkit-text-decoration-color: var(--accent);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   padding: 3px;
@@ -186,7 +191,7 @@ main > section + section { margin-top: var(--section-gap); }
 /* Direction headlines are buttons that highlight their stop in the research map (scripts.js). */
 /* Same underline and hover box as the text links. The -3px margins cancel the padding so the line height is unchanged;
    the box stays on while a theme is selected in the map. */
-.direction { padding: 3px; margin: -3px; border: 0; border-radius: 8px; background: none; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline solid var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: background-color .2s ease-in-out; }
+.direction { padding: 3px; margin: -3px; border: 0; border-radius: 8px; background: none; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; text-decoration-line: underline; text-decoration-style: solid; -webkit-text-decoration-color: var(--accent); text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: background-color .2s ease-in-out; }
 .direction:hover, .direction[aria-pressed="true"] { background-color: var(--link-hover); }
 @media (prefers-reduced-motion: reduce) { .direction { transition: none; } }
 .directions-hint { margin: -.45rem 0 .6rem; font-size: .82rem; color: var(--muted); }
