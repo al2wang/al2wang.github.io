@@ -188,7 +188,14 @@
         t0 = -0.85 * Math.PI;
       } else {
         // Phones: the line runs down the left edge and loops out toward each stop's title.
-        const ys = stops.map(function (s) { const h = s.querySelector('h3'); return h.offsetTop + h.offsetHeight / 2; });
+        // Measure each title from the top of the map. Until the map is revealed the stops carry a slide-in
+        // transform, which makes each stop its title's offsetParent, so h3.offsetTop alone would read the same
+        // small value for every stop and collapse the line into one loop. Comparing the title's box with its
+        // stop's box cancels the transform; the stop's own offsetTop is measured from .ascent.
+        const ys = stops.map(function (s) {
+          const h = s.querySelector('h3');
+          return s.offsetTop + (h.getBoundingClientRect().top - s.getBoundingClientRect().top) + h.offsetHeight / 2;
+        });
         const y0 = ys[0], step = (ys[n - 1] - y0) / (n - 1);
         const a = Math.max(step / TAU * 1.8, 22), b = 17, xc = 27;
         width = 56;

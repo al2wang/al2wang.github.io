@@ -74,7 +74,7 @@
 }
 
 * { box-sizing: border-box; }
-html { font-size: 106.25%; scroll-padding-top: 5.5rem; background: var(--background); }
+html { font-size: 106.25%; scroll-padding-top: 5.5rem; background: var(--background); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100svh;
@@ -324,6 +324,7 @@ a.publication-thumb:hover { border-color: var(--accent); box-shadow: 0 4px 14px 
 .site-footer a { color: inherit; }
 
 @media (max-width: 600px) {
+  html { font-size: 93.75%; }  /* 15px on phones; the 17px desktop size reads too large there */
   .container { width: calc(100% - 2.5rem); }
   .navigation { flex-wrap: wrap; gap: 0 .5rem; padding-block: .25rem; }
   .menu-toggle { display: inline-flex; margin-left: auto; }
