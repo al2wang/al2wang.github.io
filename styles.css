@@ -121,7 +121,7 @@ a:hover { text-decoration: underline; text-underline-offset: .16em; }
 .social-icons a:hover { color: var(--accent); background-color: var(--link-hover); text-decoration: none; }
 .social-icons svg { display: block; width: 26px; height: 26px; }
 @media (prefers-reduced-motion: reduce) { .biography p:not(.ascent-papers) a, .dated-list dd a, .social-icons a { transition: none; } }
-.logo-word { white-space: nowrap; }
+.logo-word, .nowrap { white-space: nowrap; }  /* .nowrap keeps hyphenated names such as S-Code on one line */
 .inline-logo { display: inline-block; width: auto; height: 1.15em; margin-right: .22em; vertical-align: -.2em; }
 :root[data-theme="dark"] .mila-logo { filter: brightness(2.4) saturate(.85); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mila-logo { filter: brightness(2.4) saturate(.85); } }
