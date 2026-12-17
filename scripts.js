@@ -109,13 +109,26 @@
     topicTabs.forEach(function (tab) {
       tab.addEventListener('click', function () { showTopic(tab.dataset.topic); });
     });
-    // A link to a paper the filter is hiding (e.g. from the research map) switches back to All first.
+    // Reveal linked papers even when a topic filter or the preparation toggle hides them.
+    const revealPaper = function (target) {
+      if (!target || !target.matches('li[data-topics]')) return;
+      if (target.hidden) showTopic('all');
+      const details = target.closest('details');
+      if (details) details.open = true;
+    };
     document.addEventListener('click', function (event) {
       const link = event.target.closest('a[href^="#"]');
       const target = link && document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
-      if (target && target.hidden && target.matches('li[data-topics]')) showTopic('all');
+      revealPaper(target);
     });
+    const revealHash = function () {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      revealPaper(target);
+      if (target && target.matches('li[data-topics]')) target.scrollIntoView({ block: 'start' });
+    };
+    window.addEventListener('hashchange', revealHash);
     topicBar.hidden = false;
+    revealHash();
   }
 
   // Research intro: each part has a brief and a full wording; the button switches all of them at once.

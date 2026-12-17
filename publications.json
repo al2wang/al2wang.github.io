@@ -7,6 +7,25 @@
   ],
   "publications": [
     {
+      "title": "Learning Where to Constrain: Meta-Learned Trust Allocation for LLM RL Reasoning",
+      "thumbnail": "images/publications/meta-trust.webp?v=recolor",
+      "authors": ["Guangyuan Wang", "Padideh Nouri", "Doina Precup"],
+      "venue": "ICLR 2027. Earlier version: Math Reasoning and AI Workshop, NeurIPS 2026",
+      "tldr": "We introduce Meta-TA, which learns where an RL trust region should constrain a language model’s token-level updates. A theoretical observation explains why naive one-step meta-learning can fail, motivating a warm-up step that enables learning non-uniform trust allocations.",
+      "url": "https://openreview.net/forum?id=6msTAVTIHe",
+      "topics": ["agentic-rl"],
+      "selected": true
+    },
+    {
+      "title": "TAME: Transfer-Aware Model-Harness Co-Evolution through Learned Harness Revisions",
+      "thumbnail": "images/publications/tame.webp?v=recolor2",
+      "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
+      "venue": "Manuscript in preparation",
+      "tldr": "We show that the harness that helps an agent most during training does not always leave the strongest model, and introduce TAME, which trains a feedback agent with reinforcement learning to revise the training harness for gains that transfer to independent deployment harnesses.",
+      "topics": ["self-improvement"],
+      "selected": true
+    },
+    {
       "title": "Can Language Models Learn Forever? Stationarity and Plasticity Under Continual Pretraining",
       "thumbnail": "images/publications/continual-pretraining.webp?v=paper-fig",
       "authors": ["Guangyuan Wang", "Guanning Zeng", "Yuda Song", "Andrea Zanette"],
@@ -55,16 +74,6 @@
       "selected": true
     },
     {
-      "title": "TAME: Transfer-Aware Model-Harness Co-Evolution through Learned Harness Revisions",
-      "thumbnail": "images/publications/tame.webp?v=recolor2",
-      "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
-      "venue": "Preprint. Under review, ICLR 2027",
-      "tldr": "We show that the harness that helps an agent most during training does not always leave the strongest model, and introduce TAME, which trains a feedback agent with reinforcement learning to revise the training harness for gains that transfer to independent deployment harnesses.",
-      "url": "https://openreview.net/pdf?id=IXnpSW8g3v",
-      "topics": ["self-improvement"],
-      "selected": true
-    },
-    {
       "title": "Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents",
       "thumbnail": "images/publications/s-code.webp?v=fig1",
       "authors": ["Guangyuan Wang", "Wei Deng", "Langlin Wan", "Yinling Zhang", "Shilong Liu"],
@@ -84,16 +93,6 @@
       "url": "https://www.preprints.org/manuscript/202610.1889",
       "links": [{"label": "Paper", "url": "https://www.preprints.org/manuscript/202610.1889"}, {"label": "Code", "url": "https://github.com/WanLanglin/fit-not-format-edit-harness"}, {"label": "Webpage", "url": "https://wanlanglin.github.io/fit-not-format-edit-harness/"}],
       "topics": ["self-improvement"],
-      "selected": true
-    },
-    {
-      "title": "Learning Where to Constrain: Meta-Learned Trust Allocation for LLM RL Reasoning",
-      "thumbnail": "images/publications/meta-trust.webp?v=recolor",
-      "authors": ["Guangyuan Wang", "Padideh Nouri", "Doina Precup"],
-      "venue": "Math Reasoning and AI Workshop, NeurIPS 2026",
-      "tldr": "We introduce Meta-TA, which meta-learns where an RL trust region should constrain an LLM’s token-level updates during reasoning, replacing hand-set allocations with one learned from feedback.",
-      "url": "https://openreview.net/pdf?id=n1ceQKZApq",
-      "topics": ["agentic-rl"],
       "selected": true
     },
     {
