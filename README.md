@@ -34,6 +34,10 @@ theme preference.
   After editing, run
   `python3 tools/render_publications.py` to regenerate the HTML between the
   `PUBLICATIONS:START` / `PUBLICATIONS:END` markers in `index.html`.
+  To temporarily hide a paper, set `selected` to `false` and regenerate; keep
+  its complete record and thumbnail for later. To restore it, set `selected`
+  back to `true` and regenerate. Keep research-map links in `index.html` in
+  sync when hiding or restoring a paper.
 - Each publication can set `thumbnail` to a 640x400 (16:10) WebP in
   `images/publications/`; entries without one show a text card (`short_title`, or
   the title before its colon). Make thumbnails with `tools/make_thumbnail.py`,

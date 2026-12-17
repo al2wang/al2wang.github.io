@@ -41,7 +41,7 @@
       "venue": "Manuscript in preparation",
       "tldr": "We develop principled pointwise uncertainty quantification for rewards learned from preference comparisons under a Bradley–Terry model, with a Green-function debiasing correction whose estimator provably attains oracle rates and asymptotic normality.",
       "topics": ["theory"],
-      "selected": true
+      "selected": false
     },
     {
       "title": "ReflectAgents: Teaching Multimodal Agents to Say No",
@@ -50,7 +50,7 @@
       "venue": "Manuscript in preparation",
       "tldr": "We study when reflection is worth its cost for tool-using vision–language agents, defining its value against a matched-compute continuation and using that value to train agents that reflect only when it helps.",
       "topics": ["agentic-rl"],
-      "selected": true
+      "selected": false
     },
     {
       "title": "When Should an Agent Refresh? Adaptive Index Reuse for Efficient Long-Horizon Agentic Reasoning",
