@@ -10,7 +10,7 @@
       "title": "Learning Where to Constrain: Meta-Learned Trust Allocation for LLM RL Reasoning",
       "thumbnail": "images/publications/meta-trust.webp?v=recolor",
       "authors": ["Guangyuan Wang", "Padideh Nouri", "Doina Precup"],
-      "venue": "ICLR 2027. Earlier version: Math Reasoning and AI Workshop, NeurIPS 2026",
+      "venue": "ICLR 2027; Math Reasoning and AI Workshop, NeurIPS 2026",
       "tldr": "We introduce Meta-TA, which learns where an RL trust region should constrain a language model’s token-level updates. A theoretical observation explains why naive one-step meta-learning can fail, motivating a warm-up step that enables learning non-uniform trust allocations.",
       "url": "https://openreview.net/forum?id=6msTAVTIHe",
       "topics": ["agentic-rl"],
