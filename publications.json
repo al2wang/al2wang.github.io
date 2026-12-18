@@ -13,6 +13,7 @@
       "venue": "ICLR 2027; Math Reasoning and AI Workshop, NeurIPS 2026",
       "tldr": "We introduce Meta-TA, which learns where an RL trust region should constrain a language model’s token-level updates. A theoretical observation explains why naive one-step meta-learning can fail, motivating a warm-up step that enables learning non-uniform trust allocations.",
       "url": "https://openreview.net/forum?id=6msTAVTIHe",
+      "links": [{"label": "Paper", "url": "https://openreview.net/forum?id=6msTAVTIHe"}, {"label": "Webpage", "url": "https://neurips.cc/virtual/2026/loc/atlanta/168457"}],
       "topics": ["agentic-rl"],
       "selected": true
     },
