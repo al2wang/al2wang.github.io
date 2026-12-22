@@ -57,7 +57,7 @@
       "title": "When Should an Agent Refresh? Adaptive Index Reuse for Efficient Long-Horizon Agentic Reasoning",
       "thumbnail": "images/publications/adaptive-index-reuse.webp?v=recolor2",
       "authors": ["Guangyuan Wang", "Yifan Zhang", "Shilong Liu"],
-      "venue": "arXiv preprint. Under review, NAACL 2027",
+      "venue": "Findings of NAACL 2027",
       "tldr": "Building on IndexCache’s cross-layer index reuse for sparse-attention models such as GLM, we introduce AIR (Adaptive Index Reuse), which uses reinforcement learning to decide when a long-horizon language agent should refresh its sparse-attention selections, improving both success and speed at the same compute budget on coding, terminal and tool-use benchmarks.",
       "url": "https://arxiv.org/abs/2611.01429",
       "topics": ["agentic-rl"],
